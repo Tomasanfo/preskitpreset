@@ -73,10 +73,13 @@
   let vol = 80;
   const setVol = () => A.w && A.ready && A.w.setVolume(vol);
   document.head.append(Object.assign(document.createElement('style'), { textContent:
-    '.qp__w{cursor:pointer}.qp__v{position:absolute;top:3px;right:10px;width:70px;height:16px;margin:0;accent-color:var(--ac);cursor:pointer}@media (hover:none),(pointer:coarse){.qp__v{display:none}}' }));
+    '.qp__w{cursor:pointer}.qp__v{-webkit-appearance:none;appearance:none;position:absolute;top:3px;right:10px;width:70px;height:16px;margin:0;padding:0;border:0;background:none;cursor:pointer}.qp__v::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ac) var(--v),color-mix(in srgb,var(--ac) 30%,transparent) var(--v))}.qp__v::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:8px;margin-top:-3px;border:0;border-radius:50%;background:var(--ac)}.qp__v::-moz-range-track{height:2px;background:color-mix(in srgb,var(--ac) 30%,transparent)}.qp__v::-moz-range-progress{height:2px;background:var(--ac)}.qp__v::-moz-range-thumb{width:8px;height:8px;border:0;border-radius:50%;background:var(--ac)}@media (hover:none),(pointer:coarse){.qp__v{display:none}}' }));
   const addVol = () => {
     const q = $('.qp');
-    if (q && !$('.qp__v', q)) q.append(Object.assign(document.createElement('input'), { type: 'range', className: 'qp__v', min: 0, max: 100, value: vol, ariaLabel: 'Volumen' }));
+    if (!q || $('.qp__v', q)) return;
+    const v = Object.assign(document.createElement('input'), { type: 'range', className: 'qp__v', min: 0, max: 100, value: vol, ariaLabel: 'Volumen' });
+    v.style.setProperty('--v', vol + '%');
+    q.append(v);
   };
 
   /* ---------- Nav ---------- */
@@ -190,7 +193,7 @@
     else if (t === M) closeM();
   });
   document.addEventListener('input', (e) => {
-    if (e.target.matches('.qp__v')) { vol = +e.target.value; return setVol(); }
+    if (e.target.matches('.qp__v')) { vol = +e.target.value; e.target.style.setProperty('--v', vol + '%'); return setVol(); }
     if (e.target.id === 'bk-d' || e.target.id === 'bk-p') bkMsg(); else if (e.target.id === 'bk-m') bkLinks();
   });
   document.addEventListener('keydown', (e) => {
