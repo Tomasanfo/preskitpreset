@@ -17,6 +17,7 @@
 
   /* ---------- Audio ---------- */
   const items = () => S.data.soundcloud.items;
+  const conAudio = () => items().find((t) => t.url)?.url || S.data.soundcloud.url;
   const open = (u) => window.open(u || S.data.soundcloud.url, '_blank', 'noopener');
   const setUI = () => {
     const t = items().length ? items()[A.i] : A.now;
@@ -31,10 +32,12 @@
   };
   const play = (i) => {
     const it = items();
+    if (!conAudio()) return toast('Demo: todavía no hay audio');
     if (!A.w || !A.ready) { A.want = true; preload(); return toast(A.fail ? 'No se pudo cargar el audio' : 'Cargando audio…'); }
     if (!it.length) return A.w.toggle();   // sin lista propia: suena el perfil
     i = i === 'cur' ? (A.i < 0 ? 0 : A.i) : +i;
     i = (i + it.length) % it.length;
+    if (!it[i].url) return toast('Demo: este tema todavía no tiene audio');
     if (i === A.i) return A.w.toggle();
     if (A.i < 0 && i === 0 && A.pre) { A.i = 0; setUI(); return A.w.play(); }
     A.i = i; A.pre = false; setUI(); prog(0, 0);
@@ -56,7 +59,7 @@
     W.bind(E.ERROR, () => { A.ready = false; });
   };
   const preload = () => {
-    const url = items()[0]?.url || S.data.soundcloud.url;
+    const url = conAudio();
     if (!url || A.f) return;
     const f = (A.f = document.createElement('iframe'));
     f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&auto_play=false&hide_related=true&show_comments=false&visual=false';
@@ -152,10 +155,10 @@
       const files = [];
       for (const [i, p] of d.fotos.items.entries()) {
         const r = await fetch(S.src(p.src)); if (!r.ok) throw 0;
-        files.push({ n: `fotos/franco-sanchez-${i + 1}.jpg`, d: new Uint8Array(await r.arrayBuffer()) });
+        files.push({ n: `fotos/${S.slug(d.hero)}-${i + 1}.jpg`, d: new Uint8Array(await r.arrayBuffer()) });
       }
       files.push({ n: 'bio-corta.txt', d: enc.encode(d.fotos.bioCorta) }, { n: 'bio-completa.txt', d: enc.encode(d.bio.paragraphs.join('\n\n')) }, { n: 'contacto.txt', d: enc.encode(d.contacto.email) });
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(zip(files)), download: 'franco-sanchez-presskit.zip' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(zip(files)), download: `${S.slug(d.hero)}-presskit.zip` });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     } catch { toast('No se pudo armar el .zip'); }
     b.disabled = false; b.textContent = o;
@@ -179,6 +182,7 @@
   /* ---------- Eventos ---------- */
   document.addEventListener('click', (e) => {
     const t = e.target, q = (s) => t.closest(s); let el;
+    if (q('a[target="_blank"][href="#"]')) { e.preventDefault(); return toast('Demo: todavía no hay un link cargado'); }
     if ((el = q('[data-play]'))) play(el.dataset.play);
     else if ((el = q('[data-step]'))) step(+el.dataset.step);
     else if ((el = q('[data-seek],.qp__w'))) { const r = el.getBoundingClientRect(); if (A.w && A.dur) A.w.seekTo((A.dur * (e.clientX - r.left)) / r.width); }

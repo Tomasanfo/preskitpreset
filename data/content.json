@@ -1,120 +1,109 @@
 {
   "meta": {
-    "title": "Franco Sánchez | DJ Indie Dance | Press Kit"
+    "title": "Nico Veltra | DJ Melodic Techno | Press Kit"
   },
   "hero": {
-    "name1": "Franco",
-    "name2": "Sánchez",
-    "tag": "Indie Dance oscuro. Groove pesado. Drops bien marcados.",
-    "lead": "DJ de General Roca, con base en el Alto Valle.",
+    "name1": "Nico",
+    "name2": "Veltra",
+    "tag": "Melodic Techno envolvente. Indie Dance con nervio. Tensión que crece.",
+    "lead": "DJ de Puerto Aurora.",
     "btn1": "Escuchar",
     "btn2": "Booking",
     "photo": {
-      "src": "assets/hero-1797145212801.jpg",
-      "alt": "Retrato de Franco Sánchez",
-      "pos": 68
+      "src": "assets/hero.jpg",
+      "alt": "Imagen de demo: portada de Nico Veltra",
+      "pos": 50
     }
   },
   "bio": {
     "kicker": "Bio",
     "title": "Bio",
     "paragraphs": [
-      "Franco Sánchez es un DJ de General Roca, con base en el Alto Valle, con un sonido centrado en el Indie Dance oscuro, groove pesado y drops bien marcados.",
-      "También incursiona en el Progressive House y el Melodic Techno, aunque su identidad se apoya principalmente en ritmos oscuros, sonidos profundos y una fuerte presencia del groove.",
-      "Ha sumado experiencias en clubes del Alto Valle y presentaciones como invitado, además de experiencias en Buenos Aires Capital. Ha trabajado junto a productoras como Black Beat, Natural Swing, B2B Sessions y One More, y ha compartido cabina con artistas como Martin Angrissano, Caitto, Gueva, Mayro y Nicolás Van Orton.",
-      "Su propuesta busca un balance entre groove, energía y una estética underground, consolidando una identidad propia dentro de la escena regional."
+      "Nico Veltra es un DJ de Puerto Aurora con un sonido centrado en el Melodic Techno y el Indie Dance: melodías envolventes, bajos firmes y tensión que crece sin apuro.",
+      "Sus sets arrancan con capas atmosféricas y avanzan hacia ritmos más directos, con sintetizadores analógicos y cortes pensados para la pista.",
+      "Pasó por salas y ciclos de Puerto Aurora y alrededores. Trabajó junto a productoras como Colectivo Bruma, Sala Prisma, Ciclo Marejada y Noches Boreal, y compartió cabina con artistas como Lía Cobalto, Teo Marlín, Dúo Salitre, Ada Nimbus y Bruno Farolero.",
+      "Su propuesta busca un recorrido con identidad: emoción y energía en partes iguales, con una estética nocturna y costera."
     ],
     "photo": {
       "src": "assets/bio.jpg",
-      "alt": "Franco Sánchez mezclando en un club",
-      "pos": 0
+      "alt": "Imagen de demo: Nico Veltra en cabina",
+      "pos": 40
     },
     "facts": [
       {
         "k": "Sonido",
-        "v": "Indie Dance oscuro"
+        "v": "Melodic Techno"
       },
       {
         "k": "También toca",
-        "v": "Progressive House y Melodic Techno"
+        "v": "Indie Dance"
       },
       {
         "k": "Base",
-        "v": "General Roca, Alto Valle"
+        "v": "Puerto Aurora"
       },
       {
         "k": "Presentaciones",
-        "v": "Clubes del Alto Valle y Buenos Aires Capital"
+        "v": "Salas y ciclos de la Costa Cobalto"
       }
     ],
     "productorasTitle": "Productoras",
     "productoras": [
-      "Black Beat",
-      "Natural Swing",
-      "B2B Sessions",
-      "One More"
+      "Colectivo Bruma",
+      "Sala Prisma",
+      "Ciclo Marejada",
+      "Noches Boreal"
     ],
     "lineupTitle": "Cabinas",
     "lineup": [
-      "Martin Angrissano",
-      "Caitto",
-      "Gueva",
-      "Mayro",
-      "Nicolás Van Orton"
+      "Lía Cobalto",
+      "Teo Marlín",
+      "Dúo Salitre",
+      "Ada Nimbus",
+      "Bruno Farolero"
     ],
     "plazas": [
-      "Alto Valle",
-      "General Roca",
-      "Buenos Aires"
+      "Puerto Aurora",
+      "Villa Bruma",
+      "Costa Cobalto"
     ]
   },
   "soundcloud": {
     "kicker": "Audio",
     "title": "Audio",
-    "sub": "Sets y producciones de Franco.",
-    "url": "https://soundcloud.com/franco-sanchez-24",
-    "cardTitle": "Franco Sánchez en SoundCloud",
-    "cardText": "Todos sus sets y temas.",
+    "sub": "Sets y producciones de Nico.",
+    "url": "",
+    "cardTitle": "Nico Veltra en SoundCloud",
+    "cardText": "Demo: acá va el perfil con sets y temas.",
     "btn": "Abrir perfil",
     "items": []
   },
   "videos": {
     "kicker": "Live",
     "title": "Live",
-    "sub": "Franco en cabina.",
-    "items": [
-      {
-        "type": "youtube",
-        "id": "_tayvW2OtJo",
-        "short": true
-      },
-      {
-        "type": "youtube",
-        "id": "ulpDMl9_QSM",
-        "short": true
-      }
-    ]
+    "sub": "Nico en cabina.",
+    "items": []
   },
   "canales": {
     "kicker": "Canales",
     "title": "Canales",
     "sub": "Sets y producciones subidos por las productoras.",
-    "cardText": "Sets y producciones de Franco en su canal.",
+    "cardText": "Sets y producciones de Nico en su canal.",
     "items": [
       {
-        "nombre": "Natural Swing",
+        "nombre": "Colectivo Bruma",
         "link": ""
       },
       {
-        "nombre": "Black Beat",
+        "nombre": "Sala Prisma",
         "link": ""
       },
       {
-        "nombre": "B2B Sessions",
+        "nombre": "Ciclo Marejada",
         "link": ""
       },
       {
-        "nombre": "One More",
+        "nombre": "Noches Boreal",
         "link": ""
       }
     ]
@@ -123,27 +112,27 @@
     "kicker": "Press",
     "title": "Press",
     "sub": "Bio, fotos en alta y datos para prensa.",
-    "bioCorta": "Franco Sánchez es DJ de General Roca, Alto Valle. Su sonido va del Indie Dance oscuro al Progressive House y el Melodic Techno, con groove pesado y drops marcados. Tocó en clubes del Alto Valle y Buenos Aires, y compartió cabina con Martin Angrissano, Caitto y Gueva.",
+    "bioCorta": "Nico Veltra es DJ de Puerto Aurora. Su sonido combina Melodic Techno e Indie Dance, con melodías envolventes y bajos firmes. Tocó en salas y ciclos de la Costa Cobalto y compartió cabina con Lía Cobalto, Teo Marlín y Dúo Salitre.",
     "items": [
       {
-        "src": "assets/g-pantallas.jpg",
-        "alt": "Franco Sánchez en cabina con su nombre en las pantallas",
+        "src": "assets/g-1.jpg",
+        "alt": "Imagen de demo: Nico Veltra, foto de prensa 1",
         "pos": 50
       },
       {
-        "src": "assets/g-verde.jpg",
-        "alt": "Franco Sánchez mezclando con luz verde",
-        "pos": 0
-      },
-      {
-        "src": "assets/g-azul.jpg",
-        "alt": "Franco Sánchez en cabina con luces azules",
+        "src": "assets/g-2.jpg",
+        "alt": "Imagen de demo: Nico Veltra, foto de prensa 2",
         "pos": 50
       },
       {
-        "src": "assets/g-exterior.jpg",
-        "alt": "Franco Sánchez mezclando al aire libre de noche",
-        "pos": 42
+        "src": "assets/g-3.jpg",
+        "alt": "Imagen de demo: Nico Veltra, foto de prensa 3",
+        "pos": 50
+      },
+      {
+        "src": "assets/g-4.jpg",
+        "alt": "Imagen de demo: Nico Veltra, foto de prensa 4",
+        "pos": 50
       }
     ]
   },
@@ -151,17 +140,17 @@
     "kicker": "Booking",
     "title": "Booking",
     "sub": "Fechas, colaboraciones y prensa.",
-    "email": "fsanchezbooking@gmail.com",
+    "email": "demo@example.com",
     "whatsapp": "",
     "btnMail": "Escribir por mail",
-    "instagram": "https://www.instagram.com/frsanchez_/",
-    "instagramLabel": "Instagram @frsanchez_",
+    "instagram": "",
+    "instagramLabel": "Instagram (demo)",
     "btnSc": "SoundCloud"
   },
-  "footer": "© 2026 Franco Sánchez",
+  "footer": "© 2026 Nico Veltra",
   "ui": {
-    "strip": "GENERAL ROCA, AR · INDIE DANCE / PROG HOUSE / MELODIC TECHNO",
-    "loc": "[LOC // 39°01'S 67°35'W] [FS_EPK // 2026]",
+    "strip": "PUERTO AURORA · MELODIC TECHNO / INDIE DANCE",
+    "loc": "[LOC // 47°12'S 58°40'W] [NV_EPK // 2026]",
     "plazasTitle": "Plazas",
     "email": "Email",
     "instagram": "Instagram",
@@ -182,10 +171,10 @@
     "date": "Fecha",
     "place": "Lugar",
     "message": "Mensaje",
-    "template": "Hola Franco, quería consultar disponibilidad para {tipo}{fecha}{lugar}. ¿Me pasás cachet y condiciones? Gracias.",
+    "template": "Hola Nico, quería consultar disponibilidad para {tipo}{fecha}{lugar}. ¿Me pasás cachet y condiciones? Gracias.",
     "whatsappBtn": "WhatsApp",
     "copyEmail": "Copiar email",
-    "tag": "FS_EPK",
+    "tag": "NV_EPK",
     "sheet": "TECH SPEC SHEET",
     "stream": "[AUDIO_STREAM]",
     "clip": "CLIP",

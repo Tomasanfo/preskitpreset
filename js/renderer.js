@@ -10,41 +10,191 @@
 
   /* Respaldo si falla el fetch de data/content.json. Mantener igual al JSON. */
   const DEFAULT_CONTENT = {
-    "meta": { "title": "Franco Sánchez | DJ Indie Dance | Press Kit" },
-    "hero": { "name1": "Franco", "name2": "Sánchez", "tag": "Indie Dance oscuro. Groove pesado. Drops bien marcados.", "lead": "DJ de General Roca, con base en el Alto Valle.", "btn1": "Escuchar", "btn2": "Booking", "photo": { "src": "assets/hero.jpg", "alt": "Retrato de Franco Sánchez", "pos": 0 } },
-    "bio": {
-      "kicker": "Bio", "title": "Bio",
-      "paragraphs": [
-        "Franco Sánchez es un DJ de General Roca, con base en el Alto Valle, con un sonido centrado en el Indie Dance oscuro, groove pesado y drops bien marcados.",
-        "También incursiona en el Progressive House y el Melodic Techno, aunque su identidad se apoya principalmente en ritmos oscuros, sonidos profundos y una fuerte presencia del groove.",
-        "Ha sumado experiencias en clubes del Alto Valle y presentaciones como invitado, además de experiencias en Buenos Aires Capital. Ha trabajado junto a productoras como Black Beat, Natural Swing, B2B Sessions y One More, y ha compartido cabina con artistas como Martin Angrissano, Caitto, Gueva, Mayro y Nicolás Van Orton.",
-        "Su propuesta busca un balance entre groove, energía y una estética underground, consolidando una identidad propia dentro de la escena regional."
-      ],
-      "photo": { "src": "assets/bio.jpg", "alt": "Franco Sánchez mezclando en un club", "pos": 40 },
-      "facts": [{ "k": "Sonido", "v": "Indie Dance oscuro" }, { "k": "También toca", "v": "Progressive House y Melodic Techno" }, { "k": "Base", "v": "General Roca, Alto Valle" }, { "k": "Presentaciones", "v": "Clubes del Alto Valle y Buenos Aires Capital" }],
-      "productorasTitle": "Productoras", "productoras": ["Black Beat", "Natural Swing", "B2B Sessions", "One More"],
-      "lineupTitle": "Cabinas", "lineup": ["Martin Angrissano", "Caitto", "Gueva", "Mayro", "Nicolás Van Orton"],
-      "plazas": ["Alto Valle", "General Roca", "Buenos Aires"]
+    "meta": {
+      "title": "Nico Veltra | DJ Melodic Techno | Press Kit"
     },
-    "soundcloud": { "kicker": "Audio", "title": "Audio", "sub": "Sets y producciones de Franco.", "url": "https://soundcloud.com/franco-sanchez-24", "cardTitle": "Franco Sánchez en SoundCloud", "cardText": "Todos sus sets y temas.", "btn": "Abrir perfil", "items": [] },
-    "videos": { "kicker": "Live", "title": "Live", "sub": "Franco en cabina.", "items": [{ "type": "youtube", "id": "_tayvW2OtJo", "short": true }, { "type": "youtube", "id": "ulpDMl9_QSM", "short": true }] },
-    "canales": { "kicker": "Canales", "title": "Canales", "sub": "Sets y producciones subidos por las productoras.", "cardText": "Sets y producciones de Franco en su canal.", "items": [{ "nombre": "Natural Swing", "link": "" }, { "nombre": "Black Beat", "link": "" }, { "nombre": "B2B Sessions", "link": "" }, { "nombre": "One More", "link": "" }] },
-    "fotos": {
-      "kicker": "Press", "title": "Press", "sub": "Bio, fotos en alta y datos para prensa.",
-      "bioCorta": "Franco Sánchez es DJ de General Roca, Alto Valle. Su sonido va del Indie Dance oscuro al Progressive House y el Melodic Techno, con groove pesado y drops marcados. Tocó en clubes del Alto Valle y Buenos Aires, y compartió cabina con Martin Angrissano, Caitto y Gueva.",
-      "items": [
-        { "src": "assets/g-pantallas.jpg", "alt": "Franco Sánchez en cabina con su nombre en las pantallas", "pos": 50 },
-        { "src": "assets/g-verde.jpg", "alt": "Franco Sánchez mezclando con luz verde", "pos": 0 },
-        { "src": "assets/g-azul.jpg", "alt": "Franco Sánchez en cabina con luces azules", "pos": 50 },
-        { "src": "assets/g-exterior.jpg", "alt": "Franco Sánchez mezclando al aire libre de noche", "pos": 42 }
+    "hero": {
+      "name1": "Nico",
+      "name2": "Veltra",
+      "tag": "Melodic Techno envolvente. Indie Dance con nervio. Tensión que crece.",
+      "lead": "DJ de Puerto Aurora.",
+      "btn1": "Escuchar",
+      "btn2": "Booking",
+      "photo": {
+        "src": "assets/hero.jpg",
+        "alt": "Imagen de demo: portada de Nico Veltra",
+        "pos": 50
+      }
+    },
+    "bio": {
+      "kicker": "Bio",
+      "title": "Bio",
+      "paragraphs": [
+        "Nico Veltra es un DJ de Puerto Aurora con un sonido centrado en el Melodic Techno y el Indie Dance: melodías envolventes, bajos firmes y tensión que crece sin apuro.",
+        "Sus sets arrancan con capas atmosféricas y avanzan hacia ritmos más directos, con sintetizadores analógicos y cortes pensados para la pista.",
+        "Pasó por salas y ciclos de Puerto Aurora y alrededores. Trabajó junto a productoras como Colectivo Bruma, Sala Prisma, Ciclo Marejada y Noches Boreal, y compartió cabina con artistas como Lía Cobalto, Teo Marlín, Dúo Salitre, Ada Nimbus y Bruno Farolero.",
+        "Su propuesta busca un recorrido con identidad: emoción y energía en partes iguales, con una estética nocturna y costera."
+      ],
+      "photo": {
+        "src": "assets/bio.jpg",
+        "alt": "Imagen de demo: Nico Veltra en cabina",
+        "pos": 40
+      },
+      "facts": [
+        {
+          "k": "Sonido",
+          "v": "Melodic Techno"
+        },
+        {
+          "k": "También toca",
+          "v": "Indie Dance"
+        },
+        {
+          "k": "Base",
+          "v": "Puerto Aurora"
+        },
+        {
+          "k": "Presentaciones",
+          "v": "Salas y ciclos de la Costa Cobalto"
+        }
+      ],
+      "productorasTitle": "Productoras",
+      "productoras": [
+        "Colectivo Bruma",
+        "Sala Prisma",
+        "Ciclo Marejada",
+        "Noches Boreal"
+      ],
+      "lineupTitle": "Cabinas",
+      "lineup": [
+        "Lía Cobalto",
+        "Teo Marlín",
+        "Dúo Salitre",
+        "Ada Nimbus",
+        "Bruno Farolero"
+      ],
+      "plazas": [
+        "Puerto Aurora",
+        "Villa Bruma",
+        "Costa Cobalto"
       ]
     },
-    "contacto": { "kicker": "Booking", "title": "Booking", "sub": "Fechas, colaboraciones y prensa.", "email": "fsanchezbooking@gmail.com", "whatsapp": "", "btnMail": "Escribir por mail", "instagram": "https://www.instagram.com/frsanchez_/", "instagramLabel": "Instagram @frsanchez_", "btnSc": "SoundCloud" },
-    "footer": "© 2026 Franco Sánchez",
-    "ui": { "strip": "GENERAL ROCA, AR · INDIE DANCE / PROG HOUSE / MELODIC TECHNO", "loc": "[LOC // 39°01'S 67°35'W] [FS_EPK // 2026]", "plazasTitle": "Plazas", "email": "Email", "instagram": "Instagram", "soundcloud": "SoundCloud", "copyShort": "Copiar bio corta", "copyFull": "Copiar bio completa", "zip": "Bajar todo (.zip)", "menu": "[MENU / INFO]", "listen": "ESCUCHAR ↗", "soon": "PRONTO", "dl": "[ DESCARGAR HD ↓ ]", "club": "Club", "festival": "Festival", "private": "Privado", "clubText": "una fecha en club", "festivalText": "una fecha en festival", "privateText": "un evento privado", "date": "Fecha", "place": "Lugar", "message": "Mensaje", "template": "Hola Franco, quería consultar disponibilidad para {tipo}{fecha}{lugar}. ¿Me pasás cachet y condiciones? Gracias.", "whatsappBtn": "WhatsApp", "copyEmail": "Copiar email", "tag": "FS_EPK", "sheet": "TECH SPEC SHEET", "stream": "[AUDIO_STREAM]", "clip": "CLIP", "plate": "PLATE" }
+    "soundcloud": {
+      "kicker": "Audio",
+      "title": "Audio",
+      "sub": "Sets y producciones de Nico.",
+      "url": "",
+      "cardTitle": "Nico Veltra en SoundCloud",
+      "cardText": "Demo: acá va el perfil con sets y temas.",
+      "btn": "Abrir perfil",
+      "items": []
+    },
+    "videos": {
+      "kicker": "Live",
+      "title": "Live",
+      "sub": "Nico en cabina.",
+      "items": []
+    },
+    "canales": {
+      "kicker": "Canales",
+      "title": "Canales",
+      "sub": "Sets y producciones subidos por las productoras.",
+      "cardText": "Sets y producciones de Nico en su canal.",
+      "items": [
+        {
+          "nombre": "Colectivo Bruma",
+          "link": ""
+        },
+        {
+          "nombre": "Sala Prisma",
+          "link": ""
+        },
+        {
+          "nombre": "Ciclo Marejada",
+          "link": ""
+        },
+        {
+          "nombre": "Noches Boreal",
+          "link": ""
+        }
+      ]
+    },
+    "fotos": {
+      "kicker": "Press",
+      "title": "Press",
+      "sub": "Bio, fotos en alta y datos para prensa.",
+      "bioCorta": "Nico Veltra es DJ de Puerto Aurora. Su sonido combina Melodic Techno e Indie Dance, con melodías envolventes y bajos firmes. Tocó en salas y ciclos de la Costa Cobalto y compartió cabina con Lía Cobalto, Teo Marlín y Dúo Salitre.",
+      "items": [
+        {
+          "src": "assets/g-1.jpg",
+          "alt": "Imagen de demo: Nico Veltra, foto de prensa 1",
+          "pos": 50
+        },
+        {
+          "src": "assets/g-2.jpg",
+          "alt": "Imagen de demo: Nico Veltra, foto de prensa 2",
+          "pos": 50
+        },
+        {
+          "src": "assets/g-3.jpg",
+          "alt": "Imagen de demo: Nico Veltra, foto de prensa 3",
+          "pos": 50
+        },
+        {
+          "src": "assets/g-4.jpg",
+          "alt": "Imagen de demo: Nico Veltra, foto de prensa 4",
+          "pos": 50
+        }
+      ]
+    },
+    "contacto": {
+      "kicker": "Booking",
+      "title": "Booking",
+      "sub": "Fechas, colaboraciones y prensa.",
+      "email": "demo@example.com",
+      "whatsapp": "",
+      "btnMail": "Escribir por mail",
+      "instagram": "",
+      "instagramLabel": "Instagram (demo)",
+      "btnSc": "SoundCloud"
+    },
+    "footer": "© 2026 Nico Veltra",
+    "ui": {
+      "strip": "PUERTO AURORA · MELODIC TECHNO / INDIE DANCE",
+      "loc": "[LOC // 47°12'S 58°40'W] [NV_EPK // 2026]",
+      "plazasTitle": "Plazas",
+      "email": "Email",
+      "instagram": "Instagram",
+      "soundcloud": "SoundCloud",
+      "copyShort": "Copiar bio corta",
+      "copyFull": "Copiar bio completa",
+      "zip": "Bajar todo (.zip)",
+      "menu": "[MENU / INFO]",
+      "listen": "ESCUCHAR ↗",
+      "soon": "PRONTO",
+      "dl": "[ DESCARGAR HD ↓ ]",
+      "club": "Club",
+      "festival": "Festival",
+      "private": "Privado",
+      "clubText": "una fecha en club",
+      "festivalText": "una fecha en festival",
+      "privateText": "un evento privado",
+      "date": "Fecha",
+      "place": "Lugar",
+      "message": "Mensaje",
+      "template": "Hola Nico, quería consultar disponibilidad para {tipo}{fecha}{lugar}. ¿Me pasás cachet y condiciones? Gracias.",
+      "whatsappBtn": "WhatsApp",
+      "copyEmail": "Copiar email",
+      "tag": "NV_EPK",
+      "sheet": "TECH SPEC SHEET",
+      "stream": "[AUDIO_STREAM]",
+      "clip": "CLIP",
+      "plate": "PLATE"
+    }
   };
 
   const WF = (() => { let s = ''; for (let i = 0; i < 96; i++) { const h = 3 + Math.abs(Math.sin(i * .43) * Math.sin(i * .11 + 1)) * 17 + ((i * 37) % 7) * .5; s += `<rect x="${i * 4}" y="${(24 - h) / 2}" width="2" height="${h}"/>`; } return 'url(data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 24" preserveAspectRatio="none">${s}</svg>`) + ')'; })();
+  const slug = (h) => `${h.name1} ${h.name2}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'artista';
   const IDS = ['soundcloud', 'bio', 'videos', 'fotos', 'contacto'];
 
   function parseVideo(u) {
@@ -57,7 +207,7 @@
   }
 
   const Site = {
-    base: B, DEFAULT: DEFAULT_CONTENT, data: null, pending: {}, edit: false, after: null, onui: null, get, set, parseVideo, esc,
+    base: B, DEFAULT: DEFAULT_CONTENT, data: null, pending: {}, edit: false, after: null, onui: null, get, set, parseVideo, esc, slug,
 
     src(p) { return this.pending[p] || (/^(https?:|data:)/.test(p) ? p : B + p); },
     wa() { return String(this.data.contacto.whatsapp || '').replace(/\D/g, ''); },
@@ -105,7 +255,9 @@
         const o = !!x.link, t = o ? 'a' : 'div';
         return `<li data-item data-href="canales.items.${i}.link"><${t} class="ch${o ? '' : ' is-off'}"${o ? ` href="${esc(safe(x.link))}" target="_blank" rel="noopener"` : ''}><span data-path="canales.items.${i}.nombre">${esc(x.nombre)}</span><em>${T(o ? 'ui.listen' : 'ui.soon')}</em></${t}></li>`;
       };
+      const aviso = (t) => `<p class="demo-aviso">${t}</p>`;
       const audio = sec('soundcloud', `
+        ${!d.soundcloud.url && !tr.some((t) => t.url) ? aviso('Demo: sin audio. Acá se escuchan los sets y temas del artista desde SoundCloud.') : ''}
         ${tr.length && !ed ? `<div class="deck"><button type="button" data-step="-1" aria-label="Anterior">‹</button><button type="button" data-step="1" aria-label="Siguiente">›</button><div class="seek" data-seek role="slider" aria-label="Progreso" tabindex="0"><b></b></div><span data-time>0:00</span></div>` : ''}
         ${list('soundcloud.items', 'tracks', 'ol', trk, { title: 'Nuevo tema', url: '', meta: '' })}
         <a class="prof" href="${esc(safe(d.soundcloud.url))}" data-href="soundcloud.url" target="_blank" rel="noopener">${T('soundcloud.cardTitle', 'span', 'prof__t')}${T('soundcloud.cardText', 'span', 'prof__x')}${T('soundcloud.btn', 'span', 'prof__b')}</a>
@@ -124,17 +276,17 @@
           : `<span class="ig"><b>REEL</b><span>INSTAGRAM</span><u>${esc(v.id)}</u></span>`;
         return `<div data-item class="vid vid--${wide ? 'w' : 't'}"><button class="video__cover${yt ? '' : ' is-ig'}" type="button" data-vid="${i}" aria-label="Abrir video">${inner}</button><a class="video__link" href="${url}" target="_blank" rel="noopener">${yt ? 'YT' : 'IG'} ↗</a></div>`;
       };
-      const videos = sec('videos', `<div class="videos" data-list="videos.items" data-add="video">${d.videos.items.map(vid).join('')}</div>`);
+      const videos = sec('videos', `${d.videos.items.length ? '' : aviso('Demo: sin videos. Acá van los videos en vivo del artista (YouTube o Instagram).')}<div class="videos" data-list="videos.items" data-add="video">${d.videos.items.map(vid).join('')}</div>`);
 
       const row = (k, v, x = '') => `<div${x}><dt>${k}</dt><dd>${v}</dd></div>`;
       const spec = d.bio.facts.slice(0, 3).map((f, i) => row(T(`bio.facts.${i}.k`), T(`bio.facts.${i}.v`))).join('')
         + row(T('ui.email'), T('contacto.email')) + row(T('ui.instagram'), T('contacto.instagramLabel'))
-        + row(T('ui.soundcloud'), esc(String(d.soundcloud.url).replace(/^https?:\/\/(www\.)?/, '')), ' data-href="soundcloud.url"');
+        + row(T('ui.soundcloud'), esc(String(d.soundcloud.url).replace(/^https?:\/\/(www\.)?/, '') || 'Próximamente (demo)'), ' data-href="soundcloud.url"');
       const bt = (p, cls, attr) => (ed ? T(p, 'span', cls) : `<button class="${cls}" type="button" ${attr}>${esc(get(d, p))}</button>`);
-      const press = sec('fotos', `<div class="press">
+      const press = sec('fotos', `${d.fotos.items.length ? '' : aviso('Demo: todavía no hay fotos cargadas.')}<div class="press">
         <div class="press__bio">${T('fotos.bioCorta', 'p', 'press__short')}<div class="act">${bt('ui.copyShort', 'b', 'data-copy="short"')}${bt('ui.copyFull', 'b', 'data-copy="full"')}</div></div>
         <dl class="spec">${spec}</dl></div>
-        <div class="mosaic" id="mosaic" data-list="fotos.items" data-add="photo">${d.fotos.items.map((o, i) => `<figure class="m p${i % 3}" data-item data-photo="fotos.items.${i}"><img src="${esc(S.src(o.src))}" alt="${esc(o.alt)}" style="object-position:center ${o.pos}%" loading="lazy"><a class="dl" href="${esc(S.src(o.src))}" download="franco-sanchez-${i + 1}.jpg">${T('ui.dl')}</a></figure>`).join('')}</div>
+        <div class="mosaic" id="mosaic" data-list="fotos.items" data-add="photo">${d.fotos.items.map((o, i) => `<figure class="m p${i % 3}" data-item data-photo="fotos.items.${i}"><img src="${esc(S.src(o.src))}" alt="${esc(o.alt)}" style="object-position:center ${o.pos}%" loading="lazy"><a class="dl" href="${esc(S.src(o.src))}" download="${slug(d.hero)}-${i + 1}.jpg">${T('ui.dl')}</a></figure>`).join('')}</div>
         ${bt('ui.zip', 'b b--zip', 'data-zip')}`);
 
       const soc = `<div class="soc"><a href="${esc(safe(c.instagram))}" data-href="contacto.instagram" target="_blank" rel="noopener">${T('contacto.instagramLabel')}</a><a href="${esc(safe(d.soundcloud.url))}" data-href="soundcloud.url" target="_blank" rel="noopener">${T('contacto.btnSc')}</a></div>`;
@@ -154,9 +306,15 @@
         <div class="sheet" id="sheet" hidden><button class="sheet__x" type="button" data-sheet aria-label="Cerrar"></button><nav class="sheet__in" aria-label="Índice">${links}</nav></div>`;
 
       for (const k of ['tag', 'sheet', 'stream', 'clip', 'plate']) document.documentElement.style.setProperty('--t-' + k, JSON.stringify(String(d.ui[k])));
-      document.getElementById('app').innerHTML = hero + nav + `<main>${audio}${bio}${videos}${press}${contacto}</main><footer class="footer wrap">${T('footer')}</footer>` + dock;
+      document.getElementById('app').innerHTML = hero + nav + `<main>${audio}${bio}${videos}${press}${contacto}</main><footer class="footer wrap">${T('footer')} <span>· Demo: artista ficticio</span></footer>` + dock;
     }
   };
+
+  const SIN_FOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="800" height="1000" fill="#131316"/><text x="400" y="500" fill="#d4ff00" font-family="monospace" font-size="30" text-anchor="middle">DEMO · IMAGEN NO DISPONIBLE</text></svg>');
+  document.addEventListener('error', (e) => {
+    const i = e.target;
+    if (i.tagName === 'IMG' && i.closest('[data-photo], .md__c') && i.src !== SIN_FOTO) i.src = SIN_FOTO;
+  }, true);
 
   window.Site = Site;
 })();
