@@ -19,7 +19,7 @@
   const items = () => S.data.soundcloud.items;
   const open = (u) => window.open(u || S.data.soundcloud.url, '_blank', 'noopener');
   const setUI = () => {
-    const t = items()[A.i];
+    const t = items().length ? items()[A.i] : A.now;
     $$('.trk').forEach((r) => r.classList.toggle('is-on', +r.dataset.i === A.i));
     $$('[data-now]').forEach((e) => (e.textContent = t ? t.title : 'Play'));
     if (t) $$('[data-hero-t]').forEach((e) => (e.textContent = t.title));
@@ -31,36 +31,41 @@
   };
   const play = (i) => {
     const it = items();
-    if (!it.length) return open();
+    if (!A.w || !A.ready) { A.want = true; preload(); return toast(A.fail ? 'No se pudo cargar el audio' : 'Cargando audio…'); }
+    if (!it.length) return A.w.toggle();   // sin lista propia: suena el perfil
     i = i === 'cur' ? (A.i < 0 ? 0 : A.i) : +i;
     i = (i + it.length) % it.length;
-    if (!A.w || !A.ready) return open(it[i].url);
     if (i === A.i) return A.w.toggle();
     if (A.i < 0 && i === 0 && A.pre) { A.i = 0; setUI(); return A.w.play(); }
     A.i = i; A.pre = false; setUI(); prog(0, 0);
     A.w.load(it[i].url, { auto_play: true, hide_related: true, show_comments: false, visual: false });
   };
-  const step = (n) => play((A.i < 0 ? 0 : A.i) + n);
+  const step = (n) => (items().length ? play((A.i < 0 ? 0 : A.i) + n) : A.w && A.ready && (n > 0 ? A.w.next() : A.w.prev()));
   const pause = () => A.w && A.ready && A.w.pause();
   const bind = (f) => {
     const W = (A.w = window.SC.Widget(f)), E = window.SC.Widget.Events;
-    W.bind(E.READY, () => { if (!A.ready) { A.ready = true; A.pre = true; } });
-    W.bind(E.PLAY, () => document.body.classList.add('is-play'));
+    W.bind(E.READY, () => { if (!A.ready) { A.ready = true; A.pre = true; if (A.want) { A.want = false; play('cur'); } } });
+    W.bind(E.PLAY, () => {
+      document.body.classList.add('is-play');
+      if (!items().length) W.getCurrentSound((t) => { if (t) { A.now = t; setUI(); } });
+    });
     W.bind(E.PAUSE, () => document.body.classList.remove('is-play'));
-    W.bind(E.FINISH, () => step(1));
+    W.bind(E.FINISH, () => { if (items().length) step(1); });   // en el perfil, el widget pasa solo al siguiente
     W.bind(E.PLAY_PROGRESS, (e) => prog(e.relativePosition, e.currentPosition));
     W.bind(E.ERROR, () => { A.ready = false; });
   };
   const preload = () => {
-    const t = items()[0];
-    if (!t || !t.url || A.f) return;
+    const url = items()[0]?.url || S.data.soundcloud.url;
+    if (!url || A.f) return;
     const f = (A.f = document.createElement('iframe'));
-    f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(t.url) + '&auto_play=false&hide_related=true&show_comments=false&visual=false';
+    f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&auto_play=false&hide_related=true&show_comments=false&visual=false';
     f.title = 'SoundCloud'; f.allow = 'autoplay'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
     f.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
     document.body.append(f);
     const s = document.createElement('script');
-    s.src = 'https://w.soundcloud.com/player/api.js'; s.onload = () => bind(f); document.head.append(s);
+    s.src = 'https://w.soundcloud.com/player/api.js'; s.onload = () => bind(f);
+    s.onerror = () => { A.fail = true; toast('No se pudo cargar el audio'); };
+    document.head.append(s);
   };
 
   /* ---------- Nav ---------- */
