@@ -1,6 +1,6 @@
 /* Panel /admin: login con token, edición inline y publicación vía GitHub Contents API. */
 const GITHUB_OWNER = 'Tomasanfo';
-const GITHUB_REPO = 'PKit';
+const GITHUB_REPO = 'preskitpreset';
 const GITHUB_BRANCH = 'main';
 
 (() => {
@@ -57,6 +57,20 @@ const GITHUB_BRANCH = 'main';
     }
   }
 
+  /* Explica por qué GitHub rechazó la escritura */
+  async function why() {
+    try {
+      const r = await fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' });
+      const me = (await r.json()).login || '?', repo = await gh(''), fine = token.startsWith('github_pat_');
+      const who = `El token es de la cuenta "${me}". `;
+      if (fine && repo.owner.type === 'User' && me.toLowerCase() !== GITHUB_OWNER.toLowerCase())
+        return who + `El repo es de "${GITHUB_OWNER}": un token fine-grained no puede escribir en el repo de otra persona. Usá un token classic con public_repo.`;
+      if (!repo.permissions?.push) return who + 'Esa cuenta no tiene permiso de escritura en el repo: el dueño tiene que invitarla como colaborador.';
+      if (fine) return who + `Al token le falta Contents: Read and write sobre ${GITHUB_REPO}.`;
+      return who + 'Al token classic le falta el permiso public_repo (o repo si es privado).';
+    } catch (e) { return 'No se pudo diagnosticar: ' + e.message; }
+  }
+
   async function publish() {
     $('#pub').disabled = true; status('Publicando…');
     try {
@@ -69,7 +83,11 @@ const GITHUB_BRANCH = 'main';
       const r = await gh('/contents/data/content.json', { method: 'PUT', body: JSON.stringify({ message: 'Admin: actualiza contenido', content: b64(json), sha, branch: GITHUB_BRANCH }) });
       sha = r.content.sha; mark(false);
       status('Publicado. El sitio público se actualiza en ~1 minuto.');
-    } catch (e) { status('Error al publicar: ' + e.message, true); $('#pub').disabled = false; }
+    } catch (e) {
+      status('Error al publicar: ' + e.message, true);
+      if (e.status === 403 || e.status === 404) status(await why(), true);
+      $('#pub').disabled = false;
+    }
   }
 
   /* ---------- Fotos: redimensionar y comprimir en el navegador ---------- */
