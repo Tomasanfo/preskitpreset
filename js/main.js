@@ -70,7 +70,7 @@
     if (a) { i.style.width = a.offsetWidth + 'px'; i.style.transform = `translateX(${a.offsetLeft}px)`; }
   };
   const mark = (id) => {
-    $$('.nav__l a,.sheet__in a').forEach((a) => a.classList.toggle('is-on', a.hash === '#' + id));
+    $$('.nav__l a,.sheet__in a,.dock a').forEach((a) => a.classList.toggle('is-on', a.hash === '#' + id));
     const c = $('.nav__cta'); if (c) c.hidden = id === 'contacto';
     ind();
   };
@@ -143,17 +143,18 @@
   };
 
   /* ---------- Booking ---------- */
-  const TX = { Club: 'una fecha en club', Festival: 'una fecha en festival', Privado: 'un evento privado' };
+  const TX = { Club: ['club', 'clubText'], Festival: ['festival', 'festivalText'], Privado: ['private', 'privateText'] };
   const bk = { t: 'Club' };
   const bkMsg = () => {
     const d = $('#bk-d').value, p = $('#bk-p').value.trim();
-    $('#bk-m').value = `Hola Franco, quería consultar disponibilidad para ${TX[bk.t]}${d ? ' el ' + d.split('-').reverse().join('/') : ''}${p ? ' en ' + p : ''}. ¿Me pasás cachet y condiciones? Gracias.`;
+    const v = { tipo: S.data.ui[TX[bk.t][1]], fecha: d ? ' el ' + d.split('-').reverse().join('/') : '', lugar: p ? ' en ' + p : '' };
+    $('#bk-m').value = S.data.ui.template.replace(/\{(tipo|fecha|lugar)\}/g, (_, k) => v[k]);
     bkLinks();
   };
   const bkLinks = () => {
     const m = encodeURIComponent($('#bk-m').value), wa = $('[data-wa]');
     if (wa) wa.href = `https://wa.me/${S.wa()}?text=${m}`;
-    $('[data-mail]').href = `mailto:${S.data.contacto.email}?subject=${encodeURIComponent('Booking ' + bk.t)}&body=${m}`;
+    $('[data-mail]').href = `mailto:${S.data.contacto.email}?subject=${encodeURIComponent('Booking ' + S.data.ui[TX[bk.t][0]])}&body=${m}`;
   };
 
   /* ---------- Eventos ---------- */

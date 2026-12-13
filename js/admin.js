@@ -155,7 +155,10 @@ const GITHUB_BRANCH = 'main';
   /* Texto plano, sin Enter ni HTML pegado */
   app.addEventListener('input', (e) => {
     const t = e.target.closest('[data-path]');
-    if (t) { S.set(S.data, t.dataset.path, t.textContent); mark(true); }
+    if (!t) return;
+    S.set(S.data, t.dataset.path, t.textContent); mark(true);
+    // El mismo dato puede verse en dos lugares (ej. Bio y Press): se actualizan juntos.
+    app.querySelectorAll(`[data-path="${t.dataset.path}"]`).forEach((o) => { if (o !== t) o.textContent = t.textContent; });
   });
   app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.closest('[data-path]')) { e.preventDefault(); e.target.blur(); } });
   app.addEventListener('paste', (e) => {
