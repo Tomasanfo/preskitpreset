@@ -1,6 +1,6 @@
 /* Panel /admin: login con token, edición inline y publicación vía GitHub Contents API. */
-const GITHUB_OWNER = 'Tomasanfo';
-const GITHUB_REPO = 'preskitpreset';
+const GITHUB_OWNER = 'fsanchezbooking';
+const GITHUB_REPO = 'FSanchez';
 const GITHUB_BRANCH = 'main';
 
 (() => {
