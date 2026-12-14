@@ -339,3 +339,6 @@ h2{font-size:calc(clamp(76px,17vw,200px)*var(--ds))}
 @media(max-width:760px){.hero__name{font-size:calc(27vw*var(--ds))}.dock{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}}
 @media(min-width:761px){.hero__name{font-size:calc(clamp(110px,18vw,300px)*var(--ds))}}
 .hero__photo:empty,.ficha__photo:empty{display:none}
+
+/* Escritorio: el nombre se parte por palabra, no por letra (min-content + overflow-wrap:anywhere lo rompía) */
+@media(min-width:761px){.hero__name{overflow-wrap:normal}}

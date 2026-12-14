@@ -3,6 +3,7 @@
   if (!S || S.edit) return;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fmt = (ms) => { const s = Math.floor((ms || 0) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const MSG = (k) => (S.data?.ui?.msg || S.DEFAULT.ui.msg)[k];
   const A = { w: null, i: -1, ready: false, dur: 0, f: null };
   let io, io2, mo = null;
 
@@ -22,7 +23,7 @@
   const setUI = () => {
     const t = items().length ? items()[A.i] : A.now;
     $$('.trk').forEach((r) => r.classList.toggle('is-on', +r.dataset.i === A.i));
-    $$('[data-now]').forEach((e) => (e.textContent = t ? t.title : 'Play'));
+    $$('[data-now]').forEach((e) => (e.textContent = t ? t.title : MSG('play')));
     if (t) $$('[data-hero-t]').forEach((e) => (e.textContent = t.title));
   };
   const prog = (rel, cur) => {
@@ -32,12 +33,12 @@
   };
   const play = (i) => {
     const it = items();
-    if (!conAudio()) return toast('Todavía no hay audio');
-    if (!A.w || !A.ready) { A.want = i; toast('Cargando audio…'); return preload(); }
+    if (!conAudio()) return toast(MSG('noAudio'));
+    if (!A.w || !A.ready) { A.want = i; toast(MSG('loading')); return preload(); }
     if (!it.length) return A.w.toggle();   // sin lista propia: suena el perfil
     i = i === 'cur' ? (A.i < 0 ? 0 : A.i) : +i;
     i = (i + it.length) % it.length;
-    if (!it[i].url) return toast('Este tema todavía no tiene audio');
+    if (!it[i].url) return toast(MSG('noTrackAudio'));
     if (i === A.i) return A.w.toggle();
     if (A.i < 0 && i === 0 && A.pre) { A.i = 0; setUI(); return A.w.play(); }
     A.i = i; A.pre = false; setUI(); prog(0, 0);
@@ -50,7 +51,7 @@
     clearTimeout(A.to); A.f?.remove();
     Object.assign(A, { f: null, w: null, ready: false, want: null, i: -1, dur: 0 });
     document.body.classList.remove('is-play');
-    toast('No se pudo cargar el audio. Tocá play para reintentar.');
+    toast(MSG('audioFail'));
   };
   const bind = (f) => {
     const W = (A.w = window.SC.Widget(f)), E = window.SC.Widget.Events;
@@ -89,7 +90,7 @@
   const addVol = () => {
     const q = $('.qp');
     if (!q || $('.qp__v', q)) return;
-    const v = Object.assign(document.createElement('input'), { type: 'range', className: 'qp__v', min: 0, max: 100, value: vol, ariaLabel: 'Volumen' });
+    const v = Object.assign(document.createElement('input'), { type: 'range', className: 'qp__v', min: 0, max: 100, value: vol, ariaLabel: MSG('volume') });
     v.style.setProperty('--v', vol + '%');
     q.append(v);
   };
@@ -139,9 +140,9 @@
     const k = b.dataset.copy, d = S.data, o = b.textContent;
     try {
       await copyText(k === 'short' ? d.fotos.bioCorta : k === 'full' ? d.bio.paragraphs.join('\n\n') : d.contacto.email);
-      b.textContent = 'COPIADO ✓'; b.classList.add('is-done'); toast('Copiado');
+      b.textContent = MSG('copiedBtn'); b.classList.add('is-done'); toast(MSG('copied'));
       setTimeout(() => { b.textContent = o; b.classList.remove('is-done'); }, 1600);
-    } catch { toast('No se pudo copiar'); }
+    } catch { toast(MSG('copyFail')); }
   };
   const T4 = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   const crc = (u) => { let c = -1; for (let i = 0; i < u.length; i++) c = T4[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
@@ -159,7 +160,7 @@
   };
   const doZip = async (b) => {
     const o = b.textContent, d = S.data, enc = new TextEncoder();
-    b.disabled = true; b.textContent = 'ARMANDO…';
+    b.disabled = true; b.textContent = MSG('zipBusy');
     try {
       const files = [];
       for (const [i, p] of d.fotos.items.entries()) {
@@ -169,7 +170,7 @@
       files.push({ n: 'bio-corta.txt', d: enc.encode(d.fotos.bioCorta) }, { n: 'bio-completa.txt', d: enc.encode(d.bio.paragraphs.join('\n\n')) }, { n: 'contacto.txt', d: enc.encode(d.contacto.email) });
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(zip(files)), download: `${S.slug(d.hero)}-presskit.zip` });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    } catch { toast('No se pudo armar el .zip'); }
+    } catch { toast(MSG('zipFail')); }
     b.disabled = false; b.textContent = o;
   };
 
@@ -178,7 +179,7 @@
   const bk = { t: 'Club' };
   const bkMsg = () => {
     const d = $('#bk-d').value, p = $('#bk-p').value.trim();
-    const v = { tipo: S.data.ui[TX[bk.t][1]], fecha: d ? ' el ' + d.split('-').reverse().join('/') : '', lugar: p ? ' en ' + p : '' };
+    const v = { tipo: S.data.ui[TX[bk.t][1]], fecha: d ? (' ' + MSG('on') + ' ') + d.split('-').reverse().join('/') : '', lugar: p ? (' ' + MSG('in') + ' ') + p : '' };
     if (!bk.edited) $('#bk-m').value = S.data.ui.template.replace(/\{(tipo|fecha|lugar)\}/g, (_, k) => v[k]);
     bkLinks();
   };
@@ -186,13 +187,13 @@
     const m = encodeURIComponent($('#bk-m').value), wa = $('[data-wa]');
     if (wa) wa.href = `https://wa.me/${S.wa()}?text=${m}`;
     const ml = $('[data-mail]');
-    if (ml) ml.href = `mailto:${S.data.contacto.email}?subject=${encodeURIComponent('Booking ' + S.data.ui[TX[bk.t][0]])}&body=${m}`;
+    if (ml) ml.href = `mailto:${S.data.contacto.email}?subject=${encodeURIComponent(MSG('subject') + ' ' + S.data.ui[TX[bk.t][0]])}&body=${m}`;
   };
 
   /* ---------- Eventos ---------- */
   document.addEventListener('click', (e) => {
     const t = e.target, q = (s) => t.closest(s); let el;
-    if (q('a[target="_blank"][href="#"]')) { e.preventDefault(); return toast('Todavía no hay un link cargado'); }
+    if (q('a[target="_blank"][href="#"]')) { e.preventDefault(); return toast(MSG('noLink')); }
     if ((el = q('[data-play]'))) play(el.dataset.play);
     else if ((el = q('[data-step]'))) step(+el.dataset.step);
     else if ((el = q('[data-seek],.qp__w'))) { const r = el.getBoundingClientRect(); if (A.w && A.dur) A.w.seekTo((A.dur * (e.clientX - r.left)) / r.width); }
@@ -244,7 +245,7 @@
       document.readyState === 'complete' ? preload() : addEventListener('load', preload);
     } catch (e) {
       console.error('Error al iniciar el sitio:', e);
-      document.getElementById('app').innerHTML = '<p style="padding:40px">No se pudo mostrar el contenido. Probá recargar en unos minutos.</p>';
+      document.getElementById('app').innerHTML = '<p style="padding:40px">' + MSG('loadFail') + '</p>';
     }
   });
 })();
