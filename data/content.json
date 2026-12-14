@@ -1,81 +1,223 @@
 {
   "meta": {
-    "title": "Press Kit"
+    "title": "Keta Power | Press Kit"
   },
   "hero": {
-    "name1": "",
-    "name2": "",
-    "tag": "",
-    "lead": "",
+    "name1": "KETA",
+    "name2": "POWER",
+    "tag": "Hard Techno / Acid · Buenos Aires",
+    "lead": "Sets de 140 a 160 BPM, percusión sin permiso y acid que se te queda en el pecho.",
     "btn1": "Escuchar",
     "btn2": "Booking",
     "photo": {
-      "src": "",
-      "alt": "",
-      "pos": 50
+      "src": "assets/hero.jpg",
+      "alt": "Keta Power, imagen principal",
+      "pos": 35
     }
   },
   "bio": {
     "kicker": "Bio",
     "title": "Bio",
-    "paragraphs": [],
+    "paragraphs": [
+      "Keta Power es un proyecto de hard techno y acid nacido en los sótanos de Buenos Aires. Sets de 140 a 160 BPM, bombos que no piden permiso y una selección que mezcla rave noventosa con producción actual.",
+      "Desde 2017 recorre clubes y festivales de Argentina y Uruguay, y en 2025 hizo su debut europeo con una gira de seis fechas. Cada set se arma en vivo con tres reproductores, un mixer analógico y mucho riesgo.",
+      "En 2026 lanzó el EP «Voltaje Ciego» y cerró la temporada de verano en el Festival Marea Alta, con más de 8.000 personas bailando bajo la lluvia."
+    ],
     "photo": {
-      "src": "",
-      "alt": "",
-      "pos": 50
+      "src": "assets/bio.jpg",
+      "alt": "Keta Power en cabina",
+      "pos": 40
     },
-    "facts": [],
+    "facts": [
+      {
+        "k": "Género",
+        "v": "Hard Techno / Acid"
+      },
+      {
+        "k": "Base",
+        "v": "Buenos Aires, Argentina"
+      },
+      {
+        "k": "Formato",
+        "v": "DJ set / Live hybrid"
+      },
+      {
+        "k": "BPM",
+        "v": "140 – 160"
+      },
+      {
+        "k": "Activo desde",
+        "v": "2017"
+      },
+      {
+        "k": "Duración de set",
+        "v": "2 a 4 horas"
+      }
+    ],
     "productorasTitle": "Productoras",
-    "productoras": [],
+    "productoras": [
+      "Voltaje Colectivo",
+      "Nocturna Records",
+      "Fábrica de Ruido",
+      "Sótano 21 Producciones"
+    ],
     "lineupTitle": "Cabinas",
-    "lineup": [],
-    "plazas": []
+    "lineup": [
+      "Sótano 21 · Buenos Aires",
+      "Planta Baja Club · Rosario",
+      "Hangar Eléctrico · Córdoba",
+      "Festival Marea Alta · Mar del Plata",
+      "La Usina Negra · Montevideo",
+      "Nave Cero · Berlín"
+    ],
+    "plazas": [
+      "Buenos Aires",
+      "Rosario",
+      "Córdoba",
+      "Mendoza",
+      "Mar del Plata",
+      "Montevideo",
+      "Santiago de Chile",
+      "Berlín"
+    ]
   },
   "soundcloud": {
     "kicker": "Audio",
     "title": "Audio",
-    "sub": "",
-    "url": "",
+    "sub": "Sets en vivo, edits y temas propios.",
+    "url": "https://soundcloud.com/keta-power-demo",
     "cardTitle": "SoundCloud",
-    "cardText": "Sets y temas.",
+    "cardText": "Todos los sets y lanzamientos en un solo lugar.",
     "btn": "Abrir perfil",
-    "items": []
+    "items": [
+      {
+        "title": "Voltaje Ciego",
+        "url": "https://soundcloud.com/keta-power-demo/voltaje-ciego",
+        "meta": "EP · 150 BPM"
+      },
+      {
+        "title": "Acid Rain 303",
+        "url": "https://soundcloud.com/keta-power-demo/acid-rain-303",
+        "meta": "Original · 148 BPM"
+      },
+      {
+        "title": "Sótano 21 (Live Set)",
+        "url": "https://soundcloud.com/keta-power-demo/sotano-21",
+        "meta": "Set en vivo · 62 min"
+      },
+      {
+        "title": "Kick Machine",
+        "url": "https://soundcloud.com/keta-power-demo/kick-machine",
+        "meta": "Original · 155 BPM"
+      },
+      {
+        "title": "Neón Fantasma",
+        "url": "https://soundcloud.com/keta-power-demo/neon-fantasma",
+        "meta": "Edit · 145 BPM"
+      },
+      {
+        "title": "Marea Alta Closing",
+        "url": "https://soundcloud.com/keta-power-demo/marea-alta-closing",
+        "meta": "Set en vivo · 75 min"
+      },
+      {
+        "title": "Cuerpo Eléctrico",
+        "url": "https://soundcloud.com/keta-power-demo/cuerpo-eléctrico",
+        "meta": "Original · 152 BPM"
+      },
+      {
+        "title": "Última Pista",
+        "url": "https://soundcloud.com/keta-power-demo/última-pista",
+        "meta": "Remix · 160 BPM"
+      }
+    ]
   },
   "videos": {
     "kicker": "Live",
     "title": "Live",
-    "sub": "",
-    "items": []
+    "sub": "Clips de cabina y after movies.",
+    "items": [
+      {
+        "type": "instagram",
+        "id": "C9xKpWr2LmQ"
+      },
+      {
+        "type": "instagram",
+        "id": "DAq7TnZb4Hs"
+      },
+      {
+        "type": "instagram",
+        "id": "DB2mVcY8uEd"
+      }
+    ]
   },
   "canales": {
     "kicker": "Canales",
     "title": "Canales",
-    "sub": "",
-    "cardText": "",
-    "items": []
+    "sub": "Escuchá a Keta Power donde quieras.",
+    "cardText": "Plataformas",
+    "items": [
+      {
+        "nombre": "Spotify",
+        "link": "https://open.spotify.com/artist/keta-power-demo"
+      },
+      {
+        "nombre": "Beatport",
+        "link": "https://www.beatport.com/artist/keta-power/000000"
+      },
+      {
+        "nombre": "Mixcloud",
+        "link": "https://www.mixcloud.com/keta-power-demo/"
+      },
+      {
+        "nombre": "YouTube Music",
+        "link": ""
+      }
+    ]
   },
   "fotos": {
     "kicker": "Press",
     "title": "Press",
     "sub": "Bio, fotos en alta y datos para prensa.",
-    "bioCorta": "",
-    "items": []
+    "bioCorta": "Keta Power (Buenos Aires) es DJ y productor/a de hard techno y acid. Desde 2017 toca en clubes y festivales de Argentina, Uruguay y Europa. En 2026 editó el EP «Voltaje Ciego».",
+    "items": [
+      {
+        "src": "assets/g-1.jpg",
+        "alt": "Keta Power, foto de prensa 1",
+        "pos": 50
+      },
+      {
+        "src": "assets/g-2.jpg",
+        "alt": "Keta Power, foto de prensa 2",
+        "pos": 50
+      },
+      {
+        "src": "assets/g-3.jpg",
+        "alt": "Keta Power, foto de prensa 3",
+        "pos": 50
+      },
+      {
+        "src": "assets/g-4.jpg",
+        "alt": "Keta Power, foto de prensa 4",
+        "pos": 50
+      }
+    ]
   },
   "contacto": {
     "kicker": "Booking",
     "title": "Booking",
     "sub": "Fechas, colaboraciones y prensa.",
-    "email": "",
-    "whatsapp": "",
+    "email": "booking@ketapower.example",
+    "whatsapp": "5491155550142",
     "btnMail": "Escribir por mail",
-    "instagram": "",
+    "instagram": "https://instagram.com/ketapower.demo",
     "instagramLabel": "Instagram",
     "btnSc": "SoundCloud"
   },
-  "footer": "",
+  "footer": "© 2026 Keta Power. Booking: booking@ketapower.example",
   "ui": {
-    "strip": "",
-    "loc": "",
+    "strip": "KETA POWER // HARD TECHNO · ACID",
+    "loc": "BUENOS AIRES, AR",
     "plazasTitle": "Plazas",
     "email": "Email",
     "instagram": "Instagram",
@@ -103,13 +245,31 @@
     "sheet": "TECH SPEC SHEET",
     "stream": "[AUDIO_STREAM]",
     "clip": "CLIP",
-    "plate": "PLATE"
+    "plate": "PLATE",
+    "msg": {
+      "noAudio": "Todavía no hay audio",
+      "loading": "Cargando audio…",
+      "noTrackAudio": "Este tema todavía no tiene audio",
+      "audioFail": "No se pudo cargar el audio. Tocá play para reintentar.",
+      "copied": "Copiado",
+      "copiedBtn": "COPIADO ✓",
+      "copyFail": "No se pudo copiar",
+      "zipBusy": "ARMANDO…",
+      "zipFail": "No se pudo armar el .zip",
+      "noLink": "Todavía no hay un link cargado",
+      "loadFail": "No se pudo mostrar el contenido. Probá recargar en unos minutos.",
+      "play": "Play",
+      "volume": "Volumen",
+      "on": "el",
+      "in": "en",
+      "subject": "Booking"
+    }
   },
   "theme": {
     "accent": "#d4ff00",
     "bg": "#080809",
     "surface": "#0e0e10",
     "text": "#f2f2f0",
-    "font": "original"
+    "font": "acid"
   }
 }
