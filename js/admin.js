@@ -1,25 +1,31 @@
 /* Panel /admin: login con token, edición inline y publicación vía GitHub Contents API. */
-/* Owner y repo salen de la URL de GitHub Pages: https://<owner>.github.io/<repo>/admin/ */
-const { owner: GITHUB_OWNER, repo: GITHUB_REPO } = (() => {
-  const host = window.location.hostname.toLowerCase().match(/^([a-z0-9-]+)\.github\.io$/);
-  const repo = window.location.pathname.split('/').filter(Boolean)[0];
-  return host && repo && !/^(admin|index\.html)$/i.test(repo)
-    ? { owner: host[1], repo }
-    : { owner: 'fsanchezbooking', repo: 'presskit-demo' };   // único respaldo (local o dominio propio)
-})();
-const GITHUB_BRANCH = 'main';
+/* Owner y repo salen de la URL de GitHub Pages; con dominio propio, de config.json o del login */
+let GITHUB_OWNER = '', GITHUB_REPO = '', GITHUB_BRANCH = '';
+const setRepo = (r) => { GITHUB_OWNER = r.owner; GITHUB_REPO = r.repo; GITHUB_BRANCH = r.branch || ''; };
+const KEY = () => `epk_token_${GITHUB_OWNER}_${GITHUB_REPO}`.toLowerCase();
+async function findRepo() {
+  const h = location.hostname.toLowerCase(), m = h.match(/^([a-z0-9-]+)\.github\.io$/);
+  if (m) {
+    const s = location.pathname.split('/').filter(Boolean)[0];
+    return { owner: m[1], repo: s && !/^(admin|index\.html)$/i.test(s) ? s : h };
+  }
+  try { const c = await (await fetch('../config.json', { cache: 'no-store' })).json(); if (c.owner && c.repo) return c; } catch (e) { console.warn(e); }
+  return null;
+}
 
 (() => {
-  const S = Site, API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
+  const S = Site, API = () => `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
   const $ = (s) => document.querySelector(s), app = $('#app');
 
-  let token = localStorage.getItem('demo_token') || '', sha = null, dirty = false;
+  let token = '', sha = null, dirty = false;
   const uploaded = new Set();
+  let live = new Set(), rev = 0;
+  const refs = (j) => new Set(j.match(/assets\/[^"\\]+/g) || []);
   S.edit = true;
 
   /* ---------- GitHub ---------- */
   async function gh(path, opt = {}) {
-    const r = await fetch(API + path, {
+    const r = await fetch(API() + path, {
       ...opt, cache: 'no-store',
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }
     });
@@ -32,6 +38,7 @@ const GITHUB_BRANCH = 'main';
 
   const status = (t, err) => { $('#st').textContent = t; $('#st').classList.toggle('err', !!err); };
   const mark = (v) => {
+    if (v) rev++;
     dirty = v; $('#bar').classList.toggle('dirty', v);
     $('#pub').disabled = !v; $('#disc').disabled = !v;
     status(v ? 'Cambios sin publicar' : 'Todo publicado');
@@ -40,7 +47,7 @@ const GITHUB_BRANCH = 'main';
   async function load() {
     try {
       const f = await gh('/contents/data/content.json?ref=' + GITHUB_BRANCH);   // última versión real, sin caché de Pages
-      sha = f.sha; S.data = JSON.parse(unb64(f.content));
+      sha = f.sha; S.data = JSON.parse(unb64(f.content)); live = refs(JSON.stringify(S.data));
       S.mount(); mark(false);
     } catch (e) {
       if (e.status !== 404) throw e;
@@ -68,6 +75,7 @@ const GITHUB_BRANCH = 'main';
     const isOwner = me.toLowerCase() === repo.owner.login.toLowerCase();
     if (fine && !isOwner && repo.owner.type === 'User')
       throw deny(who + `Un token fine-grained tiene que ser de la cuenta "${repo.owner.login}".`);
+    GITHUB_BRANCH ||= repo.default_branch;
     if (!repo.permissions?.push) throw deny(who + 'Esa cuenta no tiene permiso de escritura en el repo.');
     // Prueba real de escritura: un blob suelto, sin commit ni cambios visibles en el repo
     try {
@@ -82,19 +90,20 @@ const GITHUB_BRANCH = 'main';
   async function start() {
     try {
       await checkToken();
-      localStorage.setItem('demo_token', token);
+      localStorage.setItem(KEY(), token);
       $('#gate').hidden = true; $('#bar').hidden = false;
       await load();
     } catch (e) {
       console.error('Error de acceso:', e);
-      if (e.auth) localStorage.removeItem('demo_token');   // un corte de red no borra el token
+      if (e.auth) localStorage.removeItem(KEY());   // un corte de red no borra el token
       $('#gate').hidden = false; $('#bar').hidden = true;
       $('#gate-err').textContent = e.auth ? e.message : 'No se pudo conectar: ' + e.message;
     }
   }
 
+  const lock = (v) => document.querySelectorAll('#app,#bar,.apa').forEach((e) => (e.inert = v));
   async function publish() {
-    $('#pub').disabled = true; status('Publicando…');
+    const r0 = rev; lock(true); status('Publicando…');
     try {
       const json = JSON.stringify(S.data, null, 2) + '\n';
       for (const [p, url] of Object.entries(S.pending)) {
@@ -103,13 +112,23 @@ const GITHUB_BRANCH = 'main';
         uploaded.add(p);
       }
       const r = await gh('/contents/data/content.json', { method: 'PUT', body: JSON.stringify({ message: 'Admin: actualiza contenido', content: b64(json), sha, branch: GITHUB_BRANCH }) });
-      sha = r.content.sha; mark(false);
-      status('Publicado. El sitio público se actualiza en ~1 minuto.');
+      sha = r.content.sha;
+      // Borra las fotos que dejaron de usarse (solo después de guardar el contenido)
+      const now = refs(json); let left = 0;
+      for (const p of live) {
+        if (now.has(p)) continue;
+        try {
+          const f = await gh(`/contents/${p}?ref=${GITHUB_BRANCH}`);
+          await gh('/contents/' + p, { method: 'DELETE', body: JSON.stringify({ message: 'Admin: borra ' + p, sha: f.sha, branch: GITHUB_BRANCH }) });
+        } catch (e) { if (e.status !== 404) { left++; now.add(p); } }
+      }
+      live = now; mark(rev !== r0);
+      if (rev === r0) status('Publicado. El sitio se actualiza en ~1 minuto.' + (left ? ` Quedaron ${left} fotos viejas sin borrar.` : ''));
     } catch (e) {
       status('Error al publicar: ' + e.message, true);
       if ([401, 403, 404].includes(e.status)) await checkToken().catch((x) => status(x.message, true));
       $('#pub').disabled = false;
-    }
+    } finally { lock(false); }
   }
 
   /* ---------- Fotos: redimensionar y comprimir en el navegador ---------- */
@@ -174,7 +193,9 @@ const GITHUB_BRANCH = 'main';
       add.onclick = () => {
         if (kind === 'photo') pick((url) => { arr.push({ src: newPath('g', url), alt: `${S.data.hero.name1} ${S.data.hero.name2} en cabina`, pos: 50 }); changed(); });
         else if (kind === 'video') {
-          const v = S.parseVideo(prompt('Pegá el link del video (YouTube, Shorts, youtu.be o reel de Instagram):'));
+          const u = prompt('Pegá el link del video (YouTube, Shorts, youtu.be o reel de Instagram):');
+          if (!u) return;
+          const v = S.parseVideo(u);
           if (v) { arr.push(v); changed(); } else status('No reconocí ese link', true);
         } else { arr.push(JSON.parse(l.dataset.new)); changed(); }
       };
@@ -195,7 +216,7 @@ const GITHUB_BRANCH = 'main';
       t.className = 'adm-photo'; t.contentEditable = false;
       t.innerHTML = `<button type="button">Cambiar foto</button><button type="button" data-alt>Descripción</button><label>Encuadre <input type="range" min="0" max="100" value="${o.pos}"></label>`;
       t.querySelector('button').onclick = (e) => { e.stopPropagation(); pick((url) => { o.src = newPath(kind, url); changed(); }); };
-      t.querySelector('input').oninput = (e) => { o.pos = +e.target.value; el.querySelector('img').style.objectPosition = `center ${o.pos}%`; mark(true); };
+      t.querySelector('input').oninput = (e) => { o.pos = +e.target.value; const im = el.querySelector('img'); if (im) im.style.objectPosition = `center ${o.pos}%`; mark(true); };
       t.querySelector('[data-alt]').onclick = (e) => {
         e.stopPropagation();
         const v = prompt('Descripción de la foto (no se ve: la usan buscadores y lectores de pantalla):', o.alt);
@@ -245,7 +266,31 @@ const GITHUB_BRANCH = 'main';
   const helpBtn = btn($('#bar'), 'Ocultar ayuda', 'Mostrar u ocultar las explicaciones', () => {
     helpBtn.textContent = document.body.classList.toggle('no-tips') ? 'Ver ayuda' : 'Ocultar ayuda';
   });
-  S.after = () => { decorate(); addTips(); };
+  /* ---------- Apariencia ---------- */
+  const LBL = { accent: 'Color principal / efectos', bg: 'Fondo', surface: 'Tarjetas / paneles', text: 'Texto' };
+  const pn = document.createElement('aside');
+  pn.className = 'apa'; pn.hidden = true;
+  pn.innerHTML = `<h3>Paletas</h3><div class="apa__g">${Object.entries(Theme.PRESETS).map(([n, p]) => `<button type="button" data-pre="${n}"><i style="background:${p[0]}"></i>${n}</button>`).join('')}</div>
+    <h3>Ajuste propio</h3>${Theme.KEYS.map((k) => `<label>${LBL[k]}<span><input type="color" data-c="${k}"><input type="text" data-c="${k}" maxlength="7" aria-label="HEX ${LBL[k]}"></span></label>`).join('')}
+    <h3>Tipografías</h3><div class="apa__g">${Object.entries(Theme.FONTS).map(([k, f]) => `<button type="button" data-font="${k}">${f[0]}<small>${f[1]} + ${f[2]}</small></button>`).join('')}</div>
+    <button type="button" data-rst>Restaurar defecto</button>`;
+  document.body.append(pn);
+  const sync = () => {
+    const t = S.data.theme;
+    pn.querySelectorAll('[data-c]').forEach((i) => { if (i !== document.activeElement) i.value = t[i.dataset.c]; });
+    pn.querySelectorAll('[data-font]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.font === t.font));
+  };
+  const setT = (o) => { S.data.theme = { ...S.data.theme, ...o }; Theme.apply(S.data.theme); mark(true); sync(); };
+  pn.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const p = Theme.PRESETS[b.dataset.pre];
+    if (p) setT(Object.fromEntries(Theme.KEYS.map((k, i) => [k, p[i]])));
+    else if (b.dataset.font) setT({ font: b.dataset.font });
+    else if ('rst' in b.dataset) setT(Theme.DEF);
+  });
+  pn.addEventListener('input', (e) => { const k = e.target.dataset.c; if (k && Theme.hex(e.target.value)) setT({ [k]: e.target.value.toLowerCase() }); });
+  btn($('#bar'), 'Apariencia', 'Colores y tipografías', () => { if (!S.data) return; pn.hidden = !pn.hidden; sync(); });
+  S.after = () => { decorate(); addTips(); sync(); };
 
   /* Texto plano, sin Enter ni HTML pegado */
   app.addEventListener('input', (e) => {
@@ -268,7 +313,15 @@ const GITHUB_BRANCH = 'main';
   }, true);
 
   /* ---------- Controles ---------- */
-  $('#gate-form').onsubmit = (e) => { e.preventDefault(); token = $('#token').value.trim(); $('#gate-err').textContent = ''; start(); };
+  $('#gate-form').onsubmit = (e) => {
+    e.preventDefault(); $('#gate-err').textContent = '';
+    if (!$('#repo-f').hidden) {
+      const owner = $('#owner').value.trim(), repo = $('#repo').value.trim();
+      if (!owner || !repo) { $('#gate-err').textContent = 'Completá usuario y repositorio.'; return; }
+      setRepo({ owner, repo }); localStorage.setItem('epk_repo', owner + '/' + repo);
+    }
+    token = $('#token').value.trim(); start();
+  };
   $('#pub').onclick = publish;
   btn($('#bar'), 'Título de pestaña', 'Texto de la pestaña del navegador', () => {
     const v = S.data && prompt('Título de la pestaña del navegador:', S.data.meta.title);
@@ -276,10 +329,15 @@ const GITHUB_BRANCH = 'main';
   });
   $('#disc').onclick = () => { if (confirm('¿Descartar todos los cambios sin publicar?')) load().catch((e) => status(e.message, true)); };
   $('#out').onclick = () => {
-    try { localStorage.removeItem('demo_token'); sessionStorage.removeItem('demo_token'); } catch (e) { console.warn(e); }
+    try { localStorage.removeItem(KEY()); } catch (e) { console.warn(e); }
     location.reload();
   };
   addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
-  if (token) start(); else $('#gate').hidden = false;
+  findRepo().then((r) => {
+    localStorage.removeItem('demo_token');   // clave compartida de versiones anteriores
+    if (r) { setRepo(r); token = localStorage.getItem(KEY()) || ''; }
+    else { $('#repo-f').hidden = false; [$('#owner').value, $('#repo').value = ''] = (localStorage.getItem('epk_repo') || '').split('/'); }
+    if (token) start(); else $('#gate').hidden = false;
+  });
 })();

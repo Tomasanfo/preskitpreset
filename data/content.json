@@ -1,156 +1,81 @@
 {
   "meta": {
-    "title": "Nico Veltra | DJ Melodic Techno | Press Kit"
+    "title": "Press Kit"
   },
   "hero": {
-    "name1": "Nico",
-    "name2": "Veltra",
-    "tag": "Melodic Techno envolvente. Indie Dance con nervio. Tensión que crece.",
-    "lead": "DJ de Puerto Aurora.",
+    "name1": "",
+    "name2": "",
+    "tag": "",
+    "lead": "",
     "btn1": "Escuchar",
     "btn2": "Booking",
     "photo": {
-      "src": "assets/hero.jpg",
-      "alt": "Imagen de demo: portada de Nico Veltra",
+      "src": "",
+      "alt": "",
       "pos": 50
     }
   },
   "bio": {
     "kicker": "Bio",
     "title": "Bio",
-    "paragraphs": [
-      "Nico Veltra es un DJ de Puerto Aurora con un sonido centrado en el Melodic Techno y el Indie Dance: melodías envolventes, bajos firmes y tensión que crece sin apuro.",
-      "Sus sets arrancan con capas atmosféricas y avanzan hacia ritmos más directos, con sintetizadores analógicos y cortes pensados para la pista.",
-      "Pasó por salas y ciclos de Puerto Aurora y alrededores. Trabajó junto a productoras como Colectivo Bruma, Sala Prisma, Ciclo Marejada y Noches Boreal, y compartió cabina con artistas como Lía Cobalto, Teo Marlín, Dúo Salitre, Ada Nimbus y Bruno Farolero.",
-      "Su propuesta busca un recorrido con identidad: emoción y energía en partes iguales, con una estética nocturna y costera."
-    ],
+    "paragraphs": [],
     "photo": {
-      "src": "assets/bio.jpg",
-      "alt": "Imagen de demo: Nico Veltra en cabina",
-      "pos": 40
+      "src": "",
+      "alt": "",
+      "pos": 50
     },
-    "facts": [
-      {
-        "k": "Sonido",
-        "v": "Melodic Techno"
-      },
-      {
-        "k": "También toca",
-        "v": "Indie Dance"
-      },
-      {
-        "k": "Base",
-        "v": "Puerto Aurora"
-      },
-      {
-        "k": "Presentaciones",
-        "v": "Salas y ciclos de la Costa Cobalto"
-      }
-    ],
+    "facts": [],
     "productorasTitle": "Productoras",
-    "productoras": [
-      "Colectivo Bruma",
-      "Sala Prisma",
-      "Ciclo Marejada",
-      "Noches Boreal"
-    ],
+    "productoras": [],
     "lineupTitle": "Cabinas",
-    "lineup": [
-      "Lía Cobalto",
-      "Teo Marlín",
-      "Dúo Salitre",
-      "Ada Nimbus",
-      "Bruno Farolero"
-    ],
-    "plazas": [
-      "Puerto Aurora",
-      "Villa Bruma",
-      "Costa Cobalto"
-    ]
+    "lineup": [],
+    "plazas": []
   },
   "soundcloud": {
     "kicker": "Audio",
     "title": "Audio",
-    "sub": "Sets y producciones de Nico.",
+    "sub": "",
     "url": "",
-    "cardTitle": "Nico Veltra en SoundCloud",
-    "cardText": "Demo: acá va el perfil con sets y temas.",
+    "cardTitle": "SoundCloud",
+    "cardText": "Sets y temas.",
     "btn": "Abrir perfil",
     "items": []
   },
   "videos": {
     "kicker": "Live",
     "title": "Live",
-    "sub": "Nico en cabina.",
+    "sub": "",
     "items": []
   },
   "canales": {
     "kicker": "Canales",
     "title": "Canales",
-    "sub": "Sets y producciones subidos por las productoras.",
-    "cardText": "Sets y producciones de Nico en su canal.",
-    "items": [
-      {
-        "nombre": "Colectivo Bruma",
-        "link": ""
-      },
-      {
-        "nombre": "Sala Prisma",
-        "link": ""
-      },
-      {
-        "nombre": "Ciclo Marejada",
-        "link": ""
-      },
-      {
-        "nombre": "Noches Boreal",
-        "link": ""
-      }
-    ]
+    "sub": "",
+    "cardText": "",
+    "items": []
   },
   "fotos": {
     "kicker": "Press",
     "title": "Press",
     "sub": "Bio, fotos en alta y datos para prensa.",
-    "bioCorta": "Nico Veltra es DJ de Puerto Aurora. Su sonido combina Melodic Techno e Indie Dance, con melodías envolventes y bajos firmes. Tocó en salas y ciclos de la Costa Cobalto y compartió cabina con Lía Cobalto, Teo Marlín y Dúo Salitre.",
-    "items": [
-      {
-        "src": "assets/g-1.jpg",
-        "alt": "Imagen de demo: Nico Veltra, foto de prensa 1",
-        "pos": 50
-      },
-      {
-        "src": "assets/g-2.jpg",
-        "alt": "Imagen de demo: Nico Veltra, foto de prensa 2",
-        "pos": 50
-      },
-      {
-        "src": "assets/g-3.jpg",
-        "alt": "Imagen de demo: Nico Veltra, foto de prensa 3",
-        "pos": 50
-      },
-      {
-        "src": "assets/g-4.jpg",
-        "alt": "Imagen de demo: Nico Veltra, foto de prensa 4",
-        "pos": 50
-      }
-    ]
+    "bioCorta": "",
+    "items": []
   },
   "contacto": {
     "kicker": "Booking",
     "title": "Booking",
     "sub": "Fechas, colaboraciones y prensa.",
-    "email": "demo@example.com",
+    "email": "",
     "whatsapp": "",
     "btnMail": "Escribir por mail",
     "instagram": "",
-    "instagramLabel": "Instagram (demo)",
+    "instagramLabel": "Instagram",
     "btnSc": "SoundCloud"
   },
-  "footer": "© 2026 Nico Veltra",
+  "footer": "",
   "ui": {
-    "strip": "PUERTO AURORA · MELODIC TECHNO / INDIE DANCE",
-    "loc": "[LOC // 47°12'S 58°40'W] [NV_EPK // 2026]",
+    "strip": "",
+    "loc": "",
     "plazasTitle": "Plazas",
     "email": "Email",
     "instagram": "Instagram",
@@ -171,13 +96,20 @@
     "date": "Fecha",
     "place": "Lugar",
     "message": "Mensaje",
-    "template": "Hola Nico, quería consultar disponibilidad para {tipo}{fecha}{lugar}. ¿Me pasás cachet y condiciones? Gracias.",
+    "template": "Hola, quería consultar disponibilidad para {tipo}{fecha}{lugar}. ¿Me pasás cachet y condiciones? Gracias.",
     "whatsappBtn": "WhatsApp",
     "copyEmail": "Copiar email",
-    "tag": "NV_EPK",
+    "tag": "EPK",
     "sheet": "TECH SPEC SHEET",
     "stream": "[AUDIO_STREAM]",
     "clip": "CLIP",
     "plate": "PLATE"
+  },
+  "theme": {
+    "accent": "#d4ff00",
+    "bg": "#080809",
+    "surface": "#0e0e10",
+    "text": "#f2f2f0",
+    "font": "original"
   }
 }
