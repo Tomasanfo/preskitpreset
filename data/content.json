@@ -266,10 +266,10 @@
     }
   },
   "theme": {
-    "accent": "#ffb000",
-    "bg": "#0b0a08",
-    "surface": "#16140f",
-    "text": "#f4efe4",
+    "accent": "#d4ff00",
+    "bg": "#080809",
+    "surface": "#0e0e10",
+    "text": "#f2f2f0",
     "font": "original"
   }
 }
