@@ -80,3 +80,17 @@ body.no-tips .adm-tip{display:none}
 .apa input{height:38px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
 .apa input[type=text]{flex:1;min-width:0;padding:0 8px}
 .apa>button{width:100%;margin-top:14px}
+
+/* Diseños guardados */
+.apa__hint{margin:-4px 0 8px;line-height:1.4}
+.apa__s{grid-template-columns:1fr 1fr}
+.apa__slot{position:relative;display:grid}
+.apa .apa__use,.apa .apa__add{display:grid;gap:6px;justify-items:start;align-content:start;min-height:78px;padding:8px;text-align:left}
+.apa .apa__add{border:1px dashed var(--ac);color:var(--mut);align-content:center;justify-items:center;text-align:center}
+.apa .apa__sw{display:flex}
+.apa .apa__sw i{width:18px;height:18px;margin:0;border:1px solid var(--line)}
+.apa .apa__use b{font-size:12px}
+.apa .apa__tools{position:absolute;top:4px;right:4px;display:flex;gap:2px}
+.apa .apa__tools button{min-width:28px;min-height:28px;padding:0;font-size:13px;line-height:1}
+.apa .apa__tools button:hover{background:var(--ac);color:var(--on-accent);border-color:var(--ac)}
+.apa .apa__tools button[data-del]:hover{background:var(--err);border-color:var(--err)}

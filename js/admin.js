@@ -267,22 +267,44 @@ async function findRepo() {
     helpBtn.textContent = document.body.classList.toggle('no-tips') ? 'Ver ayuda' : 'Ocultar ayuda';
   });
   /* ---------- Apariencia ---------- */
+  const MAX = 4;   // diseños guardados por sitio
   const LBL = { accent: 'Color principal / efectos', bg: 'Fondo', surface: 'Tarjetas / paneles', text: 'Texto' };
   const pn = document.createElement('aside');
   pn.className = 'apa'; pn.hidden = true;
   pn.innerHTML = `<h3>Paletas</h3><div class="apa__g">${Object.entries(Theme.PRESETS).map(([n, p]) => `<button type="button" data-pre="${n}"><i style="background:${p[0]}"></i>${n}</button>`).join('')}</div>
     <h3>Ajuste propio</h3>${Theme.KEYS.map((k) => `<label>${LBL[k]}<span><input type="color" data-c="${k}"><input type="text" data-c="${k}" maxlength="7" aria-label="HEX ${LBL[k]}"></span></label>`).join('')}
     <h3>Tipografías</h3><div class="apa__g">${Object.entries(Theme.FONTS).map(([k, f]) => `<button type="button" data-font="${k}">${f[0]}<small>${f[1]} + ${f[2]}</small></button>`).join('')}</div>
+    <h3>Mis diseños</h3><small class="apa__hint">Guardá hasta ${MAX} combinaciones de colores y tipografía y cambiá entre ellas con un toque. Se guardan al publicar.</small><div class="apa__g apa__s" data-slots></div>
     <button type="button" data-rst>Restaurar defecto</button>`;
   document.body.append(pn);
+  /* Diseños guardados: viven en content.json → theme.saved (colores + tipografía) */
+  const snap = (t) => ({ ...Object.fromEntries(Theme.KEYS.map((k) => [k, String(t[k]).toLowerCase()])), font: t.font });
+  const valid = (d) => d && Theme.KEYS.every((k) => Theme.hex(d[k])) && Theme.FONTS[d.font];
+  const same = (a, b) => a.font === b.font && Theme.KEYS.every((k) => String(a[k]).toLowerCase() === String(b[k]).toLowerCase());
+  const saved = () => (Array.isArray(S.data.theme.saved) ? S.data.theme.saved : []).filter(valid).slice(0, MAX);
+  const slots = () => {
+    const cur = S.data.theme, list = saved();
+    pn.querySelector('[data-slots]').innerHTML = Array.from({ length: MAX }, (_, i) => {
+      const d = list[i];
+      if (!d) return `<button type="button" class="apa__add" data-add>+ Guardar diseño actual<small>Lugar ${i + 1} libre</small></button>`;
+      return `<div class="apa__slot"><button type="button" class="apa__use" data-use="${i}" aria-pressed="${same(d, cur)}" title="Usar este diseño"><span class="apa__sw">${Theme.KEYS.map((k) => `<i style="background:${d[k]}"></i>`).join('')}</span><b>Diseño ${i + 1}</b><small>${Theme.FONTS[d.font][0]}</small></button>`
+        + `<span class="apa__tools"><button type="button" data-upd="${i}" title="Reemplazar con el diseño actual" aria-label="Reemplazar el diseño ${i + 1} con el actual">↻</button><button type="button" data-del="${i}" title="Eliminar" aria-label="Eliminar el diseño ${i + 1}">✕</button></span></div>`;
+    }).join('');
+  };
   const sync = () => {
     const t = S.data.theme;
     pn.querySelectorAll('[data-c]').forEach((i) => { if (i !== document.activeElement) i.value = t[i.dataset.c]; });
     pn.querySelectorAll('[data-font]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.font === t.font));
+    slots();
   };
   const setT = (o) => { S.data.theme = { ...S.data.theme, ...o }; Theme.apply(S.data.theme); mark(true); sync(); };
   pn.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
+    const ds = b.dataset, list = saved();
+    if ('use' in ds) { if (list[+ds.use]) setT(snap(list[+ds.use])); return; }
+    if ('add' in ds) { if (list.length < MAX) setT({ saved: [...list, snap(S.data.theme)] }); return; }
+    if ('upd' in ds) { list[+ds.upd] = snap(S.data.theme); setT({ saved: list }); return; }
+    if ('del' in ds) { setT({ saved: list.filter((_, i) => i !== +ds.del) }); return; }
     const p = Theme.PRESETS[b.dataset.pre];
     if (p) setT(Object.fromEntries(Theme.KEYS.map((k, i) => [k, p[i]])));
     else if (b.dataset.font) setT({ font: b.dataset.font });

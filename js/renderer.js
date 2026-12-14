@@ -139,7 +139,8 @@
     "bg": "#080809",
     "surface": "#0e0e10",
     "text": "#f2f2f0",
-    "font": "original"
+    "font": "original",
+    "saved": []
   }
 };
 
