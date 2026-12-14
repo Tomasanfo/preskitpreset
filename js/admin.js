@@ -268,19 +268,21 @@ async function findRepo() {
   });
   /* ---------- Apariencia ---------- */
   const MAX = 4;   // diseños guardados por sitio
+  const SZ = [['sizeTitle', 'Títulos (nombre y secciones)'], ['sizeText', 'Textos']];
   const LBL = { accent: 'Color principal / efectos', bg: 'Fondo', surface: 'Tarjetas / paneles', text: 'Texto' };
   const pn = document.createElement('aside');
   pn.className = 'apa'; pn.hidden = true;
   pn.innerHTML = `<h3>Paletas</h3><div class="apa__g">${Object.entries(Theme.PRESETS).map(([n, p]) => `<button type="button" data-pre="${n}"><i style="background:${p[0]}"></i>${n}</button>`).join('')}</div>
     <h3>Ajuste propio</h3>${Theme.KEYS.map((k) => `<label>${LBL[k]}<span><input type="color" data-c="${k}"><input type="text" data-c="${k}" maxlength="7" aria-label="HEX ${LBL[k]}"></span></label>`).join('')}
     <h3>Tipografías</h3><div class="apa__g">${Object.entries(Theme.FONTS).map(([k, f]) => `<button type="button" data-font="${k}">${f[0]}<small>${f[1]} + ${f[2]}</small></button>`).join('')}</div>
-    <h3>Mis diseños</h3><small class="apa__hint">Guardá hasta ${MAX} combinaciones de colores y tipografía y cambiá entre ellas con un toque. Se guardan al publicar.</small><div class="apa__g apa__s" data-slots></div>
+    <h3>Tamaños</h3><small class="apa__hint">Si un título o un texto se sale de la pantalla, bajalo acá.</small>${SZ.map(([k, l]) => `<label>${l}<span class="apa__r"><input type="range" data-z="${k}" min="${Theme.SIZES[k][0] * 100}" max="${Theme.SIZES[k][1] * 100}" step="5" aria-label="${l}"><output data-o="${k}"></output><button type="button" data-zr="${k}" title="Volver a 100%">100%</button></span></label>`).join('')}
+    <h3>Mis diseños</h3><small class="apa__hint">Guardá hasta ${MAX} combinaciones de colores, tipografía y tamaños y cambiá entre ellas con un toque. Se guardan al publicar.</small><div class="apa__g apa__s" data-slots></div>
     <button type="button" data-rst>Restaurar defecto</button>`;
   document.body.append(pn);
   /* Diseños guardados: viven en content.json → theme.saved (colores + tipografía) */
-  const snap = (t) => ({ ...Object.fromEntries(Theme.KEYS.map((k) => [k, String(t[k]).toLowerCase()])), font: t.font });
+  const snap = (t) => ({ ...Object.fromEntries(Theme.KEYS.map((k) => [k, String(t[k]).toLowerCase()])), font: t.font, sizeTitle: Theme.size(t, 'sizeTitle'), sizeText: Theme.size(t, 'sizeText') });
   const valid = (d) => d && Theme.KEYS.every((k) => Theme.hex(d[k])) && Theme.FONTS[d.font];
-  const same = (a, b) => a.font === b.font && Theme.KEYS.every((k) => String(a[k]).toLowerCase() === String(b[k]).toLowerCase());
+  const same = (a, b) => a.font === b.font && SZ.every(([k]) => Theme.size(a, k) === Theme.size(b, k)) && Theme.KEYS.every((k) => String(a[k]).toLowerCase() === String(b[k]).toLowerCase());
   const saved = () => (Array.isArray(S.data.theme.saved) ? S.data.theme.saved : []).filter(valid).slice(0, MAX);
   const slots = () => {
     const cur = S.data.theme, list = saved();
@@ -294,6 +296,7 @@ async function findRepo() {
   const sync = () => {
     const t = S.data.theme;
     pn.querySelectorAll('[data-c]').forEach((i) => { if (i !== document.activeElement) i.value = t[i.dataset.c]; });
+    pn.querySelectorAll('[data-z]').forEach((i) => { const v = Math.round(Theme.size(t, i.dataset.z) * 100); if (i !== document.activeElement) i.value = v; pn.querySelector(`[data-o="${i.dataset.z}"]`).textContent = v + '%'; });
     pn.querySelectorAll('[data-font]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.font === t.font));
     slots();
   };
@@ -301,6 +304,7 @@ async function findRepo() {
   pn.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const ds = b.dataset, list = saved();
+    if (ds.zr) { setT({ [ds.zr]: 1 }); return; }
     if ('use' in ds) { if (list[+ds.use]) setT(snap(list[+ds.use])); return; }
     if ('add' in ds) { if (list.length < MAX) setT({ saved: [...list, snap(S.data.theme)] }); return; }
     if ('upd' in ds) { list[+ds.upd] = snap(S.data.theme); setT({ saved: list }); return; }
@@ -310,8 +314,8 @@ async function findRepo() {
     else if (b.dataset.font) setT({ font: b.dataset.font });
     else if ('rst' in b.dataset) setT(Theme.DEF);
   });
-  pn.addEventListener('input', (e) => { const k = e.target.dataset.c; if (k && Theme.hex(e.target.value)) setT({ [k]: e.target.value.toLowerCase() }); });
-  btn($('#bar'), 'Apariencia', 'Colores y tipografías', () => { if (!S.data) return; pn.hidden = !pn.hidden; sync(); });
+  pn.addEventListener('input', (e) => { const z = e.target.dataset.z; if (z) { setT({ [z]: Math.round(+e.target.value) / 100 }); return; } const k = e.target.dataset.c; if (k && Theme.hex(e.target.value)) setT({ [k]: e.target.value.toLowerCase() }); });
+  btn($('#bar'), 'Apariencia', 'Colores, tipografías y tamaños', () => { if (!S.data) return; pn.hidden = !pn.hidden; sync(); });
   S.after = () => { decorate(); addTips(); sync(); };
 
   /* Texto plano, sin Enter ni HTML pegado */

@@ -1,6 +1,6 @@
 /* Colores y tipografías (sitio y /admin) */
 (() => {
-  const DEF = { accent: '#d4ff00', bg: '#080809', surface: '#0e0e10', text: '#f2f2f0', font: 'original' };
+  const DEF = { accent: '#d4ff00', bg: '#080809', surface: '#0e0e10', text: '#f2f2f0', font: 'original', sizeTitle: 1, sizeText: 1 };
   const KEYS = ['accent', 'bg', 'surface', 'text'];
   const PRESETS = {
     'Acid Chartreuse': ['#d4ff00', '#080809', '#0e0e10', '#f2f2f0'],
@@ -19,6 +19,9 @@
     acid: ['Acid / Hard Techno', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
     rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700']
   };
+  /* tamaños: multiplicadores (1 = 100%) para títulos y textos, con tope para que no se rompa el sitio */
+  const SIZES = { sizeTitle: [.5, 1.5], sizeText: [.8, 1.4] };
+  const size = (t, k) => { const n = parseFloat(t && t[k]); return Number.isFinite(n) ? Math.min(SIZES[k][1], Math.max(SIZES[k][0], n)) : 1; };
   const hex = (v) => /^#[0-9a-f]{6}$/i.test(v);
   /* texto negro o blanco según la luminancia del acento (el que más contrasta) */
   const on = (h) => {
@@ -33,7 +36,9 @@
     st.setProperty('--font-display', `"${f[1]}",Impact,sans-serif`);
     st.setProperty('--font-body', `"${f[2]}",system-ui,sans-serif`);
     st.setProperty('--m', f[3] ? `"${f[3]}",monospace` : 'ui-monospace,monospace');
-    st.setProperty('--ds', f[4]);
+    st.setProperty('--ds', f[4] * size(t, 'sizeTitle'));
+    st.setProperty('--tz', size(t, 'sizeTitle'));
+    st.setProperty('--ts', size(t, 'sizeText'));
     let l = document.getElementById('gf');
     if (!l) { l = document.createElement('link'); l.id = 'gf'; l.rel = 'stylesheet'; document.head.append(l); }
     const url = `https://fonts.googleapis.com/css2?family=${f[5]}&display=swap`;
@@ -41,5 +46,5 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = c.bg;
   };
-  window.Theme = { DEF, KEYS, PRESETS, FONTS, hex, apply };
+  window.Theme = { DEF, KEYS, PRESETS, FONTS, SIZES, size, hex, apply };
 })();

@@ -342,3 +342,15 @@ h2{font-size:calc(clamp(76px,17vw,200px)*var(--ds))}
 
 /* Escritorio: el nombre se parte por palabra, no por letra (min-content + overflow-wrap:anywhere lo rompía) */
 @media(min-width:761px){.hero__name{overflow-wrap:normal}}
+
+/* Tamaño de textos (panel Apariencia): --ts = textos, --tz = títulos que no usan --ds */
+:root{--ts:1;--tz:1}
+body{font-size:calc(17px*var(--ts))}
+@media(max-width:760px){body{font-size:calc(16px*var(--ts))}}
+.hero__tag{font-size:calc(clamp(21px,2.4vw,30px)*var(--ts))}
+.bio__text .lead{font-size:calc(clamp(23px,3vw,36px)*var(--ts))}
+.press__short{font-size:calc(20px*var(--ts))}
+.facts dd,.spec dd{font-size:calc(15px*var(--ts))}
+.qp__t,.lnk--cta,.soc a{font-size:calc(14px*var(--ts))}
+.rows li,.chan__sub{font-size:calc(13px*var(--ts))}
+.prof__t{font-size:calc(clamp(30px,5vw,56px)*var(--tz))}
