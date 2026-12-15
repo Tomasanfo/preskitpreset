@@ -18,7 +18,8 @@
     melodic: ['Melodic / Futuristic', 'Unbounded', 'Inter', '', .48, 'Unbounded:wght@700;900&family=Inter:wght@400;500;600;700'],
     berlin: ['Berlin Techno', 'Syncopate', 'JetBrains Mono', 'JetBrains Mono', .45, 'Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700'],
     acid: ['Acid / Hard Techno', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
-    rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700']
+    rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700'],
+    vinilo: ['Vinilo / Minimal', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600']
   };
   /* tamaños: multiplicadores (1 = 100%) para títulos y textos, con tope para que no se rompa el sitio */
   const SIZES = { sizeTitle: [.5, 1.5], sizeText: [.8, 1.4] };
@@ -75,6 +76,7 @@
     KEYS.forEach((k) => { c[k] = hex(t[k]) ? t[k] : DEF[k]; st.setProperty('--' + k, c[k]); });
     st.setProperty('--on-accent', on(c.accent));
     st.setProperty('--scheme', lum(c.bg) > .4 ? 'light' : 'dark');
+    document.documentElement.dataset.preset = typeof t.preset === 'string' ? t.preset : ''; // para el diseño propio de un preset
     const f = FONTS[t.font] || FONTS.original;
     st.setProperty('--font-display', `"${f[1]}",Impact,sans-serif`);
     st.setProperty('--font-body', `"${f[2]}",system-ui,sans-serif`);

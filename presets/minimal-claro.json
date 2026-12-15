@@ -1,16 +1,16 @@
 {
   "name": "Minimal Claro",
-  "desc": "Fondo claro, acento rojo, limpio y sin adornos.",
+  "desc": "Vinilo: funda y disco que gira, lados A/B/C, tipografía fina.",
   "theme": {
-    "accent": "#d9381e",
-    "bg": "#f4f1ea",
-    "surface": "#ffffff",
-    "text": "#161513",
-    "font": "indie",
+    "accent": "#2436e8",
+    "bg": "#e8e8e5",
+    "surface": "#f7f7f5",
+    "text": "#0e0e0e",
+    "font": "vinilo",
     "sizeTitle": 1,
     "sizeText": 1,
     "style": {
-      "radius": "4px",
+      "radius": "0px",
       "gridOpacity": "0%",
       "gridSize": "96px",
       "noise": "0",
@@ -21,18 +21,18 @@
       "tagOpen": "[0",
       "tagMid": " // ",
       "tagClose": "]",
-      "tagDisplay": "none",
+      "tagDisplay": "inline",
       "labelsDisplay": "none",
       "playerPad": "0px",
-      "photoFilter": "none",
+      "photoFilter": "grayscale(1) contrast(1.05)",
       "photoHover": "none",
-      "titleWeight": "800",
-      "titleCase": "uppercase",
-      "titleTrack": "0em",
+      "titleWeight": "300",
+      "titleCase": "lowercase",
+      "titleTrack": "-0.02em",
       "glow": "0%",
-      "lineOpacity": "18%",
-      "mutedOpacity": "68%",
-      "space": "1.1"
+      "lineOpacity": "16%",
+      "mutedOpacity": "66%",
+      "space": "1"
     }
   }
 }
