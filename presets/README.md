@@ -65,3 +65,13 @@ Los valores van **entre comillas**, también los números (`"noise": ".05"`).
 
 ## Al actualizar el código de un cliente
 `presets/` es código, no datos del cliente: se copia junto con `index.html`, `admin/`, `css/` y `js/`.
+
+## Presets con diseño propio (CSS)
+Si con las perillas de `theme.style` no alcanza (cambiar la forma del menú, de los botones, el layout…), el preset puede traer CSS propio:
+- En `css/styles.css`, al final, un bloque `:root[data-preset="<id>"]{ … }` (el `<id>` es el nombre del archivo, sin `.json`). `js/theme.js` pone ese atributo solo cuando el preset está elegido, así que el resto de los estilos no se toca.
+- Los bloques usan CSS anidado (sin `&`), igual que `minimal-claro` y `progressive`.
+- Ejemplos ya hechos: `minimal-claro` y `progressive` (buscalos en `styles.css`).
+- Después de tocar `styles.css` hay que actualizar su `?v=` en `index.html` y `admin/index.html` (ver el README de la raíz).
+
+## Quién lee esta carpeta
+Solo el panel `/admin`. El sitio público **nunca** lee `presets/`: al elegir un estilo, el panel copia sus valores a `data/content.json` → `theme` (y el nombre del preset a `theme.preset`). Por eso un preset nuevo no cambia ningún sitio hasta que alguien lo elige en Apariencia y publica.
