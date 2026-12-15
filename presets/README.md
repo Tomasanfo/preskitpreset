@@ -23,7 +23,7 @@ presets/
 | `name` | Nombre que ve el cliente. |
 | `desc` | Una línea de descripción. |
 | `theme.accent`, `bg`, `surface`, `text` | Colores en formato `#rrggbb`. |
-| `theme.font` | Clave de tipografía: `original`, `indie`, `melodic`, `berlin`, `acid`, `rave` (definidas en `js/theme.js`). |
+| `theme.font` | Clave de tipografía: `original`, `indie`, `melodic`, `berlin`, `acid`, `rave`, `vinilo`, `progressive`, `warehouse`, `techhouse`, `afro`, `disco`, `trance`, `synthwave`, `dnb` (definidas en `js/theme.js`). |
 | `theme.sizeTitle`, `sizeText` | Escala de títulos (0.5–1.5) y de textos (0.8–1.4). `1` = 100%. |
 | `theme.style` | La forma del sitio. Tabla de abajo. |
 

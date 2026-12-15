@@ -21,7 +21,14 @@
     acid: ['Acid / Hard Techno', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
     rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700'],
     vinilo: ['Vinilo / Minimal', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600'],
-    progressive: ['Progressive / Nocturnal', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500']
+    progressive: ['Progressive / Nocturnal', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
+    warehouse: ['Industrial / Warehouse', 'Anton', 'Barlow', '', .92, 'Anton&family=Barlow:wght@400;500;600;700'],
+    techhouse: ['Tech House / Groove', 'Bricolage Grotesque', 'Figtree', '', .68, 'Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700'],
+    afro: ['Afro House / Orgánico', 'Marcellus', 'Karla', '', .72, 'Marcellus&family=Karla:wght@400;500;600;700'],
+    disco: ['House / Disco', 'Shrikhand', 'Outfit', '', .62, 'Shrikhand&family=Outfit:wght@300;400;500;600'],
+    trance: ['Trance / Psytrance', 'Orbitron', 'Exo 2', '', .56, 'Orbitron:wght@800;900&family=Exo+2:wght@300;400;500;600'],
+    synthwave: ['Synthwave / Retro', 'Audiowide', 'Sora', '', .57, 'Audiowide&family=Sora:wght@300;400;500;600'],
+    dnb: ['Drum & Bass / Jungle', 'Rubik Mono One', 'Rubik', '', .5, 'Rubik+Mono+One&family=Rubik:wght@300;400;500;600']
   };
   /* tamaños: multiplicadores (1 = 100%) para títulos y textos, con tope para que no se rompa el sitio */
   const SIZES = { sizeTitle: [.5, 1.5], sizeText: [.8, 1.4] };

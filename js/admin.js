@@ -275,7 +275,7 @@ async function findRepo() {
   pn.innerHTML = `<h3>Estilos completos</h3><small class="apa__hint">Cambian colores, tipografía, tamaños y forma del sitio.</small><div class="apa__g" data-styles>Cargando…</div>
     <h3>Paletas</h3><div class="apa__g">${Object.entries(Theme.PRESETS).map(([n, p]) => `<button type="button" data-pre="${n}"><i style="background:${p[0]}"></i>${n}</button>`).join('')}</div>
     <h3>Ajuste propio</h3>${Theme.KEYS.map((k) => `<label>${LBL[k]}<span><input type="color" data-c="${k}"><input type="text" data-c="${k}" maxlength="7" aria-label="HEX ${LBL[k]}"></span></label>`).join('')}
-    <h3>Tipografías</h3><div class="apa__g">${Object.entries(Theme.FONTS).map(([k, f]) => `<button type="button" data-font="${k}">${f[0]}<small>${f[1]} + ${f[2]}</small></button>`).join('')}</div>
+    <h3>Tipografías</h3><small class="apa__hint">${Object.keys(Theme.FONTS).length} combinaciones. Deslizá la lista y tocá una para probarla.</small><div class="apa__f">${Object.entries(Theme.FONTS).map(([k, f]) => `<button type="button" data-font="${k}"><b style="font-family:'${f[1]}'"></b><small style="font-family:'${f[2]}'">${f[0]} · ${f[1]} + ${f[2]}</small></button>`).join('')}</div>
     <h3>Tamaños</h3><small class="apa__hint">Si un título o un texto se sale de la pantalla, bajalo acá.</small>${SZ.map(([k, l]) => `<label>${l}<span class="apa__r"><input type="range" data-z="${k}" min="${Theme.SIZES[k][0] * 100}" max="${Theme.SIZES[k][1] * 100}" step="5" aria-label="${l}"><output data-o="${k}"></output><button type="button" data-zr="${k}" title="Volver a 100%">100%</button></span></label>`).join('')}
     <h3>Mis diseños</h3><small class="apa__hint">Guardá hasta ${MAX} combinaciones de colores, tipografía y tamaños y cambiá entre ellas con un toque. Se guardan al publicar.</small><div class="apa__g apa__s" data-slots></div>
     <button type="button" data-rst>Restaurar defecto</button>`;
@@ -334,8 +334,19 @@ async function findRepo() {
     }
     marks();
   }
+  /* Muestras de la lista: cada fuente se pide recién al abrir el panel */
+  const loadSamples = () => {
+    if (!document.querySelector('[data-sample]')) Object.values(Theme.FONTS).forEach((f) => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.dataset.sample = ''; l.href = `https://fonts.googleapis.com/css2?family=${f[5]}&display=swap`;
+      document.head.append(l);
+    });
+    const list = pn.querySelector('.apa__f'), on = list.querySelector('[aria-pressed=true]');
+    if (on) list.scrollTop = on.offsetTop - 6;
+  };
   const sync = () => {
     const t = S.data.theme;
+    pn.querySelectorAll('[data-font] b').forEach((b) => (b.textContent = `${S.data.hero.name1} ${S.data.hero.name2}`));
     pn.querySelectorAll('[data-c]').forEach((i) => { if (i !== document.activeElement) i.value = t[i.dataset.c]; });
     pn.querySelectorAll('[data-z]').forEach((i) => { const v = Math.round(Theme.size(t, i.dataset.z) * 100); if (i !== document.activeElement) i.value = v; pn.querySelector(`[data-o="${i.dataset.z}"]`).textContent = v + '%'; });
     pn.querySelectorAll('[data-font]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.font === t.font));
@@ -358,7 +369,7 @@ async function findRepo() {
     else if ('rst' in b.dataset) setT(Theme.DEF);
   });
   pn.addEventListener('input', (e) => { const z = e.target.dataset.z; if (z) { setT({ [z]: Math.round(+e.target.value) / 100 }); return; } const k = e.target.dataset.c; if (k && Theme.hex(e.target.value)) setT({ [k]: e.target.value.toLowerCase() }); });
-  btn($('#bar'), 'Apariencia', 'Colores, tipografías y tamaños', () => { if (!S.data) return; pn.hidden = !pn.hidden; sync(); if (!pn.hidden) loadStyles(); });
+  btn($('#bar'), 'Apariencia', 'Colores, tipografías y tamaños', () => { if (!S.data) return; pn.hidden = !pn.hidden; sync(); if (!pn.hidden) { loadSamples(); loadStyles(); } });
   S.after = () => { decorate(); addTips(); sync(); };
 
   /* Texto plano, sin Enter ni HTML pegado */
