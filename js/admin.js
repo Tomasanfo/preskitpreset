@@ -272,7 +272,8 @@ async function findRepo() {
   const LBL = { accent: 'Color principal / efectos', bg: 'Fondo', surface: 'Tarjetas / paneles', text: 'Texto' };
   const pn = document.createElement('aside');
   pn.className = 'apa'; pn.hidden = true;
-  pn.innerHTML = `<h3>Paletas</h3><div class="apa__g">${Object.entries(Theme.PRESETS).map(([n, p]) => `<button type="button" data-pre="${n}"><i style="background:${p[0]}"></i>${n}</button>`).join('')}</div>
+  pn.innerHTML = `<h3>Estilos completos</h3><small class="apa__hint">Cambian colores, tipografía, tamaños y forma del sitio.</small><div class="apa__g" data-styles>Cargando…</div>
+    <h3>Paletas</h3><div class="apa__g">${Object.entries(Theme.PRESETS).map(([n, p]) => `<button type="button" data-pre="${n}"><i style="background:${p[0]}"></i>${n}</button>`).join('')}</div>
     <h3>Ajuste propio</h3>${Theme.KEYS.map((k) => `<label>${LBL[k]}<span><input type="color" data-c="${k}"><input type="text" data-c="${k}" maxlength="7" aria-label="HEX ${LBL[k]}"></span></label>`).join('')}
     <h3>Tipografías</h3><div class="apa__g">${Object.entries(Theme.FONTS).map(([k, f]) => `<button type="button" data-font="${k}">${f[0]}<small>${f[1]} + ${f[2]}</small></button>`).join('')}</div>
     <h3>Tamaños</h3><small class="apa__hint">Si un título o un texto se sale de la pantalla, bajalo acá.</small>${SZ.map(([k, l]) => `<label>${l}<span class="apa__r"><input type="range" data-z="${k}" min="${Theme.SIZES[k][0] * 100}" max="${Theme.SIZES[k][1] * 100}" step="5" aria-label="${l}"><output data-o="${k}"></output><button type="button" data-zr="${k}" title="Volver a 100%">100%</button></span></label>`).join('')}
@@ -280,9 +281,10 @@ async function findRepo() {
     <button type="button" data-rst>Restaurar defecto</button>`;
   document.body.append(pn);
   /* Diseños guardados: viven en content.json → theme.saved (colores + tipografía) */
-  const snap = (t) => ({ ...Object.fromEntries(Theme.KEYS.map((k) => [k, String(t[k]).toLowerCase()])), font: t.font, sizeTitle: Theme.size(t, 'sizeTitle'), sizeText: Theme.size(t, 'sizeText') });
+  const snap = (t) => ({ ...Object.fromEntries(Theme.KEYS.map((k) => [k, String(t[k]).toLowerCase()])), font: t.font, sizeTitle: Theme.size(t, 'sizeTitle'), sizeText: Theme.size(t, 'sizeText'), style: { ...(t.style || {}) }, preset: t.preset || '' });
   const valid = (d) => d && Theme.KEYS.every((k) => Theme.hex(d[k])) && Theme.FONTS[d.font];
-  const same = (a, b) => a.font === b.font && SZ.every(([k]) => Theme.size(a, k) === Theme.size(b, k)) && Theme.KEYS.every((k) => String(a[k]).toLowerCase() === String(b[k]).toLowerCase());
+  const shape = (t) => JSON.stringify(Object.entries(t.style || {}).sort());
+  const same = (a, b) => a.font === b.font && shape(a) === shape(b) && SZ.every(([k]) => Theme.size(a, k) === Theme.size(b, k)) && Theme.KEYS.every((k) => String(a[k]).toLowerCase() === String(b[k]).toLowerCase());
   const saved = () => (Array.isArray(S.data.theme.saved) ? S.data.theme.saved : []).filter(valid).slice(0, MAX);
   const slots = () => {
     const cur = S.data.theme, list = saved();
@@ -293,17 +295,36 @@ async function findRepo() {
         + `<span class="apa__tools"><button type="button" data-upd="${i}" title="Reemplazar con el diseño actual" aria-label="Reemplazar el diseño ${i + 1} con el actual">↻</button><button type="button" data-del="${i}" title="Eliminar" aria-label="Eliminar el diseño ${i + 1}">✕</button></span></div>`;
     }).join('');
   };
+  /* Estilos completos: se leen de /presets (ver presets/README.md) */
+  let presets = [];
+  const marks = () => pn.querySelectorAll('[data-est]').forEach((b) => {
+    const p = presets.find((x) => x.id === b.dataset.est);
+    b.setAttribute('aria-pressed', !!(p && S.data && same(Theme.presetTheme(p), S.data.theme)));
+  });
+  Theme.loadPresets().then((list) => {
+    presets = list;
+    const box = pn.querySelector('[data-styles]');
+    box.textContent = list.length ? '' : 'No se encontraron estilos. Revisá que la carpeta presets/ esté subida al repo.';
+    list.forEach((p) => {
+      const b = document.createElement('button'), i = document.createElement('i'), d = document.createElement('small');
+      b.type = 'button'; b.dataset.est = p.id; i.style.background = p.theme.accent; d.textContent = p.desc || '';
+      b.append(i, p.name, d); box.append(b);
+    });
+    marks();
+  });
   const sync = () => {
     const t = S.data.theme;
     pn.querySelectorAll('[data-c]').forEach((i) => { if (i !== document.activeElement) i.value = t[i.dataset.c]; });
     pn.querySelectorAll('[data-z]').forEach((i) => { const v = Math.round(Theme.size(t, i.dataset.z) * 100); if (i !== document.activeElement) i.value = v; pn.querySelector(`[data-o="${i.dataset.z}"]`).textContent = v + '%'; });
     pn.querySelectorAll('[data-font]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.font === t.font));
     slots();
+    marks();
   };
   const setT = (o) => { S.data.theme = { ...S.data.theme, ...o }; Theme.apply(S.data.theme); mark(true); sync(); };
   pn.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const ds = b.dataset, list = saved();
+    if (ds.est) { const x = presets.find((q) => q.id === ds.est); if (x) setT(Theme.presetTheme(x)); return; }
     if (ds.zr) { setT({ [ds.zr]: 1 }); return; }
     if ('use' in ds) { if (list[+ds.use]) setT(snap(list[+ds.use])); return; }
     if ('add' in ds) { if (list.length < MAX) setT({ saved: [...list, snap(S.data.theme)] }); return; }
