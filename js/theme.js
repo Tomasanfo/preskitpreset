@@ -9,7 +9,8 @@
     'Cyan Cyberpunk': ['#00f0ff', '#05080d', '#0c121b', '#e8f6fa'],
     'Violeta Melódico': ['#a970ff', '#0a0710', '#140f1f', '#f1ecf9'],
     'Ámbar Industrial': ['#ffb000', '#0b0a08', '#16140f', '#f4efe4'],
-    'Monocromo Blanco': ['#ffffff', '#080808', '#121212', '#ededed']
+    'Monocromo Blanco': ['#ffffff', '#080808', '#121212', '#ededed'],
+    'Nocturnal Ámbar': ['#cfa36e', '#06080c', '#0c1017', '#eceae4']
   };
   /* nombre, títulos, textos, mono, escala de títulos, consulta a Google Fonts */
   const FONTS = {
@@ -19,7 +20,8 @@
     berlin: ['Berlin Techno', 'Syncopate', 'JetBrains Mono', 'JetBrains Mono', .45, 'Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700'],
     acid: ['Acid / Hard Techno', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
     rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700'],
-    vinilo: ['Vinilo / Minimal', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600']
+    vinilo: ['Vinilo / Minimal', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600'],
+    progressive: ['Progressive / Nocturnal', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500']
   };
   /* tamaños: multiplicadores (1 = 100%) para títulos y textos, con tope para que no se rompa el sitio */
   const SIZES = { sizeTitle: [.5, 1.5], sizeText: [.8, 1.4] };
