@@ -10,7 +10,11 @@
     'Violeta Melódico': ['#a970ff', '#0a0710', '#140f1f', '#f1ecf9'],
     'Ámbar Industrial': ['#ffb000', '#0b0a08', '#16140f', '#f4efe4'],
     'Monocromo Blanco': ['#ffffff', '#080808', '#121212', '#ededed'],
-    'Nocturnal Ámbar': ['#cfa36e', '#06080c', '#0c1017', '#eceae4']
+    'Nocturnal Ámbar': ['#cfa36e', '#06080c', '#0c1017', '#eceae4'],
+    'Editorial Blanco': ['#ffffff', '#08080a', '#101014', '#ededeb'],
+    'Editorial Ámbar': ['#c49a5a', '#08080a', '#101014', '#ededeb'],
+    'Editorial Carmesí': ['#c4525c', '#08080a', '#101014', '#ededeb'],
+    'Editorial Salvia': ['#9caf94', '#08080a', '#101014', '#ededeb']
   };
   /* nombre, títulos, textos, mono, escala de títulos, consulta a Google Fonts */
   const FONTS = {
@@ -21,7 +25,7 @@
     acid: ['Acid / Hard Techno', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
     rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700'],
     vinilo: ['Vinilo / Minimal', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600'],
-    progressive: ['Progressive / Nocturnal', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
+    progressive: ['Progressive / Nocturnal', 'Space Grotesk', 'Inter', 'JetBrains Mono', .7, 'Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
     warehouse: ['Industrial / Warehouse', 'Anton', 'Barlow', '', .92, 'Anton&family=Barlow:wght@400;500;600;700'],
     techhouse: ['Tech House / Groove', 'Bricolage Grotesque', 'Figtree', '', .68, 'Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700'],
     afro: ['Afro House / Orgánico', 'Marcellus', 'Karla', '', .72, 'Marcellus&family=Karla:wght@400;500;600;700'],
