@@ -1,0 +1,38 @@
+{
+  "name": "Minimal Claro",
+  "desc": "Fondo claro, acento rojo, limpio y sin adornos.",
+  "theme": {
+    "accent": "#d9381e",
+    "bg": "#f4f1ea",
+    "surface": "#ffffff",
+    "text": "#161513",
+    "font": "indie",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "4px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagOpen": "[0",
+      "tagMid": " // ",
+      "tagClose": "]",
+      "tagDisplay": "none",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "800",
+      "titleCase": "uppercase",
+      "titleTrack": "0em",
+      "glow": "0%",
+      "lineOpacity": "18%",
+      "mutedOpacity": "68%",
+      "space": "1.1"
+    }
+  }
+}

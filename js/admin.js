@@ -301,17 +301,39 @@ async function findRepo() {
     const p = presets.find((x) => x.id === b.dataset.est);
     b.setAttribute('aria-pressed', !!(p && S.data && same(Theme.presetTheme(p), S.data.theme)));
   });
-  Theme.loadPresets().then((list) => {
-    presets = list;
+  /* Todo .json de /presets aparece solo (menos index.json y los que empiezan con "_"). index.json solo define el orden. */
+  const readJson = async (n) => JSON.parse(unb64((await gh(`/contents/presets/${encodeURIComponent(n)}?ref=${GITHUB_BRANCH}`)).content));
+  async function repoPresets() {
+    const files = (await gh('/contents/presets?ref=' + GITHUB_BRANCH)).map((f) => f.name).filter((n) => n.endsWith('.json') && n !== 'index.json' && !n.startsWith('_'));
+    let order = [];
+    try { const o = await readJson('index.json'); if (Array.isArray(o)) order = o; } catch (e) { console.warn(e); }
+    const pos = (n) => { const i = order.indexOf(n.slice(0, -5)); return i < 0 ? order.length : i; };
+    files.sort((a, b) => pos(a) - pos(b) || a.localeCompare(b));
+    const bad = [];
+    const list = await Promise.all(files.map(async (n) => {
+      try { const p = await readJson(n); if (p.name && valid(p.theme)) return { ...p, id: n.slice(0, -5) }; } catch (e) { console.warn(n, e); }
+      bad.push(n); return null;
+    }));
+    return { list: list.filter(Boolean), bad };
+  }
+  async function loadStyles() {
+    let r;
+    try { r = await repoPresets(); } catch (e) { console.warn(e); r = { list: await Theme.loadPresets(), bad: [] }; }
+    presets = r.list;
     const box = pn.querySelector('[data-styles]');
-    box.textContent = list.length ? '' : 'No se encontraron estilos. Revisá que la carpeta presets/ esté subida al repo.';
-    list.forEach((p) => {
+    box.textContent = presets.length ? '' : 'No se encontraron estilos. Revisá que la carpeta presets/ esté subida al repo.';
+    presets.forEach((p) => {
       const b = document.createElement('button'), i = document.createElement('i'), d = document.createElement('small');
       b.type = 'button'; b.dataset.est = p.id; i.style.background = p.theme.accent; d.textContent = p.desc || '';
       b.append(i, p.name, d); box.append(b);
     });
+    if (r.bad.length) {
+      const w = document.createElement('small');
+      w.style.gridColumn = '1/-1'; w.textContent = 'Archivos con errores: ' + r.bad.join(', ');
+      box.append(w);
+    }
     marks();
-  });
+  }
   const sync = () => {
     const t = S.data.theme;
     pn.querySelectorAll('[data-c]').forEach((i) => { if (i !== document.activeElement) i.value = t[i.dataset.c]; });
@@ -336,7 +358,7 @@ async function findRepo() {
     else if ('rst' in b.dataset) setT(Theme.DEF);
   });
   pn.addEventListener('input', (e) => { const z = e.target.dataset.z; if (z) { setT({ [z]: Math.round(+e.target.value) / 100 }); return; } const k = e.target.dataset.c; if (k && Theme.hex(e.target.value)) setT({ [k]: e.target.value.toLowerCase() }); });
-  btn($('#bar'), 'Apariencia', 'Colores, tipografías y tamaños', () => { if (!S.data) return; pn.hidden = !pn.hidden; sync(); });
+  btn($('#bar'), 'Apariencia', 'Colores, tipografías y tamaños', () => { if (!S.data) return; pn.hidden = !pn.hidden; sync(); if (!pn.hidden) loadStyles(); });
   S.after = () => { decorate(); addTips(); sync(); };
 
   /* Texto plano, sin Enter ni HTML pegado */

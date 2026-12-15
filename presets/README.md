@@ -13,10 +13,9 @@ presets/
 ## Crear un preset nuevo
 1. Copiá `_plantilla.json` y renombralo con el id que quieras: `progressive.json` (minúsculas, sin espacios).
 2. Cambiá `name`, `desc` y los valores que quieras. Lo que borres vuelve al valor por defecto (el look Hard Techno).
-3. Agregá el id a `index.json`: `["hard-techno", "progressive"]`. El orden de la lista es el orden del panel.
-4. Subí los cambios. Si el id está en `index.json` pero el archivo no existe o tiene un color mal escrito, el panel lo ignora y avisa en la consola del navegador.
-
-> GitHub Pages no puede listar carpetas, por eso hay que anotar cada id en `index.json`.
+3. Subí el `.json` a la carpeta `presets/` del repo. El panel lo detecta solo al abrir Apariencia.
+4. `index.json` es opcional: solo define el orden. Lo que no esté ahí aparece al final. Los archivos que empiezan con `_` se ignoran.
+5. Si el archivo tiene un error, el panel muestra su nombre debajo de los estilos.
 
 ## Campos
 | Campo | Qué es |
