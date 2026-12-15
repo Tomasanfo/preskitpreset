@@ -9,4 +9,7 @@
 Completá `config.json` con `owner` y `repo` (o escribilos en el login).
 
 ## Actualizar el código de un cliente existente
-Copiá `index.html`, `admin/`, `css/` y `js/`. **No pises `data/`, `assets/` ni `config.json`.**
+Copiá `index.html`, `admin/`, `css/`, `js/` y `presets/`. **No pises `data/`, `assets/` ni `config.json`.**
+
+## Estilos (presets)
+Cada estilo del sitio es un archivo en `presets/`. Para crear uno nuevo seguí la guía en [`presets/README.md`](presets/README.md).
