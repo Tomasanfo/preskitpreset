@@ -266,10 +266,13 @@
     }
   },
   "theme": {
-    "accent": "#d4ff00",
-    "bg": "#080809",
-    "surface": "#0e0e10",
-    "text": "#f2f2f0",
-    "font": "original"
+    "accent": "#a970ff",
+    "bg": "#0a0710",
+    "surface": "#140f1f",
+    "text": "#f1ecf9",
+    "font": "original",
+    "saved": [],
+    "sizeTitle": 1.15,
+    "sizeText": 0.85
   }
 }
