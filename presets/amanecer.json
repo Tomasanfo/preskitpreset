@@ -1,0 +1,92 @@
+{
+  "name": "Amanecer",
+  "desc": "Arriba es de noche y a medida que bajás aclara. La página termina con el sol saliendo.",
+  "theme": {
+    "accent": "#ffb36b",
+    "accent2": "#ff5f6d",
+    "bg": "#160f3a",
+    "surface": "#2b1a55",
+    "text": "#fff4e8",
+    "font": "melodic",
+    "fontTitle": "Unbounded",
+    "fontText": "Outfit",
+    "fontUi": "Outfit",
+    "sizeTitle": 1.15,
+    "sizeText": 1,
+    "style": {
+      "radius": "22px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "width": "1280px",
+      "heroVeil": "18%",
+      "bgPhotoOpacity": "22%",
+      "hero": "completa",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "tagDisplay": "none",
+      "motion": "suave",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "",
+      "tagMid": " · ",
+      "tagClose": "",
+      "gridOpacity": "7%",
+      "gridSize": "96px",
+      "noise": "0",
+      "photoFilter": "saturate(1.15)",
+      "photoHover": "none",
+      "titleWeight": "300",
+      "titleCase": "lowercase",
+      "titleTrack": "-0.05em",
+      "titleStretch": "1",
+      "glow": "0%",
+      "lineOpacity": "16%",
+      "mutedOpacity": "74%",
+      "space": "1.25"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "carrusel"
+    },
+    "fotos": {
+      "v": "columnas"
+    },
+    "contacto": {
+      "v": "directo"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "izquierda"
+    }
+  }
+}

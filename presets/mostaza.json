@@ -1,0 +1,78 @@
+{
+  "name": "Mostaza",
+  "desc": "Mostaza y rojo, letra gorda de cartel y todo redondeado.",
+  "theme": {
+    "accent": "#9a170b",
+    "accent2": "#7a2c8f",
+    "bg": "#f4b942",
+    "surface": "#f9cd70",
+    "text": "#24110a",
+    "font": "disco",
+    "fontTitle": "",
+    "fontText": "",
+    "fontUi": "Outfit",
+    "sizeTitle": 1.1,
+    "sizeText": 1.05,
+    "style": {
+      "btnRadius": "99px",
+      "lineWidth": "2px",
+      "width": "1280px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "flotante",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "motion": "suave",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "0",
+      "tagClose": "",
+      "radius": "28px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": ".04",
+      "tagDisplay": "none",
+      "tagMid": " ",
+      "photoFilter": "saturate(1.45) contrast(1.1)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "none",
+      "titleTrack": "-0.01em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "80%",
+      "space": "1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "columnas"
+    },
+    "bio": {
+      "v": "izquierda",
+      "fondo": "panel"
+    },
+    "videos": {
+      "v": "carrusel"
+    },
+    "fotos": {
+      "v": "columnas",
+      "fondo": "acento"
+    },
+    "contacto": {
+      "v": "formulario"
+    },
+    "citas": {
+      "v": "tarjetas"
+    }
+  }
+}

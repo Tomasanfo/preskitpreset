@@ -25,6 +25,9 @@
     $$('.trk').forEach((r) => r.classList.toggle('is-on', +r.dataset.i === A.i));
     $$('[data-now]').forEach((e) => (e.textContent = t ? t.title : MSG('play')));
     if (t) $$('[data-hero-t]').forEach((e) => (e.textContent = t.title));
+    /* si el tema dice sus BPM ("EP · 150 BPM"), las plantillas que se mueven con la música usan ese pulso */
+    const bpm = +(String(t && (t.meta + ' ' + t.title)).match(/(\d{2,3})\s*bpm/i) || [])[1];
+    document.documentElement.style.setProperty('--beat', (60 / (bpm >= 60 && bpm <= 180 ? bpm : 128)).toFixed(3) + 's');
   };
   const prog = (rel, cur) => {
     if (rel > 0) A.dur = cur / rel;
@@ -48,10 +51,11 @@
   const pause = () => A.w && A.ready && A.w.pause();
   /* Si SoundCloud falla o tarda, se descarta el reproductor y el próximo toque reintenta */
   const reset = () => {
+    const pedido = A.want != null || A.i >= 0;   // si nadie tocó play, no se le muestra un error a la visita
     clearTimeout(A.to); A.f?.remove();
     Object.assign(A, { f: null, w: null, ready: false, want: null, i: -1, dur: 0 });
     document.body.classList.remove('is-play');
-    toast(MSG('audioFail'));
+    if (pedido) toast(MSG('audioFail'));
   };
   const bind = (f) => {
     const W = (A.w = window.SC.Widget(f)), E = window.SC.Widget.Events;
@@ -175,19 +179,19 @@
   };
 
   /* ---------- Booking ---------- */
-  const TX = { Club: ['club', 'clubText'], Festival: ['festival', 'festivalText'], Privado: ['private', 'privateText'] };
-  const bk = { t: 'Club' };
+  const bk = { t: 0 };
+  const tipo = () => S.data.contacto.tipos[bk.t] || { n: '', m: '' };
   const bkMsg = () => {
     const d = $('#bk-d').value, p = $('#bk-p').value.trim();
-    const v = { tipo: S.data.ui[TX[bk.t][1]], fecha: d ? (' ' + MSG('on') + ' ') + d.split('-').reverse().join('/') : '', lugar: p ? (' ' + MSG('in') + ' ') + p : '' };
+    const v = { tipo: tipo().m, fecha: d ? (' ' + MSG('on') + ' ') + d.split('-').reverse().join('/') : '', lugar: p ? (' ' + MSG('in') + ' ') + p : '' };
     if (!bk.edited) $('#bk-m').value = S.data.ui.template.replace(/\{(tipo|fecha|lugar)\}/g, (_, k) => v[k]);
     bkLinks();
   };
   const bkLinks = () => {
-    const m = encodeURIComponent($('#bk-m').value), wa = $('[data-wa]');
-    if (wa) wa.href = `https://wa.me/${S.wa()}?text=${m}`;
+    const m = encodeURIComponent($('#bk-m').value);
+    $$('[data-wa]').forEach((wa) => (wa.href = `https://wa.me/${S.wa()}?text=${m}`));
     const ml = $('[data-mail]');
-    if (ml) ml.href = `mailto:${S.data.contacto.email}?subject=${encodeURIComponent(MSG('subject') + ' ' + S.data.ui[TX[bk.t][0]])}&body=${m}`;
+    if (ml) ml.href = `mailto:${S.data.contacto.email}?subject=${encodeURIComponent((MSG('subject') + ' ' + tipo().n).trim())}&body=${m}`;
   };
 
   /* ---------- Eventos ---------- */
@@ -199,10 +203,10 @@
     else if ((el = q('[data-seek],.qp__w'))) { const r = el.getBoundingClientRect(); if (A.w && A.dur) A.w.seekTo((A.dur * (e.clientX - r.left)) / r.width); }
     else if ((el = q('[data-sheet]'))) sheet(el.classList.contains('sheet__x') ? false : $('#sheet').hidden);
     else if (q('.sheet__in a')) sheet(false);
-    else if ((el = q('[data-bt]'))) { bk.t = el.dataset.bt; $$('[data-bt]').forEach((b) => b.setAttribute('aria-pressed', b === el)); bkMsg(); }
+    else if ((el = q('[data-bt]'))) { bk.t = +el.dataset.bt; $$('[data-bt]').forEach((b) => b.setAttribute('aria-pressed', b === el)); bkMsg(); }
     else if ((el = q('[data-copy]'))) doCopy(el);
     else if ((el = q('[data-vid]'))) openM('v', +el.dataset.vid, el);
-    else if ((el = q('.m img'))) openM('p', $$('.m img').indexOf(el), el);
+    else if ((el = q('.m__f'))) openM('p', $$('.m__f').indexOf(el), el);
     else if ((el = q('[data-zip]'))) doZip(el);
     else if ((el = q('[data-m]'))) el.dataset.m === 'x' ? closeM() : stepM(el.dataset.m === 'n' ? 1 : -1);
     else if (t === M) closeM();
@@ -235,6 +239,16 @@
     $$('.m').forEach((m) => io2.observe(m));
     if ($('#bk-m')) bkMsg();
     setUI();
+    aparecer();
+  };
+
+  /* ---------- Movimiento: las partes de cada sección entran al hacer scroll (panel → Estilo → Movimiento) ---------- */
+  let io3;
+  const aparecer = () => {
+    if (io3) io3.disconnect();
+    if (document.documentElement.dataset.mov === 'ninguno' || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    io3 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io3.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.section:not(.section--franja)>.wrap>*').forEach((el) => { el.classList.add('rv'); io3.observe(el); });
   };
 
   document.addEventListener('DOMContentLoaded', async () => {

@@ -1,0 +1,111 @@
+{
+  "name": "Recortes",
+  "desc": "Papeles de color cortados a tijera: cada sección en su papel, fotos con formas y letra bien gorda.",
+  "theme": {
+    "accent": "#e3261c",
+    "accent2": "#c9f23c",
+    "bg": "#c7b5ff",
+    "surface": "#e2d9ff",
+    "text": "#1b0e3c",
+    "font": "techhouse",
+    "fontTitle": "Bagel Fat One",
+    "fontText": "Bricolage Grotesque",
+    "fontUi": "Bricolage Grotesque",
+    "sizeTitle": 1.15,
+    "sizeText": 1,
+    "style": {
+      "radius": "28px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "width": "1280px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "tagDisplay": "none",
+      "motion": "suave",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "",
+      "tagMid": " · ",
+      "tagClose": "",
+      "gridOpacity": "7%",
+      "gridSize": "96px",
+      "noise": "0",
+      "photoFilter": "saturate(1.2) contrast(1.05)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "none",
+      "titleTrack": "-0.03em",
+      "titleStretch": "1",
+      "glow": "0%",
+      "lineOpacity": "100%",
+      "mutedOpacity": "80%",
+      "space": "1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista",
+      "fondo": "segundo"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "carrusel",
+      "fondo": "acento"
+    },
+    "fotos": {
+      "v": "grilla",
+      "fondo": "panel"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "segundo"
+    },
+    "fechas": {
+      "v": "lista",
+      "fondo": "invertido"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "acento"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "segundo"
+    },
+    "rider": {
+      "v": "tabla",
+      "fondo": "panel"
+    },
+    "texto": {
+      "v": "izquierda"
+    },
+    "marcas": {
+      "v": "grilla",
+      "fondo": "invertido"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "invertido"
+    }
+  }
+}

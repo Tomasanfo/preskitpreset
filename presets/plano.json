@@ -1,0 +1,93 @@
+{
+  "name": "Plano",
+  "desc": "Una lámina de obra: papel azul, letras dibujadas a línea, cotas y ejes. Las fotos salen en cianotipo.",
+  "theme": {
+    "accent": "#ffffff",
+    "accent2": "#ffe14d",
+    "bg": "#1442c8",
+    "surface": "#1c4fdc",
+    "text": "#ffffff",
+    "font": "original",
+    "fontTitle": "Saira",
+    "fontText": "IBM Plex Mono",
+    "fontUi": "IBM Plex Mono",
+    "sizeTitle": 1.25,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "var(--radius)",
+      "lineWidth": "1px",
+      "width": "1280px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "barra",
+      "pattern": "grilla",
+      "titleFx": "contorno",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "tagDisplay": "inline",
+      "motion": "suave",
+      "plus": "+",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "",
+      "tagMid": " / ",
+      "tagClose": "",
+      "gridOpacity": "11%",
+      "gridSize": "24px",
+      "noise": "0",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "700",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.01em",
+      "titleStretch": "1",
+      "glow": "0%",
+      "lineOpacity": "70%",
+      "mutedOpacity": "82%",
+      "space": "1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "invertido"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "gigantes"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "tabla"
+    },
+    "texto": {
+      "v": "derecha"
+    }
+  }
+}

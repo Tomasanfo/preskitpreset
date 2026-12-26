@@ -1,0 +1,101 @@
+{
+  "name": "Estrobo",
+  "desc": "El nombre llena la pantalla, fotos fotocopiadas en rojo y barras de luz que golpean con los BPM del tema que suena.",
+  "theme": {
+    "accent": "#ff2a00",
+    "accent2": "#ffffff",
+    "bg": "#050505",
+    "surface": "#161616",
+    "text": "#ffffff",
+    "font": "warehouse",
+    "fontTitle": "Anybody",
+    "fontText": "Barlow",
+    "fontUi": "Barlow",
+    "sizeTitle": 1.45,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "var(--radius)",
+      "lineWidth": "2px",
+      "width": "1280px",
+      "heroVeil": "0%",
+      "bgPhotoOpacity": "22%",
+      "hero": "estirada",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "trama",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "tagDisplay": "none",
+      "motion": "marcado",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "",
+      "tagMid": " · ",
+      "tagClose": "",
+      "gridOpacity": "7%",
+      "gridSize": "96px",
+      "noise": ".04",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "900",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.03em",
+      "titleStretch": "1.5",
+      "glow": "0%",
+      "lineOpacity": "100%",
+      "mutedOpacity": "72%",
+      "space": "1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda",
+      "fondo": "acento"
+    },
+    "videos": {
+      "v": "destacado"
+    },
+    "fotos": {
+      "v": "carrusel",
+      "fondo": "invertido"
+    },
+    "contacto": {
+      "v": "directo",
+      "fondo": "acento"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "gigantes",
+      "fondo": "acento"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "invertido"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "grande"
+    },
+    "cinta": {
+      "v": "rapida",
+      "fondo": "acento"
+    }
+  }
+}

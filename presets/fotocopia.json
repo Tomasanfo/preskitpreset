@@ -1,0 +1,82 @@
+{
+  "name": "Fotocopia",
+  "desc": "Flyer fotocopiado: rosa pleno, líneas gruesas y fotos a dos tintas.",
+  "theme": {
+    "accent": "#0d0d0d",
+    "accent2": "#2b17ff",
+    "bg": "#ff8ad4",
+    "surface": "#ffa8e0",
+    "text": "#0d0d0d",
+    "font": "rave",
+    "fontTitle": "Dela Gothic One",
+    "fontText": "Space Grotesk",
+    "fontUi": "Space Mono",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "btnRadius": "0px",
+      "lineWidth": "3px",
+      "width": "1280px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "barra",
+      "pattern": "puntos",
+      "titleFx": "solido",
+      "photoFx": "duotono",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "motion": "marcado",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "0",
+      "tagClose": "",
+      "radius": "0px",
+      "gridOpacity": "5%",
+      "gridSize": "56px",
+      "noise": ".16",
+      "tagDisplay": "inline",
+      "tagMid": " / ",
+      "photoFilter": "grayscale(1) contrast(1.12)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.03em",
+      "glow": "0%",
+      "lineOpacity": "100%",
+      "mutedOpacity": "82%",
+      "space": ".85"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "columnas"
+    },
+    "bio": {
+      "v": "izquierda",
+      "fondo": "invertido"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "acento"
+    },
+    "cinta": {
+      "v": "rapida",
+      "fondo": "acento"
+    },
+    "numeros": {
+      "v": "gigantes"
+    }
+  }
+}

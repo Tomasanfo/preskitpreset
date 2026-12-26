@@ -1,0 +1,75 @@
+{
+  "name": "Láser",
+  "desc": "Foto a pantalla completa, título en degradado y brillo de láser.",
+  "theme": {
+    "accent": "#7df9ff",
+    "accent2": "#ff4fd8",
+    "bg": "#07041a",
+    "surface": "#130d33",
+    "text": "#eef0ff",
+    "font": "trance",
+    "fontTitle": "",
+    "fontText": "",
+    "fontUi": "Exo 2",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "width": "1280px",
+      "heroVeil": "38%",
+      "bgPhotoOpacity": "22%",
+      "hero": "completa",
+      "nav": "flotante",
+      "pattern": "puntos",
+      "titleFx": "degradado",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "motion": "suave",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "0",
+      "tagClose": "",
+      "radius": "18px",
+      "gridOpacity": "7%",
+      "gridSize": "112px",
+      "noise": "0",
+      "tagMid": " · ",
+      "photoFilter": "saturate(1.45) contrast(1.1)",
+      "photoHover": "none",
+      "titleWeight": "800",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.01em",
+      "glow": "42%",
+      "lineOpacity": "18%",
+      "mutedOpacity": "68%",
+      "space": "1.1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "tarjetas"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "carrusel"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "fechas": {
+      "v": "tarjetas"
+    }
+  }
+}

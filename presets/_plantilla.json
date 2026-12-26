@@ -32,7 +32,47 @@
       "glow": "20%",
       "lineOpacity": "14%",
       "mutedOpacity": "55%",
-      "space": "1"
+      "space": "1",
+      "btnRadius": "var(--radius)",
+      "lineWidth": "1px",
+      "width": "1280px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "barra",
+      "pattern": "grilla",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "fijo",
+      "motion": "ninguno"
+    },
+    "accent2": "",
+    "fontTitle": "",
+    "fontText": "",
+    "fontUi": ""
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista",
+      "fondo": ""
+    },
+    "bio": {
+      "v": "derecha",
+      "fondo": ""
+    },
+    "videos": {
+      "v": "grilla",
+      "fondo": ""
+    },
+    "fotos": {
+      "v": "mosaico",
+      "fondo": ""
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": ""
     }
   }
 }

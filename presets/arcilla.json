@@ -1,0 +1,78 @@
+{
+  "name": "Arcilla",
+  "desc": "Tierra y fuego: foto envolvente, letras de piedra y ritmo pausado.",
+  "theme": {
+    "accent": "#f0894a",
+    "accent2": "#f2c879",
+    "bg": "#1a100c",
+    "surface": "#271912",
+    "text": "#f6e9dc",
+    "font": "afro",
+    "fontTitle": "",
+    "fontText": "",
+    "fontUi": "Karla",
+    "sizeTitle": 1,
+    "sizeText": 1.05,
+    "style": {
+      "btnRadius": "8px",
+      "lineWidth": "1px",
+      "width": "1040px",
+      "heroVeil": "42%",
+      "bgPhotoOpacity": "22%",
+      "hero": "centrada",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "centro",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "motion": "suave",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "0",
+      "tagClose": "",
+      "radius": "10px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": ".07",
+      "tagDisplay": "none",
+      "tagMid": " — ",
+      "photoFilter": "saturate(.8) sepia(.32) contrast(1.05)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "uppercase",
+      "titleTrack": "0.05em",
+      "glow": "30%",
+      "lineOpacity": "16%",
+      "mutedOpacity": "70%",
+      "space": "1.25"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "ancha",
+      "fondo": "panel"
+    },
+    "videos": {
+      "v": "carrusel"
+    },
+    "fotos": {
+      "v": "columnas"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "citas": {
+      "v": "grandes"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "name": "Progressive / Nocturnal",
-  "desc": "Editorial nocturno: serif fina, horizonte ámbar y mucho aire.",
+  "name": "Horizonte",
+  "desc": "Editorial nocturno: letra fina con remates, horizonte ámbar y mucho aire.",
   "theme": {
     "accent": "#cfa36e",
     "bg": "#06080c",
@@ -32,7 +32,21 @@
       "glow": "0%",
       "lineOpacity": "10%",
       "mutedOpacity": "62%",
-      "space": "1.25"
+      "space": "1.25",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "width": "1280px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "motion": "suave"
     }
   }
 }

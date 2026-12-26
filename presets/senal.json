@@ -1,0 +1,79 @@
+{
+  "name": "Señal",
+  "desc": "Blanco, una sola tinta de acento y el nombre de borde a borde.",
+  "theme": {
+    "accent": "#d63200",
+    "accent2": "#121314",
+    "bg": "#ffffff",
+    "surface": "#f3f4f5",
+    "text": "#121314",
+    "font": "indie",
+    "fontTitle": "Space Grotesk",
+    "fontText": "Inter",
+    "fontUi": "Inter",
+    "sizeTitle": 0.85,
+    "sizeText": 1,
+    "style": {
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "width": "1560px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "tipografica",
+      "nav": "minima",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "motion": "ninguno",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "0",
+      "tagClose": "",
+      "radius": "0px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "tagDisplay": "none",
+      "tagMid": " ",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "500",
+      "titleCase": "lowercase",
+      "titleTrack": "-0.05em",
+      "glow": "0%",
+      "lineOpacity": "100%",
+      "mutedOpacity": "64%",
+      "space": "1.1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "ancha"
+    },
+    "videos": {
+      "v": "destacado"
+    },
+    "fotos": {
+      "v": "columnas"
+    },
+    "contacto": {
+      "v": "directo"
+    },
+    "lanzamientos": {
+      "v": "lista"
+    },
+    "texto": {
+      "v": "grande"
+    }
+  }
+}

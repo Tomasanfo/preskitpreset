@@ -1,5 +1,5 @@
 {
-  "name": "Hard Techno / Industrial",
+  "name": "Hormigón",
   "desc": "Brutalista: grilla de fondo, corchetes, esquineros de acento y fotos en blanco y negro.",
   "theme": {
     "accent": "#d4ff00",
@@ -32,7 +32,21 @@
       "glow": "20%",
       "lineOpacity": "14%",
       "mutedOpacity": "55%",
-      "space": "1"
+      "space": "1",
+      "btnRadius": "var(--radius)",
+      "lineWidth": "1px",
+      "width": "1280px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "barra",
+      "pattern": "grilla",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "fijo",
+      "motion": "ninguno"
     }
   }
 }
