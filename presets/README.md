@@ -8,18 +8,17 @@ presets/
   estrobo.json        ← una plantilla = un archivo
   amanecer.json, cromo.json, plano.json, recortes.json, laser.json, mostaza.json, senal.json, fotocopia.json, arcilla.json
   horizonte.json
-  hard-techno.json    ← es "Hormigón"
-  indie-tech.json     ← es "Cemento" (mismo diseño que "Hormigón")
+  indie-tech.json     ← es "Cemento"
   progressive.json    ← es "Editorial"
   _plantilla.json     ← copiá este para empezar una nueva (no está en index.json)
   README.md           ← esta guía
 ```
 
-Los nombres describen cómo se ve cada plantilla, nunca un género musical: cualquier artista puede usar cualquiera. "Hormigón", "Cemento" y "Editorial" conservan su nombre de archivo original (`hard-techno.json`, `indie-tech.json`, `progressive.json`) porque los press kits ya publicados las buscan por ese nombre: **no los renombres**.
+Los nombres describen cómo se ve cada plantilla, nunca un género musical: cualquier artista puede usar cualquiera. "Cemento" y "Editorial" conservan su nombre de archivo original (`indie-tech.json`, `progressive.json`) porque los press kits ya publicados las buscan por ese nombre: **no los renombres**.
 
 ## Crear una plantilla nueva
 1. Copiá `_plantilla.json` y renombralo con el id que quieras, ej. `terciopelo.json` (minúsculas, sin espacios).
-2. Cambiá `name`, `desc` y los valores que quieras. Lo que borres vuelve al valor por defecto (el look de "Hormigón").
+2. Cambiá `name`, `desc` y los valores que quieras. Lo que borres vuelve al valor por defecto (el look de "Cemento").
 3. Subí el `.json` a la carpeta `presets/` del repo. El panel la detecta sola al abrir Plantillas.
 4. `index.json` es opcional: solo define el orden. Lo que no esté ahí aparece al final. Los archivos que empiezan con `_` se ignoran.
 5. Si el archivo tiene un error, el panel muestra su nombre debajo de los estilos.

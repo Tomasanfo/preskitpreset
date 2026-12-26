@@ -49,7 +49,7 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 | `data/content.json` | Textos, links, fotos y `theme` (colores, fuente, tamaños, estilo, diseños guardados). | **Dato del cliente** |
 | `presets/*.json` | Estilos completos. Solo los lee el panel; al elegir uno, se copia a `content.json → theme`. | Código |
 | `presets/index.json` | Solo define el orden. Si falta un id o hay ids sin archivo, no pasa nada. | Código |
-| `presets/_plantilla.json` | Copia de `hard-techno.json` para arrancar un estilo nuevo. Los archivos con `_` no aparecen en el panel. | Código |
+| `presets/_plantilla.json` | Copia de `indie-tech.json` ("Cemento") para arrancar un estilo nuevo. Los archivos con `_` no aparecen en el panel. | Código |
 | `assets/` | Imágenes del cliente. | **Dato del cliente** |
 
 **Regla para actualizar a un cliente:** copiá `index.html`, `admin/`, `css/`, `js/` y `presets/`. **Nunca** pises `data/content.json`, `assets/` ni `config.json`.
@@ -111,7 +111,7 @@ Caso A **más** `css/styles.css` y `js/theme.js`. Devuelve los dos archivos y la
 - `data/content.json` y `assets/`: son datos del cliente (textos, mails, WhatsApp); no los necesita para diseñar un estilo y conviene no compartirlos.
 - `config.json`: solo guarda usuario/repo.
 - `presets/index.json`: solo es el orden; Claude te dice qué línea agregar.
-- `presets/hard-techno.json`: es idéntico a `_plantilla.json` (mismos valores), alcanza con uno de los dos.
+- `presets/indie-tech.json`: tiene los mismos valores que `_plantilla.json`, alcanza con uno de los dos.
 - Presets que no vas a usar de referencia.
 
 ## Probar en tu compu
