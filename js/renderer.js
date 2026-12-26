@@ -338,7 +338,7 @@
       const marca = logo.src && logo.barra !== false ? `<img class="nav__logo" src="${esc(S.src(logo.src))}" alt="${esc(nombre)}">` : esc(nombre);
       const nav = `<nav class="nav" aria-label="Secciones"><a class="nav__mark${logo.src && logo.barra !== false ? ' nav__mark--logo' : ''}" href="#top">${marca}</a>
         ${ed ? T('ui.menu', 'span', 'nav__m') : `<button class="nav__m dock__i" type="button" data-sheet aria-expanded="false">${esc(d.ui.menu)}</button>`}<div class="nav__l">${links}<i class="nav__i"></i></div>
-        <div class="nav__r">${ed ? '' : '<button class="nav__st"'+au+' type="button" data-play="cur"><span class="eq"></span><span data-now>${esc(d.ui.msg.play)}</span></button>'}<a class="nav__cta"${off(hayContacto)} href="#contacto">${T('contacto.kicker')}</a></div></nav>`;
+        <div class="nav__r">${ed ? '' : '<button class="nav__st"'+au+' type="button" data-play="cur"><span class="eq"></span><span data-now>'+esc(d.ui.msg.play)+'</span></button>'}<a class="nav__cta"${off(hayContacto)} href="#contacto">${T('contacto.kicker')}</a></div></nav>`;
 
       /* ---------- Secciones de siempre ---------- */
       const trk = (t, i) => `<li class="trk" data-item data-i="${i}"><span class="trk__n">${String.fromCharCode(65 + (i >> 2))}${(i % 4) + 1}</span>

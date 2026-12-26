@@ -7,13 +7,15 @@ presets/
   index.json          ← orden en que aparecen en el panel
   estrobo.json        ← una plantilla = un archivo
   amanecer.json, cromo.json, plano.json, recortes.json, laser.json, mostaza.json, senal.json, fotocopia.json, arcilla.json
+  horizonte.json
   hard-techno.json    ← es "Hormigón"
-  progressive.json    ← es "Horizonte"
+  indie-tech.json     ← es "Cemento" (mismo diseño que "Hormigón")
+  progressive.json    ← es "Editorial"
   _plantilla.json     ← copiá este para empezar una nueva (no está en index.json)
   README.md           ← esta guía
 ```
 
-Los nombres describen cómo se ve cada plantilla, nunca un género musical: cualquier artista puede usar cualquiera. "Hormigón" y "Horizonte" conservan su nombre de archivo original (`hard-techno.json`, `progressive.json`) porque los press kits ya publicados las buscan por ese nombre: **no los renombres**.
+Los nombres describen cómo se ve cada plantilla, nunca un género musical: cualquier artista puede usar cualquiera. "Hormigón", "Cemento" y "Editorial" conservan su nombre de archivo original (`hard-techno.json`, `indie-tech.json`, `progressive.json`) porque los press kits ya publicados las buscan por ese nombre: **no los renombres**.
 
 ## Crear una plantilla nueva
 1. Copiá `_plantilla.json` y renombralo con el id que quieras, ej. `terciopelo.json` (minúsculas, sin espacios).
@@ -29,7 +31,7 @@ Los nombres describen cómo se ve cada plantilla, nunca un género musical: cual
 | `desc` | Una línea de descripción. |
 | `theme.accent`, `bg`, `surface`, `text` | Colores en formato `#rrggbb`: principal, fondo, tarjetas y texto. |
 | `theme.accent2` | Color secundario (degradados y brillo). Vacío = igual al principal. |
-| `theme.font` | Clave de tipografía: `original`, `indie`, `melodic`, `berlin`, `acid`, `rave`, `vinilo`, `progressive`, `warehouse`, `techhouse`, `afro`, `disco`, `trance`, `synthwave`, `dnb` (combinaciones definidas en `FONTS`, `js/theme.js`). |
+| `theme.font` | Clave de tipografía: `original`, `indie`, `melodic`, `berlin`, `acid`, `rave`, `vinilo`, `progressive`, `nocturno`, `warehouse`, `techhouse`, `afro`, `disco`, `trance`, `synthwave`, `dnb` (combinaciones definidas en `FONTS`, `js/theme.js`). |
 | `theme.fontTitle`, `fontText`, `fontUi` | Opcional: cambia solo la letra de títulos, textos o detalles por una de `FACES` (`js/theme.js`), por ejemplo `"Exo 2"`. Algunas, como `Anybody` o `Saira`, se cargan en su versión ancha: es el cuarto dato de su línea en `FACES`. Vacío = la de `theme.font`. |
 | `theme.sizeTitle`, `sizeText` | Escala de títulos (0.5–1.5) y de textos (0.8–1.4). `1` = 100%. |
 | `theme.style` | La forma del sitio. Tablas de abajo. |
@@ -102,3 +104,13 @@ Se copia `index.html`, `admin/`, `css/`, `js/` y `presets/`. **No** se copia `da
 - `js/admin.js` ya no existe (ahora es la carpeta `js/admin/`): si quedó en el repo del cliente, se puede borrar.
 - `index.html` tiene un bloque entre `<!-- panel:inicio -->` y `<!-- panel:fin -->` que el panel reescribe en cada publicación (título, vista previa de WhatsApp, ícono). Después de copiarlo, la vista previa al compartir vuelve a tener los datos del cliente la próxima vez que publique algo desde el panel.
 - El `?v=` de los `.css` y `.js` evita que el navegador use una copia vieja: son los primeros 8 caracteres del MD5 del archivo (con saltos de línea LF). Si se edita un archivo, hay que cambiarlo en `index.html`, `admin/index.html` y `admin/lienzo.html`.
+
+## Presets con diseño propio (CSS)
+Si con las perillas de `theme.style` no alcanza (cambiar la forma del menú, de los botones, el layout…), el preset puede traer CSS propio:
+- En `css/styles.css`, **antes** del bloque `VARIANTES`, un bloque `:root[data-preset="<id>"]{ … }` (el `<id>` es el nombre del archivo, sin `.json`). `js/theme.js` pone ese atributo solo cuando el preset está elegido, así que el resto de los estilos no se toca.
+- Los bloques usan CSS anidado (sin `&`). Lo que sea propio de un diseño de portada va aparte, en `:root[data-preset="<id>"][data-hero="dividida"]{ … }`, para que cambiar la portada desde el panel siga funcionando.
+- Ejemplos ya hechos: `progressive`, `horizonte`, `estrobo`, `cromo` (buscalos en `styles.css`).
+- Después de tocar `styles.css` hay que actualizar su `?v=` (ver el README de la raíz).
+
+## Quién lee esta carpeta
+Solo el panel `/admin`. El sitio público **nunca** lee `presets/`: al elegir una plantilla, el panel copia sus valores a `data/content.json` → `theme` (y el id a `theme.preset`). Por eso una plantilla nueva no cambia ningún sitio hasta que alguien la elige en el panel y publica.

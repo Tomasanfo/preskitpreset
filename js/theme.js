@@ -12,6 +12,10 @@
     'Ámbar Industrial': ['#ffb000', '#0b0a08', '#16140f', '#f4efe4'],
     'Monocromo Blanco': ['#ffffff', '#080808', '#121212', '#ededed'],
     'Nocturnal Ámbar': ['#cfa36e', '#06080c', '#0c1017', '#eceae4'],
+    'Editorial Blanco': ['#ffffff', '#08080a', '#101014', '#ededeb'],
+    'Editorial Ámbar': ['#c49a5a', '#08080a', '#101014', '#ededeb'],
+    'Editorial Carmesí': ['#c4525c', '#08080a', '#101014', '#ededeb'],
+    'Editorial Salvia': ['#9caf94', '#08080a', '#101014', '#ededeb'],
     'Neón Láser': ['#7df9ff', '#07041a', '#120c30', '#eef0ff', '#ff4fd8'],
     'Naranja Obra': ['#ff5a1f', '#101113', '#191b1e', '#f0f1f2'],
     'Verde Selva': ['#5fe3a1', '#06130f', '#0c1f19', '#e6f5ee', '#f4d35e'],
@@ -36,7 +40,8 @@
     acid: ['Acid / Hard Techno', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
     rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700'],
     vinilo: ['Vinilo / Minimal', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600'],
-    progressive: ['Progressive / Nocturnal', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
+    progressive: ['Progressive / Nocturnal', 'Space Grotesk', 'Inter', 'JetBrains Mono', .7, 'Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
+    nocturno: ['Remates finos / Nocturno', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
     warehouse: ['Industrial / Warehouse', 'Anton', 'Barlow', '', .92, 'Anton&family=Barlow:wght@400;500;600;700'],
     techhouse: ['Tech House / Groove', 'Bricolage Grotesque', 'Figtree', '', .68, 'Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700'],
     afro: ['Afro House / Orgánico', 'Marcellus', 'Karla', '', .72, 'Marcellus&family=Karla:wght@400;500;600;700'],
@@ -124,7 +129,7 @@
     return s !== '' && s.length <= 120 && !/[;{}<>\\@]|url\(|expression/i.test(s);
   };
   /* Valores de fábrica propios de una plantilla con CSS a medida: así los sitios que ya la usaban se ven igual aunque no tengan guardados los tokens nuevos */
-  const BASE = { progressive: { btnRadius: '99px', tagText: 'seccion' }, 'minimal-claro': { btnRadius: '99px' } };
+  const BASE = { 'minimal-claro': { btnRadius: '99px' } };
   /* valor efectivo de un token: el elegido o el de defecto */
   const token = (t, k) => {
     const [, d, kind, opts] = STYLE[k], v = t && t.style ? t.style[k] : undefined;
