@@ -1,0 +1,44 @@
+/* ===== PRESET umbral ("Umbral"): Sos la figura adentro de una puerta de luz enorme. Fría, monumental, como el final de una película. ===== */
+@property --luz{syntax:"<number>";inherits:true;initial-value:.5}
+:root[data-preset="umbral"]{
+.nav{border-bottom:0;background:linear-gradient(var(--c-bg),#0000)}
+.nav__mark{letter-spacing:.02em}
+.section{border-top:0!important;padding-block:calc(92px*var(--space))}
+.section:not(.fondo)::before{content:"";position:absolute;inset:0 auto auto 50%;width:min(860px,80vw);height:1px;translate:-50% 0;background:linear-gradient(90deg,#0000,var(--c-accent2),#0000);box-shadow:0 0 60px 14px color-mix(in srgb,var(--c-accent2) 34%,transparent)}
+.sh h2{line-height:1.02;letter-spacing:-.05em}.lead{font-size:calc(clamp(22px,2vw,29px)*var(--ts));line-height:1.4;font-weight:400}
+.qp{border:1px solid color-mix(in srgb,var(--c-accent) 20%,transparent);background:color-mix(in srgb,var(--c-bg) 60%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.qp__p{border:0;color:var(--ac)}.qp__m{border:0}
+.trk__p{border:1px solid color-mix(in srgb,var(--c-accent) 26%,transparent)}
+.nums b{letter-spacing:-.08em}
+.prof{border:0;--fg:var(--c-text);color:var(--c-text);background:linear-gradient(90deg,var(--c-surface),color-mix(in oklab,var(--c-accent2) 46%,var(--c-bg)) 50%,var(--c-surface))}.prof__x{color:inherit}
+}
+:root[data-preset="umbral"][data-hero="propia"]{
+--p:min(25vw,43svh);--piso:78svh;
+.hero{grid-template:"s" auto "." 1fr "n" auto "z" auto/minmax(0,1fr);gap:0;padding:calc(var(--arriba) + 2px) max(24px,3vw) 28px;align-content:stretch;overflow:hidden;isolation:isolate;animation:umbral-luz 9s ease-in-out infinite alternate;
+background:radial-gradient(52vw 62svh at 50% 46svh,color-mix(in srgb,var(--c-accent2) calc(34%*var(--luz) + 12%),transparent),#0000 74%),linear-gradient(var(--c-bg) var(--piso),color-mix(in oklab,var(--c-accent2) 13%,var(--c-bg)) 0,var(--c-bg))}
+/* la puerta */
+.hero__photo{position:absolute;z-index:-1;left:50%;top:54px;height:calc(var(--piso) - 54px);width:var(--p);translate:calc(-50% + var(--mx,0)*-6px) 0;border-radius:0!important;overflow:hidden;background:linear-gradient(var(--c-accent),var(--c-accent2));box-shadow:0 0 calc(40px + 90px*var(--luz)) calc(8px + 26px*var(--luz)) color-mix(in srgb,var(--c-accent2) 62%,transparent),0 0 0 1.5px color-mix(in srgb,var(--c-accent) 90%,#fff);--v-entra:umbral-abre}
+.hero--sinfoto .hero__photo{display:block}.hero__photo :is(img,video){border-radius:0!important}
+.hero__photo::after{content:"";inset:0;height:auto;background:linear-gradient(color-mix(in oklab,var(--c-accent) 60%,var(--c-accent2)),var(--c-accent2));mix-blend-mode:soft-light}
+.hero__photo::before{content:"";inset:0;opacity:1;z-index:2;border:0;background:linear-gradient(#0000 46%,color-mix(in srgb,var(--c-bg) 72%,transparent) 88%)}
+.deco{display:contents}.deco i{position:absolute;pointer-events:none}
+/* el reflejo en el piso, la luz que se derrama y el haz de atrás */
+.deco i:nth-child(1){z-index:-2;left:50%;top:var(--piso);height:calc(100svh - var(--piso) + 6svh);width:var(--p);translate:calc(-50% + var(--mx,0)*-6px) 0;background:linear-gradient(color-mix(in srgb,var(--c-accent2) 50%,transparent),color-mix(in srgb,var(--c-accent2) 50%,transparent)),var(--foto,none) 50% 100%/cover;scale:1 -1;filter:grayscale(.6) blur(5px);opacity:.42;-webkit-mask:linear-gradient(#0000 10%,#000);mask:linear-gradient(#0000 10%,#000)}
+.deco i:nth-child(2){z-index:-3;left:50%;top:var(--piso);bottom:-10svh;width:190vw;translate:-50% 0;background:linear-gradient(color-mix(in srgb,var(--c-accent) 62%,var(--c-accent2)),#0000 92%);clip-path:polygon(calc(50% - var(--p)/2) 0,calc(50% + var(--p)/2) 0,76% 100%,24% 100%);filter:blur(12px);opacity:calc(.16 + .3*var(--luz))}
+.deco i:nth-child(3){z-index:-4;left:0;right:0;top:calc(var(--piso) - 1px);height:1px;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--c-accent2) 80%,transparent) 30% 70%,#0000);opacity:.8}
+.strip{grid-area:s;display:flex;justify-content:space-between;width:100%;gap:20px;color:var(--mut)}.strip>*{max-width:26ch}.strip .hud--loc{text-align:right;color:inherit;margin:0}
+.hero__name{grid-area:n;display:flex;justify-content:center;gap:.5em;line-height:1;letter-spacing:.04em;padding:.1em 0 .1em .04em;margin-bottom:4.5svh;font-size:calc(min(24vw*var(--ds),30svh*var(--tz))*var(--fit,1));text-shadow:0 0 .5em color-mix(in srgb,var(--c-bg) 90%,transparent),0 0 .14em color-mix(in srgb,var(--c-bg) 60%,transparent)}
+.hero__name--logo .marca{--alto:24svh;margin-inline:auto}
+.hero__mid{grid-area:z;justify-self:start;align-self:end;max-width:min(44ch,36vw)}.hero__tag{font-weight:500}
+.hero__bar{grid-area:z;justify-self:end;align-self:end;flex-wrap:nowrap}.qp{flex:0 0 290px}
+}
+:root[data-preset="umbral"][data-hero="propia"] body.is-play .hero{animation:umbral-pulso calc(var(--beat)*2) cubic-bezier(.1,.7,.3,1) infinite}
+@keyframes umbral-luz{from{--luz:.15}to{--luz:1}}@keyframes umbral-pulso{0%{--luz:1.25}to{--luz:.2}}
+@keyframes umbral-abre{0%{clip-path:inset(-200px 49.6%);filter:brightness(4)}30%{clip-path:inset(-200px 49%);filter:brightness(4)}to{clip-path:inset(-200px -200px)}}
+@media(max-width:1000px){:root[data-preset="umbral"][data-hero="propia"] .hero__bar{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:760px){:root[data-preset="umbral"][data-hero="propia"]{
+--p:min(58vw,33svh);--piso:min(118vw,58svh);
+.hero{grid-template:"n" calc(var(--piso) + 5svh) "m" auto "b" auto/minmax(0,1fr);padding:0 16px 88px;gap:16px}
+.strip{display:none}.deco i:nth-child(1){height:15svh}.deco i:nth-child(2){bottom:auto;height:34svh}
+.hero__name{align-self:end;flex-direction:column;align-items:center;gap:0;margin:0;line-height:1.02;font-size:calc(min(30vw*var(--ds),18svh*var(--tz))*var(--fit,1))}
+.hero__mid{grid-area:m;max-width:none;justify-self:center;text-align:center}.hero__bar{grid-area:b;justify-self:stretch}.qp{flex:none}
+}}

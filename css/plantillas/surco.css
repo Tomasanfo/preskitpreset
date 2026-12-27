@@ -52,3 +52,8 @@ h2{line-height:.95}
 .hero__name{font-size:calc(min(27vw*var(--ds),17svh*var(--tz))*var(--fit,1))}
 .qp{max-width:none;flex:none}
 }:root[data-preset="surco"] .section{padding-top:calc(84px*var(--space))}}
+/* movimiento: el disco gira siempre; con la música, a tempo */
+:root[data-preset="surco"][data-hero="propia"] .deco i:first-child{animation:surco 14s linear infinite}
+:root[data-preset="surco"].entra .deco i{animation:surco-sale 1.5s cubic-bezier(.16,1,.3,1) backwards .7s}
+:root[data-preset="surco"].entra .deco i:first-child{animation:surco-sale 1.5s cubic-bezier(.16,1,.3,1) backwards .7s,surco 14s linear infinite}
+@keyframes surco-sale{from{transform:translateX(-46%)}}

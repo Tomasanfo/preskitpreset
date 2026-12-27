@@ -1,0 +1,9 @@
+/* ===== PRESET arcilla ("Arcilla"): una luz cálida que se corre como la tarde ===== */
+/* movimiento: una luz cálida que se corre como la tarde */
+:root[data-preset="arcilla"][data-hero="centrada"]{
+.hero{overflow:hidden}.hero__in{z-index:2}
+.deco{display:block;position:absolute;z-index:1;inset:0;pointer-events:none;mix-blend-mode:soft-light}
+.deco i:first-child{position:absolute;left:12%;top:-30%;width:80vmax;aspect-ratio:1;background:radial-gradient(closest-side,#fff,color-mix(in srgb,var(--c-accent) 80%,#0000) 40%,#0000);translate:calc(var(--mx,0)*3%) 0;animation:arcilla-tarde 24s ease-in-out infinite alternate}
+}
+:root[data-preset="arcilla"] body.is-play .deco{animation:arcilla-brilla calc(var(--beat)*2) ease-out infinite}
+@keyframes arcilla-tarde{from{transform:translate(-34%,-6%)}to{transform:translate(38%,16%)}}@keyframes arcilla-brilla{from{opacity:1}to{opacity:.62}}

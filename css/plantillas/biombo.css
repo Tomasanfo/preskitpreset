@@ -1,0 +1,44 @@
+/* ===== PRESET biombo ("Biombo"): Un vidrio acanalado se corre despacio delante de tu foto: te deja ver, te vuelve a esconder. Cálida, íntima, de luz baja. ===== */
+@property --pan{syntax:"<number>";inherits:true;initial-value:.5}
+:root[data-preset="biombo"]{
+.nav{border-bottom:0;background:var(--c-bg)}
+.section{border-top:0!important;padding-block:calc(90px*var(--space))}
+.sh h2{line-height:.92;letter-spacing:-.05em}.lead{font-size:calc(clamp(23px,2.1vw,31px)*var(--ts));line-height:1.34;font-weight:400}
+.qp{border:0;background:var(--c-surface)}.qp__p{border:0;color:var(--ac)}.qp__m{border:0}
+.trk__p{border:0;background:var(--c-surface);color:var(--ac)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);color:var(--on-accent)}
+.nums b{letter-spacing:-.06em;color:var(--ac-t)}
+/* el mismo vidrio, en la tarjeta del perfil */
+.prof{border:0;--fg:var(--c-text);color:var(--c-text);background:repeating-linear-gradient(90deg,rgb(0 0 0/.2) 0,#0000 9px,rgb(255 255 255/.06) 20px,#0000 30px,rgb(0 0 0/.2) 42px),linear-gradient(100deg,var(--c-surface),color-mix(in oklab,var(--c-accent2) 70%,var(--c-bg)))}.prof__x{color:inherit}
+}
+:root[data-preset="biombo"][data-hero="propia"]{
+--p:50vw;--fl:calc(var(--p)/14);--o:calc(var(--fl)*.62);
+.hero{grid-template:"f s" auto "f n" 1fr "f m" auto "f b" auto/var(--p) minmax(0,1fr);gap:20px max(28px,3.4vw);padding:calc(var(--arriba) + 6px) max(24px,3vw) 38px 0;align-content:stretch;overflow:hidden;isolation:isolate;animation:biombo-corre 17s cubic-bezier(.6,0,.4,1) infinite alternate}
+.hero__photo{position:absolute;z-index:0;left:0;top:54px;bottom:0;width:var(--p);overflow:hidden;border-radius:0!important;--v-latido:none;--v-foto:none;--v-entra:none}
+.hero__photo :is(img,video){border-radius:0!important}
+.hero--sinfoto .hero__photo{display:block;background:radial-gradient(circle at 60% 40%,var(--c-accent),var(--c-accent2) 46%,var(--c-bg))}
+/* cada canal del vidrio desvía la foto: un tercio hacia un lado, un tercio hacia el otro, y el del medio queda en su lugar */
+.hero__photo::before,.hero__photo::after{content:"";inset:0;height:auto;z-index:1;--d:var(--o);background:var(--foto,none) var(--foto-pos,50%)/cover no-repeat;filter:var(--img-filter) blur(1.5px);scale:var(--foto-z,1);transform-origin:var(--foto-pos,50%);translate:var(--d) 0;clip-path:inset(0 calc(100% - var(--pan)*100% + var(--d)) 0 0);
+-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(var(--fl)*.36),#0000 calc(var(--fl)*.4) var(--fl)) calc(var(--d)*-1) 0;mask:repeating-linear-gradient(90deg,#000 0 calc(var(--fl)*.36),#0000 calc(var(--fl)*.4) var(--fl)) calc(var(--d)*-1) 0;-webkit-mask-size:calc(100% + var(--fl)*2) 100%;mask-size:calc(100% + var(--fl)*2) 100%}
+.hero__photo::after{--d:calc(var(--o)*-1);-webkit-mask-image:repeating-linear-gradient(90deg,#0000 0 calc(var(--fl)*.6),#000 calc(var(--fl)*.64) var(--fl));mask-image:repeating-linear-gradient(90deg,#0000 0 calc(var(--fl)*.6),#000 calc(var(--fl)*.64) var(--fl));-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background-origin:content-box}
+.hero__photo:has(video)::before,.hero__photo:has(video)::after,.hero--sinfoto .hero__photo::before,.hero--sinfoto .hero__photo::after{content:none}
+/* el brillo de cada canal y el marco de metal */
+.deco{display:contents}.deco i{position:absolute;z-index:1;pointer-events:none;left:0;top:54px;bottom:0}
+.deco i:nth-child(1){width:var(--p);clip-path:inset(0 calc(100% - var(--pan)*100%) 0 0);background:repeating-linear-gradient(90deg,rgb(0 0 0/.46) 0,rgb(0 0 0/.08) calc(var(--fl)*.16),rgb(255 255 255/.2) calc(var(--fl)*.4),rgb(255 255 255/.03) calc(var(--fl)*.58),rgb(0 0 0/.1) calc(var(--fl)*.84),rgb(0 0 0/.46) var(--fl)),color-mix(in srgb,var(--c-accent) 13%,transparent)}
+.deco i:nth-child(2){width:5px;translate:calc(var(--p)*var(--pan) - 3px) 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c-accent) 70%,#000),color-mix(in srgb,var(--c-accent) 60%,#fff) 40%,var(--c-accent) 60%,color-mix(in srgb,var(--c-accent) 50%,#000));box-shadow:14px 0 34px rgb(0 0 0/.5)}
+.deco i:nth-child(3){display:none}
+.strip{grid-area:s;color:var(--mut)}.strip .hud--loc{color:inherit}
+.hero__name{grid-area:n;align-self:center;z-index:3;line-height:.86;letter-spacing:-.06em;padding-bottom:.1em;font-size:calc(min(20vw*var(--ds),max(56px,(100svh - 430px)*.58)*var(--tz))*var(--fit,1))}
+.hero__name--logo .marca{--alto:36svh}
+.hero__mid{grid-area:m;max-width:40ch}.hero__tag{font-weight:500;letter-spacing:-.025em}
+.hero__bar{grid-area:b}.qp{flex:0 1 330px}
+}
+:root[data-preset="biombo"][data-hero="propia"] body.is-play .hero{animation-duration:calc(var(--beat)*16)}
+@keyframes biombo-corre{from{--pan:.34}to{--pan:.8}}
+:root[data-preset="biombo"][data-hero="propia"].entra .hero{animation:biombo-corre 17s cubic-bezier(.6,0,.4,1) infinite alternate,biombo-destapa 2.3s cubic-bezier(.7,0,.15,1) backwards}@keyframes biombo-destapa{from{--pan:1}}
+@media(max-width:760px){:root[data-preset="biombo"][data-hero="propia"]{
+--p:100vw;--alto:min(104vw,46svh);--fl:calc(100vw/11);
+.hero{grid-template:"n" calc(54px + var(--alto) + 11svh) "m" auto "b" auto/minmax(0,1fr);padding:0 16px 88px;gap:14px}.strip{display:none}
+.hero__photo,.deco i{bottom:auto;height:var(--alto)}
+.hero__name{align-self:end;font-size:calc(min(38vw*var(--ds),20svh*var(--tz))*var(--fit,1))}.qp{flex:none}
+.hero::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(54px + var(--alto)*.55);height:calc(var(--alto)*.46);background:linear-gradient(#0000,var(--c-bg) 98%)}
+}}

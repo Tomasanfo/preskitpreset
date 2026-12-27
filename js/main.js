@@ -31,7 +31,7 @@
   };
   const prog = (rel, cur) => {
     if (rel > 0) A.dur = cur / rel;
-    document.documentElement.style.setProperty('--p', rel || 0);
+    document.documentElement.style.setProperty('--avance', rel || 0);
     $$('[data-time]').forEach((e) => (e.textContent = A.dur ? fmt(cur) + ' / ' + fmt(A.dur) : fmt(cur)));
   };
   const play = (i) => {

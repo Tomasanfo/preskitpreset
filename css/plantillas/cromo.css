@@ -42,3 +42,11 @@ a.ch em{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
 .hero__mid{margin-bottom:22px}
 }
 @media(max-width:760px){:root[data-preset="cromo"][data-hero="centrada"]{.hero__photo{top:128px}.hero__in{padding-bottom:92px}.hero__name{font-size:calc(25vw*var(--ds)*var(--fit,1))}}}
+/* movimiento: el aro de metal gira y refleja */
+@property --cromo-giro{syntax:"<angle>";inherits:true;initial-value:0deg}
+:root[data-preset="cromo"][data-hero="centrada"]{
+.hero{animation:cromo-refleja 13s linear infinite}
+.hero__photo{--v-foto:none;--v-entra:cromo-crece;translate:calc(-50% + var(--mx,0)*8px) calc(var(--my,0)*8px);background:conic-gradient(from calc(210deg + var(--cromo-giro) + var(--mx,0)*40deg),var(--claro),var(--sombra) 12%,var(--claro) 24%,var(--c-bg) 38%,#fff 50%,var(--sombra) 63%,var(--claro) 76%,var(--c-bg) 88%,var(--claro))}
+}
+:root[data-preset="cromo"] body.is-play .hero{animation-duration:calc(var(--beat)*16)}
+@keyframes cromo-refleja{to{--cromo-giro:360deg}}@keyframes cromo-crece{from{scale:.72;opacity:0}}

@@ -98,3 +98,5 @@ a.ch:hover em{color:var(--ac)}
 }
 }
 @keyframes horizonte{50%{opacity:.55;transform:translateY(-1.5%) scale(1.05)}}
+/* movimiento */
+:root[data-preset="horizonte"] .hero::before{animation-play-state:running}

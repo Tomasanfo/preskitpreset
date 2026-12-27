@@ -1,6 +1,6 @@
 {
   "name": "Láser",
-  "desc": "Foto a pantalla completa, título en degradado y brillo de láser.",
+  "desc": "Foto a pantalla completa, título en degradado y haces de luz que barren la pantalla.",
   "theme": {
     "accent": "#7df9ff",
     "accent2": "#ff4fd8",

@@ -1,0 +1,9 @@
+/* ===== PRESET mostaza ("Mostaza"): un sol de rayos anchos gira despacio atrás ===== */
+/* movimiento: un sol de rayos anchos gira despacio atrás */
+:root[data-preset="mostaza"][data-hero="dividida"]{
+.hero{overflow:hidden;isolation:isolate}
+.deco{display:block;position:absolute;z-index:-1;inset:0;pointer-events:none}
+.deco i:first-child{position:absolute;left:30%;top:62%;width:260vmax;aspect-ratio:1;margin:-130vmax;background:repeating-conic-gradient(color-mix(in oklab,var(--c-bg) 86%,var(--c-accent)) 0 9deg,#0000 0 18deg);animation:mostaza-gira 120s linear infinite}
+}
+:root[data-preset="mostaza"] body.is-play .deco i:first-child{animation-duration:calc(var(--beat)*96)}
+@keyframes mostaza-gira{to{rotate:360deg}}

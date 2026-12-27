@@ -56,3 +56,12 @@ h2{line-height:.92}
 .deco i:first-child,.deco i:nth-child(2){display:none}
 .hero__bar{grid-area:b;margin-top:18px}.qp{flex:none}
 }:root[data-preset="entrada"] .v-lista .gig{padding:14px 22px}}
+/* movimiento: la entrada flota y le pasa un brillo */
+:root[data-preset="entrada"][data-hero="propia"]{
+.hero::before,:is(.hero__photo,.hero__name,.hero__mid,.strip,.deco i){animation:entrada-flota 5s ease-in-out infinite alternate}
+.deco i:last-child{display:block;z-index:4;pointer-events:none;width:var(--w);height:var(--h);margin-left:calc((100% - var(--w))/2);background:linear-gradient(108deg,#fff0 42%,#ffffffb0 50%,#fff0 58%) 160% 0/300% 100% no-repeat;animation:entrada-flota 5s ease-in-out infinite alternate,entrada-brillo 7s ease-in-out infinite}
+}
+:root[data-preset="entrada"] body.is-play .hero::before,:root[data-preset="entrada"] body.is-play .hero__photo{animation-duration:calc(var(--beat)*4)}:root[data-preset="entrada"] body.is-play :is(.hero__name,.hero__mid,.strip,.deco i){animation-duration:calc(var(--beat)*4)}
+:root[data-preset="entrada"] body.is-play .deco i:last-child{animation-duration:calc(var(--beat)*4),7s}
+@keyframes entrada-flota{from{transform:translateY(5px)}to{transform:translateY(-9px)}}@keyframes entrada-brillo{0%,45%{background-position:160% 0}85%,100%{background-position:-60% 0}}
+@media(max-width:760px){:root[data-preset="entrada"][data-hero="propia"] .deco i:last-child{display:none}}

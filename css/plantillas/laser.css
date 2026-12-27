@@ -1,0 +1,13 @@
+/* ===== PRESET laser ("Láser"): haces de luz que barren la portada ===== */
+/* movimiento: haces de luz que barren la portada */
+:root[data-preset="laser"][data-hero="completa"]{
+.hero{overflow:hidden}.hero__in{z-index:2}
+.deco{display:block;position:absolute;z-index:1;inset:0;pointer-events:none;mix-blend-mode:screen;-webkit-mask:linear-gradient(#000 30%,#0000 92%);mask:linear-gradient(#000 30%,#0000 92%)}
+.deco i{position:absolute;left:72%;top:-3%;width:0;height:0;animation:laser-barre 11s ease-in-out infinite alternate}
+.deco i:nth-child(2){left:26%;animation-duration:15s;animation-direction:alternate-reverse}.deco i:nth-child(3){left:50%;animation-duration:19s}
+.deco i::before,.deco i::after{content:"";position:absolute;left:-1px;top:0;width:2px;height:160vh;transform-origin:50% 0;background:linear-gradient(#fff,var(--c-accent) 12%,color-mix(in srgb,var(--c-accent) 30%,#0000));box-shadow:0 0 14px 1px var(--c-accent);opacity:.7}
+.deco i::before{rotate:13deg}.deco i::after{rotate:-13deg;background:linear-gradient(#fff,var(--c-accent2) 12%,color-mix(in srgb,var(--c-accent2) 30%,#0000));box-shadow:0 0 14px 1px var(--c-accent2)}
+}
+:root[data-preset="laser"] body.is-play .deco i{animation-duration:calc(var(--beat)*8)}:root[data-preset="laser"] body.is-play .deco i:nth-child(2){animation-duration:calc(var(--beat)*12)}
+@keyframes laser-barre{from{rotate:-48deg}to{rotate:44deg}}
+@media(max-width:760px){:root[data-preset="laser"] .deco i:nth-child(3){display:none}}

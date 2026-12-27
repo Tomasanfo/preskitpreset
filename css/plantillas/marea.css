@@ -1,0 +1,55 @@
+/* ===== PRESET marea ("Marea"): Un líquido de color sube y baja por la portada: tu nombre y tu foto quedan mitad adentro y mitad afuera. Pegajosa y juguetona. ===== */
+@property --niv{syntax:"<number>";inherits:true;initial-value:.45}@property --ola{syntax:"<length>";inherits:true;initial-value:0px}
+:root[data-preset="marea"]{
+--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 60' width='800' height='60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C133 -2 267 -2 400 30S667 62 800 30V57H0Z'/%3E%3C/svg%3E");
+
+.nav{border-bottom:0;background:linear-gradient(var(--c-bg),#0000)}
+.section{border-top:0!important;padding-block:calc(88px*var(--space))}
+.sh h2{line-height:.96;letter-spacing:-.075em}.lead{font-size:calc(clamp(23px,2.1vw,31px)*var(--ts));line-height:1.3;font-weight:500}
+.qp{border:0;border-radius:99px!important;background:var(--c-surface);overflow:hidden}.qp__p{border:0;border-radius:50%;margin:6px;width:52px;min-height:52px;background:var(--ac);color:var(--on-accent)}.qp__m{border:0;padding-right:24px}
+.trk__p{border:0;border-radius:50%!important;background:var(--c-surface);color:var(--ac)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);color:var(--on-accent)}
+.nums b{letter-spacing:-.09em;color:var(--ac-t)}
+.prof{border:0;background:var(--c-accent);--fg:var(--on-accent);--mut:var(--on-accent);color:var(--on-accent)}.prof__x{color:inherit}.prof__b{background:var(--on-accent);border-color:var(--on-accent);color:var(--c-accent)}
+}
+:root[data-preset="marea"][data-hero="propia"]{
+--p:min(62vw,112svh);--izq:calc(100vw - var(--p));--n1:calc(var(--niv)*100svh);
+/* la superficie: una hilera de olas y, debajo, todo lleno */
+--agua:var(--onda) var(--ola) var(--n1)/800px 60px repeat-x,linear-gradient(#000,#000) 0 calc(var(--n1) + 54px)/100% 400vh no-repeat;
+.hero{grid-template:"s" auto "n" 1fr "z" auto/minmax(0,1fr);gap:16px;padding:calc(var(--arriba) + 4px) max(24px,3vw) 32px;align-content:stretch;overflow:hidden;isolation:isolate;background:var(--c-bg);animation:marea-sube 15s ease-in-out infinite alternate,marea-corre 11s linear infinite}
+.hero__photo{position:absolute;z-index:-2;right:0;top:0;bottom:0;width:var(--p);border-radius:0!important;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%);--v-latido:none;--v-entra:none;--v-foto:none}
+.hero__photo :is(img,video){border-radius:0!important}
+.hero--sinfoto .hero__photo{display:none}
+/* la parte de la foto que quedó bajo el agua */
+.hero__photo::after{content:"";inset:0;height:auto;z-index:1;background:linear-gradient(var(--c-accent),var(--c-accent)),linear-gradient(#777,#777),var(--foto,none) var(--foto-pos,50%)/cover no-repeat;background-blend-mode:multiply,saturation,normal;filter:contrast(1.12) brightness(1.18);
+--agua2:var(--onda) calc(var(--ola) - var(--izq)) var(--n1)/800px 60px repeat-x,linear-gradient(#000,#000) 0 calc(var(--n1) + 54px)/100% 400vh no-repeat;-webkit-mask:var(--agua2);mask:var(--agua2)}
+.hero__photo:has(video)::after{background:var(--c-accent);mix-blend-mode:multiply;filter:none}
+.deco{display:contents}.deco i{position:absolute;pointer-events:none;inset:0;background:var(--c-accent)}
+.deco i:nth-child(1){z-index:-2;-webkit-mask:var(--agua);mask:var(--agua)}
+/* una segunda ola, más atrás */
+.deco i:nth-child(2){z-index:-3;opacity:.34;-webkit-mask:var(--onda) calc(var(--ola)*-1 + 260px) calc(var(--n1) - 26px)/800px 60px repeat-x,linear-gradient(#000,#000) 0 calc(var(--n1) + 28px)/100% 400vh no-repeat;mask:var(--onda) calc(var(--ola)*-1 + 260px) calc(var(--n1) - 26px)/800px 60px repeat-x,linear-gradient(#000,#000) 0 calc(var(--n1) + 28px)/100% 400vh no-repeat}
+/* hacia el fondo el líquido se pone opaco: ahí van los textos */
+.deco i:nth-child(3){z-index:-1;background:linear-gradient(#0000 56%,var(--c-accent) 84%);-webkit-mask:var(--agua);mask:var(--agua)}
+.strip{grid-area:s;display:flex;justify-content:space-between;width:100%;gap:20px;color:inherit}.strip>*{max-width:26ch}.strip .hud--loc{text-align:right;color:inherit;margin:0}
+/* el nombre se da vuelta solo: de color afuera del agua, negro adentro */
+.hero__name{grid-area:n;align-self:center;z-index:3;line-height:.88;letter-spacing:-.085em;padding-bottom:.12em;color:var(--c-accent);mix-blend-mode:difference;font-size:calc(min(19vw*var(--ds),max(56px,(100svh - 330px)*.5)*var(--tz))*var(--fit,1))}
+.hero__name--logo{mix-blend-mode:normal}.hero__name--logo .marca{--alto:36svh}
+.hero__mid{grid-area:z;justify-self:start;align-self:end;max-width:min(46ch,42vw)}.hero__tag{font-weight:600;letter-spacing:-.03em}
+.hero__bar{grid-area:z;justify-self:end;align-self:end;flex-wrap:nowrap}.qp{flex:0 0 300px}
+/* abajo todo se lee sobre el líquido */
+.hero__mid,.hero__bar{color:var(--on-accent);--fg:var(--on-accent);--mut:var(--on-accent)}.hero__lead{color:inherit}.hero__bar .lnk{color:var(--on-accent)}.hero__bar .lnk--cta{background:var(--on-accent);border-color:var(--on-accent);color:var(--c-accent)}
+.hero__bar .qp{background:var(--on-accent);color:var(--c-accent);--fg:var(--c-accent);--mut:var(--c-accent)}
+}
+:root[data-preset="marea"][data-hero="propia"] body.is-play .hero{animation:marea-late calc(var(--beat)*4) ease-in-out infinite alternate,marea-corre calc(var(--beat)*10) linear infinite}
+@keyframes marea-sube{from{--niv:.52}to{--niv:.3}}@keyframes marea-late{from{--niv:.5}to{--niv:.28}}@keyframes marea-corre{to{--ola:800px}}
+:root[data-preset="marea"][data-hero="propia"].entra .hero{animation:marea-sube 15s ease-in-out infinite alternate,marea-corre 11s linear infinite,marea-llena 2.2s cubic-bezier(.2,.9,.2,1) backwards}@keyframes marea-llena{from{--niv:1.1}}
+:root[data-preset="marea"][data-hero="propia"].entra .hero__photo{animation:marea-asoma 1.4s ease-out backwards}@keyframes marea-asoma{from{opacity:0}}
+@media(max-width:1000px){:root[data-preset="marea"][data-hero="propia"] .hero__bar{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:760px){:root[data-preset="marea"][data-hero="propia"]{
+--p:100vw;
+.hero{grid-template:"n" 60svh "m" auto "b" auto/minmax(0,1fr);padding:0 16px 88px;gap:14px}.strip{display:none}
+.deco i:nth-child(3){background:linear-gradient(#0000 34svh,var(--c-accent) 52svh)}
+.hero__photo{bottom:auto;height:62svh;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}
+.hero__name{align-self:end;font-size:calc(min(27vw*var(--ds),15svh*var(--tz))*var(--fit,1))}
+.hero__mid{grid-area:m;max-width:none}.hero__bar{grid-area:b;justify-self:stretch}.qp{flex:none}
+}
+@keyframes marea-sube{from{--niv:.53}to{--niv:.36}}}

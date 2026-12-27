@@ -1,0 +1,121 @@
+{
+  "name": "Sobremesa",
+  "desc": "El sol se esconde en una copa de vino, y el sol sos vos. Con la música, el vino se mueve.",
+  "theme": {
+    "accent": "#f8a55f",
+    "accent2": "#c02b45",
+    "bg": "#25070f",
+    "surface": "#3a0f1b",
+    "text": "#ffeedd",
+    "font": "original",
+    "fontTitle": "DM Serif Display",
+    "fontText": "Figtree",
+    "fontUi": "Figtree",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "16px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "inicial",
+      "titleTrack": "-0.02em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "carrusel"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "segundo"
+    }
+  },
+  "colores": [
+    {
+      "name": "Rosado",
+      "accent": "#ffc2a1",
+      "accent2": "#d8576f",
+      "bg": "#3b0f22",
+      "surface": "#521932",
+      "text": "#fff1e8"
+    },
+    {
+      "name": "Blanco",
+      "accent": "#f4dc8f",
+      "accent2": "#a98f3c",
+      "bg": "#24260f",
+      "surface": "#363818",
+      "text": "#fbf7df"
+    },
+    {
+      "name": "Malbec",
+      "accent": "#ff8a6b",
+      "accent2": "#6b1d5e",
+      "bg": "#140614",
+      "surface": "#260f27",
+      "text": "#fbe9ef"
+    }
+  ]
+}

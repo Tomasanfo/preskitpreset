@@ -98,3 +98,5 @@ body.is-play .hero__photo::after{animation:gira calc(var(--beat)*32) linear infi
 @keyframes flota{from{transform:translateY(-7px) rotate(-1.5deg)}to{transform:translateY(9px) rotate(2deg)}}
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes corriente{to{transform:translate(-620px,-620px)}}
+/* movimiento */
+:root[data-preset="pileta"] .hero__photo{--v-foto:none}

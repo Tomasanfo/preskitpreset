@@ -1,0 +1,42 @@
+/* ===== PRESET cuatro ("Cuatro"): Tu foto cuatro veces, en cuatro colores que cambian de lugar: uno, dos, tres, cuatro. Alegre, directa, con la pista llena. ===== */
+@property --q{syntax:"<color>";inherits:false;initial-value:#e0482c}
+:root[data-preset="cuatro"]{
+--k1:var(--c-accent);--k2:var(--c-accent2);--k3:color-mix(in srgb,var(--c-accent) 38%,#fff);--k4:color-mix(in srgb,var(--c-accent2) 14%,#fff);
+.nav{border-bottom:0;background:var(--c-bg)}
+.section{border-top:0!important;padding-block:calc(82px*var(--space))}
+.sh h2{line-height:.8;letter-spacing:-.03em}.lead{font-size:calc(clamp(24px,2.2vw,33px)*var(--ts));line-height:1.24;font-weight:600;letter-spacing:-.02em}
+.qp{border:0;background:var(--c-surface)}.qp__p{border:0;background:var(--c-text);color:var(--c-bg)}.qp__p:hover{background:var(--ac);color:var(--on-accent)}.qp__m{border:0}
+.trk__p{border:0;background:var(--c-surface)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);color:var(--on-accent)}.trk__t,.gig__l{font-weight:700;letter-spacing:-.02em}
+.nums b{letter-spacing:-.04em}.nums>*:nth-child(4n+1) b{color:var(--ac-t)}
+.prof{border:0;background:var(--c-accent2);--fg:#1d120b;color:#1d120b}.prof__x{color:inherit}
+}
+:root[data-preset="cuatro"][data-hero="propia"]{
+--p:min(54vw,104svh);--mit:calc((100svh - 54px)/2);
+.hero{grid-template:"s" auto "n" 1fr "m" auto "b" auto/minmax(0,1fr);gap:18px;padding:calc(var(--arriba) + 6px) calc(var(--p) + max(24px,2.6vw)) 36px max(24px,3vw);align-content:stretch;overflow:hidden;isolation:isolate}
+.hero__photo{position:absolute;z-index:0;right:0;top:54px;width:var(--p);height:calc(var(--mit)*2);border-radius:0!important;overflow:visible;--v-latido:none;--v-foto:none;--v-entra:none}
+.hero__photo img{opacity:0}.hero__photo :is(img,video){border-radius:0!important}.hero--sinfoto .hero__photo{display:block}
+/* cuatro copias, enfrentadas de a dos. El color rota una casilla por golpe */
+.deco{display:contents}.hero__photo::before,.hero__photo::after,.deco i:nth-child(-n+2){content:"";position:absolute;inset:auto;z-index:0;width:calc(50% + .5px);height:calc(var(--mit) + .5px);background-image:linear-gradient(var(--q),var(--q)),linear-gradient(#777,#777),var(--foto,none);background-size:auto,auto,cover;background-position:0 0,0 0,var(--foto-pos,50%);background-repeat:no-repeat;background-blend-mode:multiply,saturation,normal;filter:brightness(1.5) contrast(1.08);pointer-events:none}
+.deco i:nth-child(-n+2){width:calc(var(--p)/2 + .5px);top:calc(54px + var(--mit))}.deco i:nth-child(3){display:none}
+.hero__photo::before{left:0;top:0;--q:var(--k1);animation:cuatro-t1 8s linear infinite}
+.hero__photo::after{right:0;top:0;scale:-1 1;--q:var(--k2);animation:cuatro-t2 8s linear infinite}
+.deco i:nth-child(1){right:calc(var(--p)/2);scale:-1 1;--q:var(--k4);animation:cuatro-t4 8s linear infinite}
+.deco i:nth-child(2){right:0;--q:var(--k3);animation:cuatro-t3 8s linear infinite}
+.hero:has(.hero__photo video) .deco,.hero__photo:has(video)::before,.hero__photo:has(video)::after{display:none}
+.hero--sinfoto .hero__photo::before,.hero--sinfoto .hero__photo::after,.hero--sinfoto .deco i:nth-child(-n+2){filter:none;background:radial-gradient(circle at 100% 100%,#1d120b 0 62%,#0000 62.2%),var(--q)}.hero--sinfoto .deco i:nth-child(-n+2){background:radial-gradient(circle at 100% 0,#1d120b 0 62%,#0000 62.2%),var(--q)}
+.strip{grid-area:s;color:inherit}.strip .hud--loc{color:inherit}
+.hero__name{grid-area:n;align-self:center;z-index:3;line-height:.76;letter-spacing:-.035em;padding-bottom:.05em;font-size:calc(min(30vw*var(--ds),max(70px,(100svh - 395px)*.64)*var(--tz))*var(--fit,1))}
+.hero__name--logo .marca{--alto:38svh}
+.hero__mid{grid-area:m;max-width:40ch}.hero__tag{font-weight:700;letter-spacing:-.03em}.hero__lead{color:inherit;opacity:.84}
+.hero__bar{grid-area:b}.qp{flex:0 1 330px}
+}
+:root[data-preset="cuatro"][data-hero="propia"] body.is-play :is(.hero__photo,.deco i){animation-duration:calc(var(--beat)*4)!important}:root[data-preset="cuatro"][data-hero="propia"] body.is-play .hero__photo::before{animation-duration:calc(var(--beat)*4)}:root[data-preset="cuatro"][data-hero="propia"] body.is-play .hero__photo::after{animation-duration:calc(var(--beat)*4)}
+@keyframes cuatro-t1{0%,23%{--q:var(--k1)}25%,48%{--q:var(--k4)}50%,73%{--q:var(--k3)}75%,98%{--q:var(--k2)}to{--q:var(--k1)}}@keyframes cuatro-t2{0%,23%{--q:var(--k2)}25%,48%{--q:var(--k1)}50%,73%{--q:var(--k4)}75%,98%{--q:var(--k3)}to{--q:var(--k2)}}@keyframes cuatro-t3{0%,23%{--q:var(--k3)}25%,48%{--q:var(--k2)}50%,73%{--q:var(--k1)}75%,98%{--q:var(--k4)}to{--q:var(--k3)}}@keyframes cuatro-t4{0%,23%{--q:var(--k4)}25%,48%{--q:var(--k3)}50%,73%{--q:var(--k2)}75%,98%{--q:var(--k1)}to{--q:var(--k4)}}
+:root[data-preset="cuatro"][data-hero="propia"].entra .hero__photo::before{animation:cuatro-t1 8s linear infinite,cuatro-cae .8s cubic-bezier(.2,1.2,.4,1) backwards}:root[data-preset="cuatro"][data-hero="propia"].entra .hero__photo::after{animation:cuatro-t2 8s linear infinite,cuatro-cae .8s cubic-bezier(.2,1.2,.4,1) backwards .2s}
+:root[data-preset="cuatro"][data-hero="propia"].entra .deco i:nth-child(2){animation:cuatro-t3 8s linear infinite,cuatro-cae .8s cubic-bezier(.2,1.2,.4,1) backwards .4s}:root[data-preset="cuatro"][data-hero="propia"].entra .deco i:nth-child(1){animation:cuatro-t4 8s linear infinite,cuatro-cae .8s cubic-bezier(.2,1.2,.4,1) backwards .6s}
+@keyframes cuatro-cae{from{translate:0 -110svh}}
+@media(max-width:760px){:root[data-preset="cuatro"][data-hero="propia"]{
+--p:100vw;--mit:min(47vw,17svh);
+.hero{grid-template:"n" calc(66px + var(--mit)*2 + 23svh) "m" auto "b" auto/minmax(0,1fr);padding:0 16px 88px;gap:12px}.strip{display:none}
+.hero__name{align-self:end;font-size:calc(min(46vw*var(--ds),15.4svh*var(--tz))*var(--fit,1))}.qp{flex:none}
+}}

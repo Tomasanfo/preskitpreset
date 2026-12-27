@@ -68,3 +68,10 @@ body{background:var(--hoja)}
 .deco i:nth-child(2){right:6px;top:96px;width:96px;height:74px}
 .hero__name{font-size:calc(min(25vw*var(--ds),17svh*var(--tz))*var(--fit,1))}.qp{flex:none}
 }:root[data-preset="cuaderno"]{--hoja:linear-gradient(90deg,#0000 34px,color-mix(in srgb,var(--c-accent) 50%,transparent) 0 35.5px,#0000 0),var(--renglon),var(--c-bg);.section .wrap{padding-left:46px;padding-right:16px}.videos,.mosaic{margin-right:-16px;padding-right:16px}}}
+/* movimiento: la foto se hamaca colgada de la cinta */
+:root[data-preset="cuaderno"][data-hero="propia"]{
+.hero__photo{transform-origin:50% 0;animation:cuaderno-hamaca 5s ease-in-out infinite alternate}
+.deco i{animation:cuaderno-garabato 1.6s steps(2,jump-none) infinite}.deco i:nth-child(2){animation-delay:.5s}
+}
+:root[data-preset="cuaderno"] body.is-play .hero__photo{animation-duration:calc(var(--beat)*4)}
+@keyframes cuaderno-hamaca{from{transform:rotate(-2.4deg)}to{transform:rotate(1.8deg)}}

@@ -1,0 +1,41 @@
+/* ===== PRESET fases ("Fases"): Una noche entera en una línea: las lunas crecen, llegan a tu foto y vuelven a achicarse. Paciente, profunda, hipnótica. ===== */
+@property --fas{syntax:"<percentage>";inherits:true;initial-value:50%}
+:root[data-preset="fases"]{
+--lunas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2400 800'%3E%3Ccircle cx='770' cy='400' r='112' fill-opacity='.13'/%3E%3Cpath d='M770 288A112 112 0 0 1 770 512A63 112 0 0 1 770 288Z'/%3E%3Ccircle cx='520' cy='400' r='80' fill-opacity='.13'/%3E%3Cpath d='M520 320A80 80 0 0 1 520 480A0 80 0 0 1 520 320Z'/%3E%3Ccircle cx='328' cy='400' r='54' fill-opacity='.13'/%3E%3Cpath d='M328 346A54 54 0 0 1 328 454A32 54 0 0 0 328 346Z'/%3E%3Cg transform='translate(2400 0) scale(-1 1)'%3E%3Ccircle cx='770' cy='400' r='112' fill-opacity='.13'/%3E%3Cpath d='M770 288A112 112 0 0 1 770 512A63 112 0 0 1 770 288Z'/%3E%3Ccircle cx='520' cy='400' r='80' fill-opacity='.13'/%3E%3Cpath d='M520 320A80 80 0 0 1 520 480A0 80 0 0 1 520 320Z'/%3E%3Ccircle cx='328' cy='400' r='54' fill-opacity='.13'/%3E%3Cpath d='M328 346A54 54 0 0 1 328 454A32 54 0 0 0 328 346Z'/%3E%3C/g%3E%3C/svg%3E");
+
+.nav{border-bottom:0;background:linear-gradient(var(--c-bg),#0000)}
+main{background:linear-gradient(var(--c-bg),color-mix(in oklab,var(--c-accent2) 17%,var(--c-bg)) 60%,var(--c-bg))}
+.section{border-top:0!important;padding-block:calc(92px*var(--space))}.section.fondo{background:var(--bg)}
+.sh h2{line-height:.96;letter-spacing:-.06em}.lead{font-size:calc(clamp(23px,2.1vw,31px)*var(--ts));line-height:1.36;font-weight:300}
+.qp{border:0;background:color-mix(in srgb,var(--fg) 8%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.qp__p{border:0;color:var(--ac)}.qp__m{border:0}
+.trk__p{border:0;border-radius:50%!important;background:color-mix(in srgb,var(--fg) 10%,transparent)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);color:var(--on-accent)}
+.nums b{letter-spacing:-.07em;font-weight:300;color:var(--ac-t)}
+.prof{border:0;--fg:var(--c-text);color:var(--c-text);background:linear-gradient(100deg,var(--c-surface),color-mix(in oklab,var(--c-accent2) 48%,var(--c-bg)))}.prof__x{color:inherit}
+}
+:root[data-preset="fases"][data-hero="propia"]{
+--s:min(27vw,47svh);--cy:calc(60px + var(--s)*.54);
+.hero{grid-template:"s" auto "." 1fr "n" auto "z" auto/minmax(0,1fr);gap:0;padding:calc(var(--arriba) + 2px) max(24px,3vw) 32px;align-content:stretch;overflow:hidden;isolation:isolate;animation:fases-noche 16s linear infinite;
+background:radial-gradient(80vw 46svh at 50% 104%,color-mix(in srgb,var(--c-accent2) 76%,transparent),#0000 78%),radial-gradient(46vw 52svh at 50% var(--cy),color-mix(in srgb,var(--c-accent2) 34%,transparent),#0000 80%),var(--c-bg)}
+.hero__photo{position:absolute;z-index:0;left:50%;top:calc(var(--cy) - var(--s)/2);width:var(--s);height:var(--s);translate:calc(-50% + var(--mx,0)*-6px) calc(var(--my,0)*-6px);border-radius:50%!important;overflow:hidden;background:radial-gradient(circle at 36% 32%,#fff,var(--c-accent) 60%,color-mix(in oklab,var(--c-accent) 60%,var(--c-accent2)));box-shadow:0 0 90px 6px color-mix(in srgb,var(--c-accent) 26%,transparent);--v-entra:fases-sale}
+.hero--sinfoto .hero__photo{display:block}.hero__photo :is(img,video){border-radius:0!important}
+/* la sombra que la recorre: siempre deja ver la cara */
+.hero__photo::before{content:"";inset:0;z-index:2;opacity:1;border:0;background:linear-gradient(100deg,color-mix(in srgb,var(--c-bg) 86%,transparent),#0000 38% 62%,color-mix(in srgb,var(--c-bg) 86%,transparent)) var(--fas) 0/280% 100%}
+.hero__photo::after{content:"";inset:0;height:auto;background:color-mix(in oklab,var(--c-accent) 70%,var(--c-accent2));mix-blend-mode:soft-light;opacity:.7}
+.deco{display:contents}.deco i:nth-child(1){position:absolute;z-index:-1;left:50%;top:var(--cy);width:calc(var(--s)*4.615);aspect-ratio:3;translate:calc(-50% + var(--mx,0)*-3px) -50%;pointer-events:none;-webkit-mask:var(--lunas) 0 0/100% 100%;mask:var(--lunas) 0 0/100% 100%;background:linear-gradient(90deg,color-mix(in srgb,var(--c-accent) 52%,transparent) 34%,#fff 50%,color-mix(in srgb,var(--c-accent) 52%,transparent) 66%) var(--fas) 0/300% 100%}
+.deco i:nth-child(n+2){display:none}
+.strip{grid-area:s;display:flex;justify-content:space-between;width:100%;gap:20px;color:var(--mut)}.strip>*{max-width:26ch}.strip .hud--loc{text-align:right;color:inherit;margin:0}
+.hero__name{grid-area:n;display:flex;justify-content:center;gap:.24em;line-height:.95;letter-spacing:-.07em;padding-bottom:.12em;margin-bottom:2.4svh;font-size:calc(min(24vw*var(--ds),36svh*var(--tz))*var(--fit,1))}
+.hero__name--logo .marca{--alto:26svh;margin-inline:auto}
+.hero__mid{grid-area:z;justify-self:start;align-self:end;max-width:min(46ch,42vw)}.hero__tag{font-weight:500;letter-spacing:-.025em}
+.hero__bar{grid-area:z;justify-self:end;align-self:end;flex-wrap:nowrap}.qp{flex:0 0 300px}
+}
+:root[data-preset="fases"][data-hero="propia"] body.is-play .hero{animation-duration:calc(var(--beat)*16)}
+@keyframes fases-noche{from{--fas:100%}to{--fas:0%}}@keyframes fases-sale{from{translate:-50% 46svh;opacity:0}}
+:root[data-preset="fases"][data-hero="propia"].entra .deco i{animation:fases-abre 1.9s cubic-bezier(.16,1,.3,1) backwards .3s}@keyframes fases-abre{from{scale:.4;opacity:0}}
+@media(max-width:1000px){:root[data-preset="fases"][data-hero="propia"] .hero__bar{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:760px){:root[data-preset="fases"][data-hero="propia"]{
+--s:min(52vw,30svh);--cy:calc(92px + var(--s)*.5);
+.hero{grid-template:"n" calc(92px + var(--s) + 24svh) "m" auto "b" auto/minmax(0,1fr);padding:0 20px 88px;gap:14px}.strip{display:none}
+.hero__name{align-self:end;flex-direction:column;align-items:center;gap:0;margin:0;line-height:.86;font-size:calc(min(33vw*var(--ds),18svh*var(--tz))*var(--fit,1))}
+.hero__mid{grid-area:m;max-width:none;text-align:center;justify-self:center}.hero__bar{grid-area:b;justify-self:stretch}.qp{flex:none}
+}}

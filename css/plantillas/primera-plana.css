@@ -57,3 +57,8 @@
 .hero__photo{height:min(92vw,44svh);min-height:0;margin-top:18px}
 .hero__mid{padding:16px 0 4px}
 }:root[data-preset="primera-plana"] .sh{gap:14px}:root[data-preset="primera-plana"] .bio__text>p:not(.lead){text-align:left}}
+/* movimiento: el diario cae sobre la mesa */
+:root[data-preset="primera-plana"].entra .hero{animation:primera-plana-cae .75s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes primera-plana-cae{from{scale:.86;rotate:-5deg;opacity:0}}
+@media(max-width:760px){:root[data-preset="primera-plana"].entra .hero{animation-name:primera-plana-cae2}}
+@keyframes primera-plana-cae2{from{scale:.9;opacity:0}}

@@ -58,3 +58,7 @@ h2{line-height:.9}
 @media(min-width:1081px) and (max-height:720px){:root[data-preset="casete"][data-hero="propia"] .hero{grid-template:"k m" 1fr "k b" 1fr/var(--w) minmax(0,1fr);column-gap:44px;padding-inline:max(24px,4vw)}:root[data-preset="casete"][data-hero="propia"] .hero__mid{align-self:end}:root[data-preset="casete"][data-hero="propia"] .hero__bar{align-self:start;flex-wrap:wrap}}
 @media(max-width:1080px){:root[data-preset="casete"][data-hero="propia"] .hero{grid-template:"k" auto "m" auto "b" auto/minmax(0,1fr)}:root[data-preset="casete"][data-hero="propia"] .hero__bar{flex-wrap:wrap}}
 @media(max-width:760px){:root[data-preset="casete"][data-hero="propia"]{--w:calc(100vw - 32px);.hero{padding-inline:16px;row-gap:20px}.hero__bar{flex-wrap:wrap}.qp{flex:none}}:root[data-preset="casete"]{.section{padding-top:calc(76px*var(--space))}.sh{padding-inline:18px 24px}.tracks,.gigs{padding:6px 14px}.trk__t,.gig__l{font-size:calc(25px*var(--ts))}.m,.vid{padding:10px 10px 10px 20px}}}
+/* movimiento: los carretes giran siempre; con la música, a tempo */
+:root[data-preset="casete"][data-hero="propia"] .deco i:nth-child(-n+2){animation:casete-carrete 11s linear infinite}
+:root[data-preset="casete"].entra .hero__photo{animation:casete-pega .7s cubic-bezier(.3,1.5,.6,1) backwards .5s}
+@keyframes casete-pega{from{scale:1.5;opacity:0;rotate:9deg}}

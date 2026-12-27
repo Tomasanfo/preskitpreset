@@ -1,6 +1,6 @@
 {
   "name": "Casete",
-  "desc": "Tu nombre escrito a mano en la etiqueta de un casete. Los carretes giran cuando suena la música.",
+  "desc": "Tu nombre escrito a mano en la etiqueta de un casete. Los carretes giran, y con la música van a tempo.",
   "theme": {
     "accent": "#3f1fb5",
     "accent2": "#ffe14a",

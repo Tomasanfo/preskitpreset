@@ -19,8 +19,8 @@ css/plantillas/
 
 ```json
 [
-  { "pack": "Esenciales", "desc": "Limpias y serias.", "plantillas": ["indie-tech", "progressive", "senal"] },
-  { "pack": "Al sol", "desc": "Verano y colores vivos.", "plantillas": ["pileta", "mostaza"] }
+  { "pack": "Profesionales", "desc": "Sobrias y directas.", "plantillas": ["indie-tech", "progressive", "senal"] },
+  { "pack": "Con color", "desc": "Verano y colores vivos.", "plantillas": ["pileta", "mostaza"] }
 ]
 ```
 
@@ -95,6 +95,7 @@ Estos eligen una opción de la lista (el primero es el valor por defecto):
 | `ui` | Carácter de botones, menú y textos chicos | `tecnica` (monoespaciada y en mayúsculas), `llana` (la letra de los textos, normal) |
 | `tagText` | Qué dice la etiqueta de cada sección | `fijo`, `seccion` |
 | `motion` | Aparición de las secciones al bajar | `ninguno`, `suave`, `marcado` |
+| `heroMove` | Movimiento de la portada (ver "Movimiento de la portada") | `suave`, `ninguno` |
 
 Los valores van **entre comillas**, también los números (`"noise": ".05"`).
 
@@ -109,7 +110,19 @@ Los valores van **entre comillas**, también los números (`"noise": ".05"`).
 - **Un tipo de sección nuevo**: una entrada en `js/bloques.js` (la explicación está arriba de ese archivo) y su CSS en el bloque `BLOQUES`. El panel lo toma solo.
 
 - **Un detalle que es solo de una plantilla** (las barras de luz de "Estrobo", el sol de "Amanecer"…): va en `css/plantillas/<id>.css` (ver "Presets con diseño propio").
-- **Movimiento al ritmo de la música**: mientras suena un tema, `<body>` tiene la clase `is-play` y la variable `--beat` dura un golpe. Sale de los BPM escritos en el tema (`EP · 150 BPM`); si no dice, usa 128.
+- **Movimiento**: ver "Movimiento de la portada". Mientras suena un tema, `<body>` tiene la clase `is-play` y la variable `--beat` dura un golpe. Sale de los BPM escritos en el tema (`EP · 150 BPM`); si no dice, usa 128.
+
+## Movimiento de la portada
+Todas las plantillas se mueven, aunque no hagan nada especial: el nombre y la foto entran al abrir, la foto "respira" y late suave con la música. Eso vive en `css/variantes.css` ("Movimiento de la portada") y `js/vida.js`. Se apaga solo si la persona pidió menos movimiento en su sistema, o desde el panel (Estilo → Menú y movimiento → Quieta).
+
+Lo que una plantilla puede usar en su CSS:
+- `:root[data-preset="<id>"].entra`: la clase `entra` está puesta los primeros 2,6 segundos, y al cambiar de plantilla. Es para animaciones de entrada.
+- `var(--mx)` y `var(--my)`, en `.hero`: dónde está el mouse, de -1 a 1 y suavizado (0 en el celular).
+- `body.is-play` y `var(--beat)`: la música sonando y cuánto dura un golpe.
+- `var(--nombre)`: el nombre artístico como texto, para `content:` (lo usa "Eco").
+- `--v-foto`, `--v-latido`, `--v-entra`, `--v-letra`, `--v-resto`: apagan (`none`) o cambian (el nombre de otra animación) cada parte del movimiento general. Hace falta cuando la foto tiene un recorte propio (`clip-path`, `mask`) o algo que sobresale.
+
+La regla: **un gesto por plantilla**, lento y que no tape el nombre ni la foto. En las hojas de `css/plantillas/` está al final, después de `/* movimiento */`.
 
 ## Al actualizar el código de un cliente
 Se copia `index.html`, `admin/`, `css/`, `js/` y `presets/`. **No** se copia `data/`, `assets/` ni `config.json`: son del cliente.
@@ -125,10 +138,10 @@ Si con las perillas de `theme.style` no alcanza (cambiar la forma del menú, de 
 - Su id anotado en `HOJAS`, en `js/theme.js`: con `1` si dibuja su propia portada, con `0` si solo cambia detalles. Sin esa línea el sitio no carga la hoja.
 - La portada propia va aparte, en `:root[data-preset="<id>"][data-hero="propia"]{ … }`, y la plantilla la elige con `"hero": "propia"`. En el panel aparece como "La de la plantilla". Así, si el usuario prefiere otra portada, el resto del diseño sigue funcionando.
 - El orden de carga es `styles.css` → la hoja de la plantilla → `variantes.css`: lo que el usuario elige en el panel siempre gana.
-- Los bloques usan CSS anidado (sin `&`). Las capas para adornos son `.hero .deco i` (tres), `.hero__in::before`, `.hero__photo::before` y `::after`. La foto de portada está disponible como `var(--foto)`.
+- Los bloques usan CSS anidado (sin `&`). Las capas para adornos son `.hero .deco i` (tres; `.deco` arranca oculto: hay que darle `display`), `.hero__in::before`, `.hero__photo::before` y `::after`. `.hero__datos` es la ficha rápida (género, base, formato y BPM): también arranca oculta y la muestra la plantilla que la quiera, como "Retrato". La foto de portada está disponible como `var(--foto)`, con su encuadre en `var(--foto-pos)` y su zoom en `var(--foto-z)` (la repiten "Doble", "Corte" y "Umbral"). Sin foto, `.hero--sinfoto .hero__photo` está oculta: si la plantilla dibuja algo ahí, hay que darle `display:block`.
 - Los colores salen de `--c-accent`, `--c-accent2`, `--c-bg`, `--c-surface` y `--c-text`: si no se escriben fijos, los juegos de `colores` funcionan solos.
 - La miniatura del panel es un bloque `.mp-<id>` en `css/admin.css`.
-- Ejemplos: `surco`, `entrada` y `orbita`.
+- Ejemplos: `retrato`, `medianoche` y `sobremesa`.
 
 ## Quién lee esta carpeta
 Solo el panel `/admin`. El sitio público **nunca** lee `presets/`: al elegir una plantilla, el panel copia sus valores a `data/content.json` → `theme` (y el id a `theme.preset`). Por eso una plantilla nueva no cambia ningún sitio hasta que alguien la elige en el panel y publica.

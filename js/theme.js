@@ -138,7 +138,8 @@
     btnStyle: ['boton', 'lleno', 'opt', ['lleno', 'borde', 'suave']],
     tagText: ['etiqueta', 'fijo', 'opt', ['fijo', 'seccion']],
     ui: ['ui', 'tecnica', 'opt', ['tecnica', 'llana']],
-    motion: ['mov', 'ninguno', 'opt', ['ninguno', 'suave', 'marcado']]
+    motion: ['mov', 'ninguno', 'opt', ['ninguno', 'suave', 'marcado']],
+    heroMove: ['vida', 'suave', 'opt', ['ninguno', 'suave']]
   };
   /* un valor de preset solo entra si es texto/número corto y sin caracteres que rompan el CSS */
   const okVal = (v, kind, opts) => {
@@ -214,7 +215,7 @@
   /* Plantillas con CSS a medida: css/plantillas/<id>.css. Se baja solo el de la elegida, y va antes de variantes.css para que el panel pueda cambiarle todo.
      1 = además trae su propia portada (hero: "propia") */
   const HOJAS = {
-    'minimal-claro': 0, progressive: 0, horizonte: 0, estrobo: 0, cromo: 0, plano: 0, amanecer: 0, recortes: 0, catedral: 0, pileta: 0, surco: 1, casete: 1, entrada: 1, credencial: 1, espejos: 1, 'primera-plana': 1, kiosco: 1, cuaderno: 1, escritorio: 1, fichines: 1, rebobinar: 1, termica: 1, tunel: 1, galpon: 1, mantel: 1, jungla: 1, chicle: 1, 'gran-salon': 1, telon: 1, neon: 1, marquesina: 1, orbita: 1, cordillera: 1, galeria: 1, vidrio: 1
+    'minimal-claro': 0, progressive: 0, horizonte: 0, estrobo: 0, cromo: 0, plano: 0, amanecer: 0, recortes: 0, catedral: 0, pileta: 0, surco: 1, casete: 1, entrada: 1, credencial: 1, espejos: 1, 'primera-plana': 1, kiosco: 1, cuaderno: 1, escritorio: 1, fichines: 1, rebobinar: 1, termica: 1, tunel: 1, galpon: 1, jungla: 1, chicle: 1, 'gran-salon': 1, neon: 1, marquesina: 1, orbita: 1, cordillera: 1, galeria: 1, vidrio: 1, pasarela: 1, medianoche: 1, seda: 1, sobremesa: 1, 'ultima-luz': 1, retrato: 1, foco: 1, eco: 1, senal: 0, laser: 0, fotocopia: 0, mostaza: 0, arcilla: 0, vaiven: 1, doble: 1, corte: 1, umbral: 1, relieve: 1, fases: 1, ronda: 1, punto: 1, niebla: 1, biombo: 1, cuatro: 1, marea: 1, aurora: 1, rafaga: 1
   };
   const version = ((document.currentScript || {}).src || '').match(/\?v=\w+/) || [''];
   const hoja = (id) => {

@@ -77,3 +77,13 @@ body{background:radial-gradient(#0000001a 1px,#0000 1.4px) 0 0/6px 6px,var(--c-a
 .hero__mid{margin:-30px 26px 0 0;z-index:4}
 .deco{display:none}.qp{max-width:none;flex:none}
 }:root[data-preset="escritorio"]{.section>.wrap{width:calc(100% - 20px);translate:none!important;padding:58px 16px 26px}.trk,.gig{padding-inline:8px}}}
+/* movimiento: las ventanas se abren de a una */
+:root[data-preset="escritorio"][data-hero="propia"]{
+.hero__photo{translate:calc(var(--mx,0)*9px) calc(var(--my,0)*6px)}
+.deco i{animation:escritorio-icono 2.4s steps(2,jump-none) infinite}.deco i:nth-child(2){animation-delay:.8s}.deco i:last-child{animation-delay:1.6s}
+}
+:root[data-preset="escritorio"].entra .hero::before,:root[data-preset="escritorio"].entra :is(.hero__name,.strip){animation:escritorio-abre .3s steps(4) backwards .1s}
+:root[data-preset="escritorio"].entra .hero__mid{animation:escritorio-abre .3s steps(4) backwards .5s}
+:root[data-preset="escritorio"].entra .hero__photo{animation:escritorio-abre .3s steps(4) backwards .9s}
+:root[data-preset="escritorio"].entra .hero__bar{animation:escritorio-abre .3s steps(4) backwards 1.2s}
+@keyframes escritorio-abre{from{scale:.3;opacity:0}20%{opacity:1}}

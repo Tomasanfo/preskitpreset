@@ -16,7 +16,7 @@
 .nav__cta::after,.lnk--cta::after{content:none}
 .strip{padding:0;border:0;background:none;font:500 14px/1.5 var(--b);letter-spacing:.01em;text-transform:none}.hud--loc{margin:0;font:inherit;letter-spacing:inherit;text-transform:none;color:var(--mut)}
 .hero__tag{font-weight:600;line-height:1.15}
-.qp{align-items:center;border:0;padding:6px 6px 6px 0;background:none}.qp__m{border:0}.qp__w{background:linear-gradient(90deg,var(--ac) calc(var(--p)*100%),color-mix(in srgb,var(--fg) 50%,transparent) 0)}
+.qp{align-items:center;border:0;padding:6px 6px 6px 0;background:none}.qp__m{border:0}.qp__w{background:linear-gradient(90deg,var(--ac) calc(var(--avance)*100%),color-mix(in srgb,var(--fg) 50%,transparent) 0)}
 .qp__p,.trk__p{border:1px solid var(--fg);rotate:45deg}.qp__p::before,.trk__p::before{rotate:-45deg}
 .qp__p{width:46px;height:46px;min-height:46px;margin:10px 22px 10px 12px}.qp__p:hover,.trk__p:hover{background:var(--ac);border-color:var(--ac);color:var(--on-accent)}
 .lnk--cta{clip-path:var(--filo);min-height:62px;padding:0 44px;border:0;font-size:calc(17px*var(--ts));font-weight:700}
@@ -69,3 +69,11 @@ h2{line-height:.95}
 :root[data-preset="catedral"][data-hero="dividida"] .hero__in{margin-top:12px}}
 :root[data-preset="catedral"] body.is-play .hero__photo :is(img,video){animation:vitral var(--beat) cubic-bezier(.1,.8,.3,1) infinite}
 @keyframes vitral{0%{opacity:1}100%{opacity:.62}}
+/* movimiento: la luz de los vitrales respira */
+:root[data-preset="catedral"][data-hero="dividida"]{
+.hero{isolation:isolate}
+.hero__photo{--v-foto:none;--v-entra:catedral-luz}
+.deco{display:block;position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(40% 58% at 76% 52%,color-mix(in srgb,var(--c-accent) 62%,transparent),transparent 74%);animation:catedral-vela 8s ease-in-out infinite alternate}
+}
+:root[data-preset="catedral"] body.is-play .deco{animation-duration:calc(var(--beat)*2)}
+@keyframes catedral-luz{from{filter:brightness(0)}30%{filter:brightness(.25)}}@keyframes catedral-vela{from{opacity:.1}to{opacity:1}}

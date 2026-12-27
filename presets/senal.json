@@ -1,6 +1,6 @@
 {
   "name": "Señal",
-  "desc": "Blanco, una sola tinta de acento y el nombre de borde a borde.",
+  "desc": "Blanco, una sola tinta y una onda de sonido que cruza tu nombre.",
   "theme": {
     "accent": "#d63200",
     "accent2": "#121314",

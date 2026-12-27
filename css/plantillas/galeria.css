@@ -53,3 +53,11 @@
 .hero__name{text-align:left;margin-top:10px;font-size:calc(min(36vw*var(--ds),18svh*var(--tz))*var(--fit,1))}
 .hero::after{grid-area:c/c/d/c}.hero__mid{padding:18px 18px 0}.hero__bar{grid-area:d;margin:0;padding:0 18px 18px}.qp{flex:none}
 }:root[data-preset="galeria"] .section{padding-block:calc(80px*var(--space))}:root[data-preset="galeria"] .m__f,:root[data-preset="galeria"] .ficha__photo,:root[data-preset="galeria"] .rel__f{border-width:5px}}
+/* movimiento: se prende la lámpara, y el cuadro y la soga cuelgan */
+:root[data-preset="galeria"][data-hero="propia"]{
+.hero__photo{--v-foto:none;--v-entra:galeria-lampara;transform-origin:50% -70px;transform:rotate(calc(var(--mx,0)*.9deg))}
+.deco i:nth-child(2){transform-origin:50% 0;animation:galeria-soga 6s ease-in-out infinite alternate}
+}
+:root[data-preset="galeria"].entra .deco i:first-child{animation:galeria-lampara 2s linear backwards}
+:root[data-preset="galeria"] body.is-play .deco i:nth-child(2){animation-duration:calc(var(--beat)*4)}
+@keyframes galeria-lampara{0%,24%,30%,42%{filter:brightness(.42)}27%,45%,52%{filter:brightness(.9)}48%{filter:brightness(.55)}}@keyframes galeria-soga{from{transform:skewX(-1.6deg) scaleY(.98)}to{transform:skewX(1.6deg) scaleY(1.03)}}

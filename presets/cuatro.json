@@ -1,0 +1,121 @@
+{
+  "name": "Cuatro",
+  "desc": "Tu foto cuatro veces, en cuatro colores que cambian de lugar: uno, dos, tres, cuatro. Alegre, directa, con la pista llena.",
+  "theme": {
+    "accent": "#e0482c",
+    "accent2": "#f1ad2a",
+    "bg": "#f4e7d1",
+    "surface": "#fff8ea",
+    "text": "#231610",
+    "font": "original",
+    "fontTitle": "Barlow Condensed",
+    "fontText": "Hanken Grotesk",
+    "fontUi": "Hanken Grotesk",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "grayscale(1) contrast(1.2)",
+      "photoHover": "none",
+      "titleWeight": "900",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.02em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "84%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "segundo"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "tarjetas"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Verdes",
+      "accent": "#1c8c62",
+      "accent2": "#c9dc4a",
+      "bg": "#eef0dc",
+      "surface": "#fafbef",
+      "text": "#10231b"
+    },
+    {
+      "name": "Rosa y azul",
+      "accent": "#2f55e8",
+      "accent2": "#ff9fc0",
+      "bg": "#f6e9ee",
+      "surface": "#fff8fa",
+      "text": "#151a3d"
+    },
+    {
+      "name": "De noche",
+      "accent": "#ff6a3d",
+      "accent2": "#f3c04b",
+      "bg": "#19110f",
+      "surface": "#3a2822",
+      "text": "#fbeee2"
+    }
+  ]
+}

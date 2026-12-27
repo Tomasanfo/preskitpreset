@@ -80,7 +80,7 @@ body.is-play .qp__p::before,body.is-play .trk.is-on .trk__p::before{margin:0;wid
 body.is-play .qp__p{color:var(--ac)}
 .qp__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:14px}
 .qp__bar,.trk__bar{position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none}
-.qp__bar b,.trk__bar b,.seek b{position:absolute;left:0;top:0;height:1px;width:calc(var(--p)*100%);background:var(--ac)}
+.qp__bar b,.trk__bar b,.seek b{position:absolute;left:0;top:0;height:1px;width:calc(var(--avance)*100%);background:var(--ac)}
 .lnk{text-decoration:none;color:var(--fg);padding:14px 0}
 .lnk:hover{text-decoration:underline;text-underline-offset:5px}
 .lnk--cta{color:var(--ac);border:var(--bw) solid var(--ac);padding:14px 18px;transition:background .15s var(--e),color .15s var(--e)}
@@ -281,7 +281,7 @@ h2{font-size:clamp(76px,17vw,200px);line-height:.86}
 .qp__p{width:64px;height:auto;min-height:64px;border-top:var(--bw) solid var(--line)}
 .qp__p:hover{background:var(--ac);color:var(--on-accent)}
 .qp__m{flex:1;min-width:0;display:grid;gap:6px;padding:8px 12px;border-top:var(--bw) solid var(--line)}
-.qp__w{display:block;height:20px;background:linear-gradient(90deg,var(--ac) calc(var(--p)*100%),var(--accent-dim) 0);-webkit-mask:var(--wf) center/100% 100% no-repeat;mask:var(--wf) center/100% 100% no-repeat}
+.qp__w{display:block;height:20px;background:linear-gradient(90deg,var(--ac) calc(var(--avance)*100%),var(--accent-dim) 0);-webkit-mask:var(--wf) center/100% 100% no-repeat;mask:var(--wf) center/100% 100% no-repeat}
 .qp__r{display:flex;justify-content:space-between;gap:12px}
 .qp__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .lnk--cta{display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-color:var(--ac);background:var(--ac);color:var(--on-accent);font-weight:700;font-size:14px}
@@ -375,7 +375,7 @@ h2{font-size:calc(clamp(76px,17vw,200px)*var(--ds)*var(--fit,1))}
 @media(min-width:761px){.hero__name{overflow-wrap:normal}}
 
 /* Tamaño de textos (panel Apariencia): --ts = textos, --tz = títulos que no usan --ds */
-:root{--ts:1;--tz:1;--p:0}
+:root{--ts:1;--tz:1;--avance:0}
 body{font-size:calc(17px*var(--ts))}
 @media(max-width:760px){body{font-size:calc(16px*var(--ts))}}
 .hero__tag{font-size:calc(clamp(21px,2.4vw,30px)*var(--ts))}
@@ -415,7 +415,7 @@ body{font-size:calc(17px*var(--ts))}
 
 /* ===== PORTADA PROPIA (data-hero="propia"): .hero es la grilla y las piezas quedan sueltas, para que cada plantilla las acomode como quiera.
    Piezas: .hero__photo · .strip · .hero__mid · .hero__name · .hero__bar · .deco (tres <i> vacíos para dibujar) ===== */
-.deco{display:none}
+.deco,.hero__datos{display:none}
 :root[data-hero="propia"]{
 --arriba:76px;
 .hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:20px;min-height:100svh;padding:var(--arriba) 24px 28px}

@@ -220,6 +220,7 @@
         fondo && tok('Intensidad de la foto', 'bgPhotoOpacity', { min: 4, max: 100, u: '%' })),
       grupo('Menú y movimiento', false,
         tokOp('Menú', 'nav', [['barra', 'Barra'], ['flotante', 'Flotante'], ['minima', 'Solo botón']]),
+        tokOp('Movimiento de la portada', 'heroMove', [['suave', 'Con movimiento'], ['ninguno', 'Quieta']]),
         tokOp('Aparición al bajar', 'motion', [['ninguno', 'Sin efecto'], ['suave', 'Suave'], ['marcado', 'Marcada']]),
         nota('La aparición se ve en el sitio público, no acá.')),
       grupo('Espacios', false,
@@ -324,7 +325,7 @@
   }
 
   function portada() {
-    const H = S.data.hero, ver = (k, t) => interruptor(t, H.ver[k], (v) => { S.data.hero.ver[k] = v; App.cambio(); });
+    const H = S.data.hero, ver = (k, t, sub) => interruptor(t, H.ver[k], (v) => { S.data.hero.ver[k] = v; App.cambio(); }, sub);
     const subir = async (tipo, fn) => { try { const a = await archivo(tipo); if (a) { fn(a); App.cambio(); } } catch (e) { aviso(e.message); } };
     const lleno = ['completa', 'centrada', 'estirada'].includes(val('hero'));
     return [volver('Secciones'), h('h2', {}, 'Portada'),
@@ -336,7 +337,7 @@
       grupo('Video de fondo', !!H.video,
         nota('Un loop corto y sin sonido reemplaza a la foto. MP4 de hasta 15 MB; 10 segundos alcanzan.'),
         h('div.fila', {}, btn(H.video ? 'Cambiar video' : 'Subir video', () => subir('video', (a) => (S.data.hero.video = Lienzo.guardar('video', a)))), H.video && btn('Quitar', () => { S.data.hero.video = ''; App.cambio(); }))),
-      grupo('Qué se muestra', true, ver('strip', 'Tira de arriba'), ver('tag', 'Frase principal'), ver('lead', 'Texto corto'), ver('player', 'Reproductor'), ver('booking', 'Botón de booking'), ver('whatsapp', 'Botón de WhatsApp'), nota('Para sumar botones propios usá «+ Botón» sobre la portada.')),
+      grupo('Qué se muestra', true, ver('strip', 'Tira de arriba'), ver('tag', 'Frase principal'), ver('lead', 'Texto corto'), ver('datos', 'Ficha rápida', 'Los primeros datos de tu bio. Aparece en las plantillas que la usan, como Retrato.'), ver('player', 'Reproductor'), ver('booking', 'Botón de booking'), ver('whatsapp', 'Botón de WhatsApp'), nota('Para sumar botones propios usá «+ Botón» sobre la portada.')),
       h('p.ayuda', {}, 'La foto se cambia y se encuadra tocándola en el sitio.')];
   }
 

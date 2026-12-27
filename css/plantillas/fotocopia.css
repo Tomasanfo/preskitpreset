@@ -1,0 +1,5 @@
+/* ===== PRESET fotocopia ("Fotocopia"): la luz de la fotocopiadora pasa por la foto ===== */
+/* movimiento: la luz de la fotocopiadora pasa por la foto */
+:root[data-preset="fotocopia"][data-hero="dividida"] .hero__photo::before{opacity:1;-webkit-mask:none;mask:none;inset:-34% 0 auto;height:34%;z-index:2;background:linear-gradient(#fff0,#fff6 82%,#fff 98%,var(--c-accent2) 98.5%);mix-blend-mode:screen;animation:fotocopia-pasa 7s cubic-bezier(.5,0,.5,1) infinite}
+:root[data-preset="fotocopia"] body.is-play .hero__photo::before{animation-duration:calc(var(--beat)*8)}
+@keyframes fotocopia-pasa{0%{translate:0 0}62%,100%{translate:0 400%}}

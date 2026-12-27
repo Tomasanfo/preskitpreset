@@ -1,20 +1,20 @@
 {
-  "name": "Telón",
-  "desc": "Se abre el telón de terciopelo, se prenden las candilejas y en el centro del escenario estás vos.",
+  "name": "Aurora",
+  "desc": "Cortinas de luz que se mueven en el cielo de la noche, y vos adelante. Emoción que crece y no para de subir.",
   "theme": {
-    "accent": "#d3172c",
-    "accent2": "#ffc65c",
-    "bg": "#1c0508",
-    "surface": "#2e0a10",
-    "text": "#ffefdc",
+    "accent": "#8ff5cf",
+    "accent2": "#5a5cf0",
+    "bg": "#050a1c",
+    "surface": "#0f1730",
+    "text": "#ecf6fb",
     "font": "original",
-    "fontTitle": "Bodoni Moda",
-    "fontText": "Figtree",
-    "fontUi": "Figtree",
+    "fontTitle": "Exo 2",
+    "fontText": "Hanken Grotesk",
+    "fontUi": "Hanken Grotesk",
     "sizeTitle": 1,
-    "sizeText": 1,
+    "sizeText": 1.02,
     "style": {
-      "radius": "0px",
+      "radius": "16px",
       "btnRadius": "99px",
       "lineWidth": "1px",
       "gridOpacity": "0%",
@@ -30,11 +30,11 @@
       "tagClose": "",
       "labelsDisplay": "none",
       "playerPad": "0px",
-      "photoFilter": "contrast(1.1)",
+      "photoFilter": "grayscale(.8) contrast(1.12)",
       "photoHover": "none",
-      "titleWeight": "700",
+      "titleWeight": "300",
       "titleCase": "uppercase",
-      "titleTrack": "-0.03em",
+      "titleTrack": "-0.02em",
       "glow": "0%",
       "lineOpacity": "22%",
       "mutedOpacity": "76%",
@@ -51,17 +51,16 @@
       "v": "lista"
     },
     "bio": {
-      "v": "izquierda"
+      "v": "derecha"
     },
     "videos": {
       "v": "grilla"
     },
     "fotos": {
-      "v": "grilla"
+      "v": "mosaico"
     },
     "contacto": {
-      "v": "formulario",
-      "fondo": "acento"
+      "v": "formulario"
     },
     "fechas": {
       "v": "lista"
@@ -70,11 +69,10 @@
       "v": "tapas"
     },
     "numeros": {
-      "v": "fila",
-      "fondo": "panel"
+      "v": "fila"
     },
     "citas": {
-      "v": "carrusel"
+      "v": "grandes"
     },
     "rider": {
       "v": "columnas"
@@ -89,34 +87,33 @@
       "v": "grilla"
     },
     "cinta": {
-      "v": "normal",
-      "fondo": "segundo"
+      "v": "normal"
     }
   },
   "colores": [
     {
-      "name": "Verde",
-      "accent": "#0f7a52",
-      "accent2": "#ffd27a",
-      "bg": "#04140e",
-      "surface": "#0a251b",
-      "text": "#f3f7e6"
+      "name": "Magenta",
+      "accent": "#ff8fd0",
+      "accent2": "#7a35e8",
+      "bg": "#0c0618",
+      "surface": "#1a1030",
+      "text": "#faeefc"
     },
     {
-      "name": "Violeta",
-      "accent": "#6a2bd6",
-      "accent2": "#ffc4e1",
-      "bg": "#0e0620",
-      "surface": "#1c0e3a",
-      "text": "#f6efff"
+      "name": "Fuego",
+      "accent": "#ffc36b",
+      "accent2": "#e0384e",
+      "bg": "#12060a",
+      "surface": "#251017",
+      "text": "#fdf1e6"
     },
     {
-      "name": "Azul",
-      "accent": "#1846c9",
-      "accent2": "#ffd36b",
-      "bg": "#050b22",
-      "surface": "#0c1739",
-      "text": "#eef3ff"
+      "name": "Hielo",
+      "accent": "#c9efff",
+      "accent2": "#2f7fe0",
+      "bg": "#04101a",
+      "surface": "#0e1f2e",
+      "text": "#ecf7fd"
     }
   ]
 }

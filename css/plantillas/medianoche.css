@@ -1,0 +1,40 @@
+/* ===== PRESET medianoche ("Medianoche"): Negro cálido, letra fina y un aro de luz champán que gira alrededor tuyo. Lujo en voz baja. ===== */
+:root[data-preset="medianoche"]{
+--fino:color-mix(in srgb,var(--c-accent) 34%,transparent);
+.nav{border-bottom:0;background:linear-gradient(var(--c-bg),#0000)}.nav__l a{letter-spacing:.02em}
+.nav__mark{font-weight:400!important;font-size:calc(21px*var(--ts))}
+.section{border-top:0!important}.section::before{content:"";position:static;display:block;width:min(var(--ancho) - 48px,100% - 48px);height:1px;margin:0 auto calc(84px*var(--space));background:linear-gradient(90deg,var(--fino),#0000 70%)}.section{padding-top:0;padding-bottom:calc(84px*var(--space))}.section.fondo{padding-top:calc(84px*var(--space))}.section.fondo::before{content:none}
+.sh h2{line-height:.95}.lead{font:400 calc(clamp(26px,2.5vw,38px)*var(--ts))/1.22 var(--d)}
+.qp{border:1px solid var(--fino);background:color-mix(in srgb,var(--c-bg) 70%,transparent)}.qp__p{border:0;color:var(--ac)}.qp__p:hover{background:none;color:var(--fg)}
+.trk__p{border:1px solid var(--fino);color:var(--ac)}.trk__t,.gig__l{font:400 calc(25px*var(--ts))/1.15 var(--d)}
+.lnk--cta,.nav__cta,.b--go,.prof__b{font-weight:500}
+.nums b{font-weight:400;color:var(--ac-t)}
+.prof{border:1px solid var(--fino);background:none}.prof__x{color:inherit}
+}
+:root[data-preset="medianoche"][data-hero="propia"]{
+--p:min(52vw,100svh);--aro:min(46vw,82svh);
+.hero{grid-template:"s" auto "n" 1fr "m" auto "b" auto/minmax(0,1fr);gap:22px;padding:calc(var(--arriba) + 10px) max(24px,5vw) 40px;align-content:stretch;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-3;inset:0;background:radial-gradient(60vw 70svh at 76% 46%,color-mix(in oklab,var(--c-accent2) 44%,var(--c-bg)),#0000 72%)}
+.hero__photo{position:absolute;z-index:-2;right:0;top:0;bottom:0;width:var(--p);-webkit-mask:radial-gradient(55% 62% at 56% 46%,#000 44%,#0000 100%);mask:radial-gradient(55% 62% at 56% 46%,#000 44%,#0000 100%);--v-entra:medianoche-sale}
+.hero__photo :is(img,video){translate:calc(var(--mx,0)*-1%) calc(var(--my,0)*-1%)}
+.hero__photo::after{content:"";inset:0;height:auto;background:linear-gradient(120deg,color-mix(in oklab,var(--c-accent) 60%,var(--c-accent2)),var(--c-accent));mix-blend-mode:soft-light;opacity:.8}
+.deco{display:contents}.deco i{position:absolute;z-index:-1;right:calc(var(--p)*.44 - var(--aro)/2);top:46svh;width:var(--aro);aspect-ratio:1;translate:calc(var(--mx,0)*10px) calc(-50% + var(--my,0)*10px);border-radius:50%!important;pointer-events:none}
+.deco i:nth-child(1){border:1px solid color-mix(in srgb,var(--c-accent) 30%,transparent)}
+.deco i:nth-child(2){background:conic-gradient(#0000 54%,var(--c-accent) 88%,#fff 97%,#fff 98%,#0000 99.4%);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 2.5px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,#0000 calc(100% - 2.5px),#000 calc(100% - 1.5px));animation:medianoche-gira 16s linear infinite}
+.deco i:nth-child(3){animation:medianoche-gira 16s linear infinite;background:radial-gradient(circle at 50% 0,#fff,color-mix(in srgb,var(--c-accent) 70%,#0000) 5px,color-mix(in srgb,var(--c-accent) 26%,#0000) 26px,#0000 80px)}
+.strip{grid-area:s;color:var(--mut)}.strip .hud--loc{color:inherit}
+.hero__name{grid-area:n;align-self:center;line-height:.8;letter-spacing:-.035em;padding-bottom:.1em;font-size:calc(min(24vw*var(--ds),max(64px,(100svh - 420px)*.6)*var(--tz))*var(--fit,1));background:linear-gradient(100deg,var(--c-text) 30%,var(--c-accent) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.hero__name span+span{margin-left:.62em}
+.hero__name--logo{background:none;width:52%}
+.hero__mid{grid-area:m;max-width:42ch}.hero__tag{font:400 calc(clamp(23px,2vw,30px)*var(--ts))/1.2 var(--d)}
+.hero__bar{grid-area:b}.qp{flex:0 1 360px}
+}
+:root[data-preset="medianoche"] body.is-play .deco i:nth-child(n+2){animation-duration:calc(var(--beat)*16)}
+@keyframes medianoche-gira{to{rotate:360deg}}@keyframes medianoche-sale{from{opacity:0;filter:brightness(.2) blur(12px)}}
+@media(max-width:760px){:root[data-preset="medianoche"][data-hero="propia"]{
+--p:100vw;--aro:min(82vw,44svh);
+.hero{grid-template:"n" min(112vw,58svh) "m" auto "b" auto/minmax(0,1fr);padding:0 20px 88px;gap:16px}
+.hero__photo{bottom:auto;height:min(126vw,66svh);-webkit-mask:linear-gradient(#000 56%,#0000);mask:linear-gradient(#000 56%,#0000)}
+.deco i{right:calc(50% - var(--aro)/2);top:min(58vw,31svh)}.strip{display:none}
+.hero__name{align-self:end;font-size:calc(min(37vw*var(--ds),22svh*var(--tz))*var(--fit,1))}.hero__name--logo{width:80%}.qp{flex:none}
+}:root[data-preset="medianoche"] .section::before{margin-bottom:calc(56px*var(--space));width:calc(100% - 32px)}}

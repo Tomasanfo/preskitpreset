@@ -1,0 +1,39 @@
+/* ===== PRESET vaiven ("Vaivén"): Tu foto partida en cinco barras que suben y bajan como un bajo. Cálida, directa y con ganas de bailar. ===== */
+@property --vb1{syntax:"<percentage>";inherits:false;initial-value:20%}@property --vb2{syntax:"<percentage>";inherits:false;initial-value:80%}@property --vb3{syntax:"<percentage>";inherits:false;initial-value:35%}@property --vb4{syntax:"<percentage>";inherits:false;initial-value:95%}@property --vb5{syntax:"<percentage>";inherits:false;initial-value:10%}
+:root[data-preset="vaiven"]{--pil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='50%25'/%3E%3C/svg%3E");
+.nav{border-bottom:0;background:var(--c-bg)}
+.section{border-top:0!important;padding-block:calc(82px*var(--space))}
+.sh h2{line-height:.84;letter-spacing:-.065em}.lead{font-size:calc(clamp(24px,2.3vw,34px)*var(--ts));line-height:1.18;letter-spacing:-.03em;font-weight:600}
+.qp{border:0;border-radius:99px!important;background:var(--c-accent2);overflow:hidden;--fg:var(--c-text)}.qp__p{border:0;border-radius:50%;margin:6px;width:52px;min-height:52px;background:var(--ac);color:var(--on-accent)}.qp__m{border:0;padding-right:24px}
+.trk__p{border:0;background:var(--ac);color:var(--on-accent)}.trk__t,.gig__l{font-weight:700;letter-spacing:-.025em}
+.nums b{letter-spacing:-.07em}
+.prof{border:0;background:var(--c-accent2);--fg:var(--c-text);color:var(--c-text)}.prof__x{color:inherit}
+}
+:root[data-preset="vaiven"][data-hero="propia"]{
+--p:min(52vw,96svh);--g:max(8px,.9vw);--w:calc((var(--p) - var(--g)*4)/5);
+.hero{grid-template:"s f" auto "n f" 1fr "m f" auto "b f" auto/minmax(0,1fr) var(--p);gap:16px max(24px,2.6vw);padding:calc(var(--arriba) + 6px) max(24px,3vw) 34px;align-content:stretch;overflow:hidden}
+/* cinco barras: cada una es una ventana a la misma foto, y sube y baja a su tiempo */
+.hero__photo{position:absolute;right:max(24px,3vw);top:62px;bottom:16px;width:var(--p);border-radius:0!important;overflow:visible;--v-latido:none;
+-webkit-mask:var(--pil) 0 var(--vb1)/var(--w) 80% no-repeat,var(--pil) calc(var(--w) + var(--g)) var(--vb2)/var(--w) 80% no-repeat,var(--pil) calc((var(--w) + var(--g))*2) var(--vb3)/var(--w) 80% no-repeat,var(--pil) calc((var(--w) + var(--g))*3) var(--vb4)/var(--w) 80% no-repeat,var(--pil) calc((var(--w) + var(--g))*4) var(--vb5)/var(--w) 80% no-repeat;
+mask:var(--pil) 0 var(--vb1)/var(--w) 80% no-repeat,var(--pil) calc(var(--w) + var(--g)) var(--vb2)/var(--w) 80% no-repeat,var(--pil) calc((var(--w) + var(--g))*2) var(--vb3)/var(--w) 80% no-repeat,var(--pil) calc((var(--w) + var(--g))*3) var(--vb4)/var(--w) 80% no-repeat,var(--pil) calc((var(--w) + var(--g))*4) var(--vb5)/var(--w) 80% no-repeat;
+animation:vaiven-k1 3.4s ease-in-out infinite alternate,vaiven-k2 2.9s ease-in-out infinite alternate,vaiven-k3 3.8s ease-in-out infinite alternate,vaiven-k4 3.1s ease-in-out infinite alternate,vaiven-k5 3.6s ease-in-out infinite alternate}
+.hero__photo :is(img,video){border-radius:0!important}
+.hero__photo{background:var(--c-accent2)}.hero--sinfoto .hero__photo{display:block}
+.strip{grid-area:s;color:inherit}.strip .hud--loc{color:inherit}
+.hero__name{grid-area:n;align-self:end;line-height:.76;letter-spacing:-.075em;padding-bottom:.1em;font-size:calc(min(23vw*var(--ds),max(64px,(100svh - 400px)*.62)*var(--tz))*var(--fit,1))}
+.hero__name--logo .marca{--alto:36svh}
+.hero__mid{grid-area:m;max-width:40ch}.hero__tag{font-weight:700;letter-spacing:-.035em;font-size:calc(clamp(21px,2vw,30px)*var(--ts))}.hero__lead{color:inherit;opacity:.86}
+.hero__bar{grid-area:b}.qp{flex:0 1 330px}
+}
+:root[data-preset="vaiven"][data-hero="propia"].entra .hero__photo{animation:vaiven-k1 3.4s ease-in-out infinite alternate,vaiven-k2 2.9s ease-in-out infinite alternate,vaiven-k3 3.8s ease-in-out infinite alternate,vaiven-k4 3.1s ease-in-out infinite alternate,vaiven-k5 3.6s ease-in-out infinite alternate,vaiven-sube 1.3s cubic-bezier(.16,1.3,.4,1) backwards}
+:root[data-preset="vaiven"][data-hero="propia"] body.is-play .hero__photo{animation-duration:calc(var(--beat)*2),var(--beat),calc(var(--beat)*2),calc(var(--beat)*1.5),var(--beat),1.3s;animation-timing-function:cubic-bezier(.6,0,.1,1)}
+@keyframes vaiven-k1{from{--vb1:0%}to{--vb1:78%}}@keyframes vaiven-k2{from{--vb2:100%}to{--vb2:30%}}@keyframes vaiven-k3{from{--vb3:12%}to{--vb3:100%}}@keyframes vaiven-k4{from{--vb4:92%}to{--vb4:8%}}@keyframes vaiven-k5{from{--vb5:24%}to{--vb5:96%}}
+@keyframes vaiven-sube{from{transform:translateY(108%)}}
+@media(max-width:1000px) and (min-width:761px){:root[data-preset="vaiven"][data-hero="propia"]{--p:44vw}}
+@media(max-width:760px){:root[data-preset="vaiven"][data-hero="propia"]{
+--p:calc(100vw - 32px);--g:7px;
+.hero{grid-template:"f" min(98vw,45svh) "n" auto "m" auto "b" auto/minmax(0,1fr);padding:62px 16px 88px;gap:14px}
+.hero__photo{position:relative;right:auto;top:auto;bottom:auto;grid-area:f}.strip{display:none}
+.hero__name{font-size:calc(min(37vw*var(--ds),21svh*var(--tz))*var(--fit,1))}.qp{flex:none}
+.hero.hero--sinfoto{grid-template-rows:26svh}
+}}

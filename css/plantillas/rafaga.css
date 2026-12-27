@@ -1,0 +1,40 @@
+/* ===== PRESET rafaga ("Ráfaga"): Tu foto sale disparada y deja una estela que cruza toda la pantalla. Rápida, nerviosa, a máxima velocidad. ===== */
+@property --s{syntax:"<number>";inherits:true;initial-value:.4}
+:root[data-preset="rafaga"]{
+.nav{border-bottom:0;background:var(--c-bg)}
+.section{border-top:0!important;padding-block:calc(78px*var(--space))}
+.sh h2,.hero__name,.nums b{font-style:italic}.sh h2{line-height:.9;letter-spacing:-.055em}
+.lead{font-size:calc(clamp(24px,2.2vw,33px)*var(--ts));line-height:1.24;font-weight:600;letter-spacing:-.02em}
+.qp{border:0;background:var(--c-surface)}.qp__p{border:0;background:var(--ac);color:var(--on-accent)}.qp__m{border:0}
+.trk__p{border:0;background:var(--c-surface)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);color:var(--on-accent)}.trk__t,.gig__l{font-weight:700;letter-spacing:-.015em}
+.nums b{letter-spacing:-.07em}
+.prof{border:0;background:var(--c-accent);--fg:var(--on-accent);--mut:var(--on-accent);color:var(--on-accent)}.prof__x{color:inherit}.prof__b{background:var(--on-accent);border-color:var(--on-accent);color:var(--c-accent)}
+}
+:root[data-preset="rafaga"][data-hero="propia"]{
+--p:max(46vw,min(76svh,60vw));--banda:54svh;
+.hero{grid-template:"f" var(--banda) "n" 1fr "z" auto/minmax(0,1fr);gap:14px;padding:54px max(24px,2.6vw) 28px;align-content:stretch;overflow:hidden;isolation:isolate;background:var(--c-bg);animation:rafaga-barre 9s cubic-bezier(.7,0,.2,1) infinite alternate}
+/* la foto se corta en --s, y esa única columna se estira hasta el otro borde */
+.hero__photo{position:absolute;z-index:0;right:0;top:54px;width:var(--p);height:var(--banda);border-radius:0!important;overflow:visible;mix-blend-mode:multiply;--v-latido:none;--v-foto:none;--v-entra:none}
+.hero__photo :is(img,video){border-radius:0!important;clip-path:inset(0 0 0 calc(var(--s)*100%))}
+.hero__photo::before{content:"";inset:0;height:auto;z-index:0;background:var(--foto,none) var(--foto-pos,50%)/cover no-repeat;filter:var(--img-filter);clip-path:inset(0 calc(99.5% - var(--s)*100%) 0 calc(var(--s)*100%));transform-origin:calc(var(--s)*100% + .5%) 50%;transform:scaleX(400)}
+.hero__photo:has(video){width:100vw}.hero__photo:has(video)::before{content:none}.hero__photo video{clip-path:none}
+.hero--sinfoto .hero__photo{display:block;width:100vw}.hero--sinfoto .hero__photo::before{filter:none;transform:none;clip-path:polygon(0 0,calc(64% + var(--s)*60%) 0,calc(40% + var(--s)*60%) 100%,0 100%);background:linear-gradient(#0000 6%,var(--c-accent) 0 9%,#0000 0 17%,color-mix(in srgb,var(--c-accent) 30%,transparent) 0 26%,#0000 0 31%,var(--c-accent) 0 44%,#0000 0 47%,var(--c-accent2) 0 53%,#0000 0 60%,color-mix(in srgb,var(--c-accent) 50%,transparent) 0 64%,#0000 0 72%,var(--c-accent) 0 74%,#0000 0 81%,color-mix(in srgb,var(--c-accent) 24%,transparent) 0 93%,#0000 0)}
+.deco{display:none}
+.strip{grid-area:f;align-self:start;margin-top:18px;padding:7px 11px;background:var(--c-bg);color:inherit;justify-self:start}.strip .hud--loc{color:inherit}
+.hero__name{grid-area:n;display:flex;gap:.2em;align-self:center;z-index:3;line-height:.8;letter-spacing:-.065em;padding:.04em .06em .08em 0;font-size:calc(min(24vw*var(--ds),25svh*var(--tz))*var(--fit,1))}
+.hero__name--logo .marca{--alto:20svh}
+.hero__mid{grid-area:z;justify-self:start;align-self:end;max-width:min(50ch,44vw)}.hero__tag{font-weight:700;letter-spacing:-.02em}.hero__lead{color:inherit;opacity:.86}
+.hero__bar{grid-area:z;justify-self:end;align-self:end;flex-wrap:nowrap}.qp{flex:0 0 300px}
+}
+:root[data-preset="rafaga"][data-hero="propia"] body.is-play .hero{animation:rafaga-salta calc(var(--beat)*4) cubic-bezier(.1,.9,.2,1) infinite}
+@keyframes rafaga-barre{0%,10%{--s:.36}30%,38%{--s:.5}62%,70%{--s:.42}92%,to{--s:.6}}
+@keyframes rafaga-salta{0%{--s:.6}22%{--s:.38}25%{--s:.38}37%{--s:.52}50%{--s:.44}62%{--s:.34}75%{--s:.34}87%{--s:.55}to{--s:.6}}
+:root[data-preset="rafaga"][data-hero="propia"].entra .hero{animation:rafaga-barre 9s cubic-bezier(.7,0,.2,1) infinite alternate,rafaga-llega 1.5s cubic-bezier(.16,1,.3,1) backwards}@keyframes rafaga-llega{from{--s:1}}
+:root[data-preset="rafaga"][data-hero="propia"].entra .hero__name span{animation:rafaga-frena .9s cubic-bezier(.1,1,.2,1) backwards .15s}:root[data-preset="rafaga"][data-hero="propia"].entra .hero__name span+span{animation-delay:.27s}@keyframes rafaga-frena{from{transform:translateX(-110vw) skewX(24deg)}}
+@media(max-width:1000px){:root[data-preset="rafaga"][data-hero="propia"] .hero__bar{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:760px){:root[data-preset="rafaga"][data-hero="propia"]{
+--p:92vw;--banda:min(92vw,42svh);
+.hero{grid-template:"f" var(--banda) "n" auto "m" auto "b" auto/minmax(0,1fr);padding:54px 16px 88px;gap:14px}.strip{display:none}
+.hero__name{display:block;font-size:calc(min(33vw*var(--ds),18svh*var(--tz))*var(--fit,1))}
+.hero__mid{grid-area:m;max-width:none}.hero__bar{grid-area:b;justify-self:stretch}.qp{flex:none}
+}}

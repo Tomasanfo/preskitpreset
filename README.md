@@ -21,6 +21,7 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 │   ├── theme.js          Colores, tipografías y tokens de estilo (aplica el tema)
 │   ├── bloques.js        Tipos de sección, con sus campos y diseños
 │   ├── renderer.js       Arma todo el HTML desde content.json (público y panel)
+│   ├── vida.js           Movimiento de la portada: la entrada y seguir el mouse
 │   ├── main.js           Comportamiento del sitio público (audio, modal, zip, booking)
 │   └── admin/            El panel: app.js, paneles.js, lienzo.js, ui.js, github.js (publicar),
 │                         falta.js (la lista «Qué falta») y logo.js (subir el logo en PNG)
@@ -47,6 +48,7 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 | `css/admin.css` | Estilos extra del panel. No afecta al sitio público. | Código |
 | `js/theme.js` | Tipografías por grupo (`TITULOS`, `TEXTOS`), combinaciones (`FONTS`), paletas, tokens (`STYLE`) y la función que los aplica. | Código |
 | `js/renderer.js` | Contenido por defecto + el generador de HTML. Lee `data/content.json`. | Código |
+| `js/vida.js` | Marca cuándo entra la portada (`html.entra`) y le pasa a la portada dónde está el mouse (`--mx`, `--my`). Las animaciones están en el CSS. | Código |
 | `js/main.js` | Reproductor SoundCloud, modal de fotos/videos, descargas (logos, fondo para pantalla, "bajar todo (.zip)"), formulario de booking. | Código |
 | `js/bloques.js` | Los tipos de sección que se pueden agregar y qué campos tiene cada uno. | Código |
 | `js/admin/` | Todo el panel: acceso con token, edición en el lugar, subida de fotos, publicar, Qué falta, Plantillas, Estilo, Secciones y Ajustes. `letras.js` es el selector de tipografías. | Código |

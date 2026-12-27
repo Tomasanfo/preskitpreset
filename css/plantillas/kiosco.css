@@ -60,3 +60,12 @@
 .hero__photo,.hero__name,.deco i,.strip{grid-area:r}.hero__photo{margin:22px 0 26px}
 .hero__tag{font-size:calc(38px*var(--ts))}.qp{flex:none}
 }:root[data-preset="kiosco"] .gig{border-left-width:14px;padding-inline:16px}:root[data-preset="kiosco"] .gig:nth-child(n){translate:none}}
+/* movimiento: la revista flota, más arriba la tapa que las de atrás */
+:root[data-preset="kiosco"][data-hero="propia"]{
+:is(.hero__photo,.hero__name,.strip,.deco i:last-child){animation:kiosco-flota 6s ease-in-out .9s infinite alternate}
+.deco i:first-child{animation:kiosco-flota2 6s ease-in-out .9s infinite alternate}
+}
+:root[data-preset="kiosco"].entra :is(.hero__photo,.hero__name,.strip,.deco i){animation:kiosco-tira .9s cubic-bezier(.2,.9,.3,1.1) backwards .25s,kiosco-flota 6s ease-in-out .9s infinite alternate}
+:root[data-preset="kiosco"].entra .deco i:first-child{animation:kiosco-tira .9s cubic-bezier(.2,.9,.3,1.1) backwards,kiosco-flota2 6s ease-in-out .9s infinite alternate}:root[data-preset="kiosco"].entra .deco i:nth-child(2){animation:kiosco-tira .9s cubic-bezier(.2,.9,.3,1.1) backwards .12s}
+:root[data-preset="kiosco"] body.is-play :is(.hero__photo,.hero__name,.strip,.deco i:last-child){animation-duration:calc(var(--beat)*2)}:root[data-preset="kiosco"] body.is-play .deco i:first-child{animation-duration:calc(var(--beat)*2)}
+@keyframes kiosco-flota{from{transform:translate(0,0)}to{transform:translate(-5px,-11px)}}@keyframes kiosco-flota2{from{transform:translate(0,0)}to{transform:translate(7px,6px)}}@keyframes kiosco-tira{from{transform:translate(60vw,-14vh)}}

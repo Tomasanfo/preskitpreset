@@ -1,0 +1,36 @@
+/* ===== PRESET foco ("Foco"): Todo a oscuras menos un reflector: te busca solo, sigue el mouse y late con la música. ===== */
+@property --fx{syntax:"<number>";inherits:true;initial-value:0}@property --fy{syntax:"<number>";inherits:true;initial-value:0}@property --fr{syntax:"<number>";inherits:true;initial-value:1}
+:root[data-preset="foco"]{
+.nav{border-bottom:0;background:linear-gradient(var(--c-bg),#0000)}
+.section{border-top:0!important;padding-block:calc(84px*var(--space));background:radial-gradient(60vw 34vw at var(--luz,18%) 0,color-mix(in srgb,var(--c-accent2) 11%,transparent),#0000 70%)}.section:nth-of-type(even){--luz:82%}.section.fondo{background:var(--bg)}
+.sh h2{line-height:.86;letter-spacing:-.045em}.lead{font-size:calc(clamp(23px,2.1vw,31px)*var(--ts));line-height:1.28;font-weight:500}
+.qp{border:0;background:color-mix(in srgb,var(--fg) 9%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.qp__p{border:0}
+.trk__p{border:0;background:color-mix(in srgb,var(--fg) 11%,transparent)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);color:var(--on-accent)}
+.prof{border:0;--fg:var(--c-text);color:var(--c-text);background:radial-gradient(60% 160% at 80% 0,color-mix(in srgb,var(--c-accent2) 24%,var(--c-surface)),var(--c-surface))}.prof__x{color:inherit}
+}
+:root[data-preset="foco"][data-hero="propia"]{
+--x:calc(66% + var(--fx)*1% + var(--mx,0)*24%);--y:calc(40% + var(--fy)*1% + var(--my,0)*20%);--rad:calc(min(30vw,50svh)*var(--fr));
+.hero{grid-template:"s" auto "." 1fr "n" auto "z" auto/minmax(0,1fr);gap:14px;padding:calc(var(--arriba) + 6px) max(24px,3vw) 30px;align-content:stretch;overflow:hidden;isolation:isolate;animation:foco-busca 19s ease-in-out infinite}
+.hero__photo{position:absolute;z-index:-2;inset:0 0 0 27vw;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%);border-radius:0!important;--v-foto:none;--v-latido:none;--v-entra:none}
+.hero__photo :is(img,video){border-radius:0!important}
+/* la oscuridad con un agujero de luz, y el haz que baja desde arriba */
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle var(--rad) at var(--x) var(--y),color-mix(in srgb,var(--c-accent2) 16%,transparent),color-mix(in srgb,var(--c-accent2) 10%,transparent) 62%,#0000 101%),radial-gradient(circle calc(var(--rad)*1.35) at var(--x) var(--y),#0000 52%,color-mix(in srgb,var(--c-bg) 66%,transparent) 78%,color-mix(in srgb,var(--c-bg) 91%,transparent) 100%)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:46% 0 0;background:linear-gradient(#0000,var(--c-bg) 92%);opacity:.8}
+.strip{grid-area:s;display:flex;justify-content:space-between;width:100%;gap:20px}.strip>*{max-width:26ch}.strip .hud--loc{text-align:right;color:inherit;margin:0}
+.hero__name{grid-area:n;line-height:.8;letter-spacing:-.05em;padding-bottom:.06em;font-size:calc(min(23vw*var(--ds),48svh*var(--tz))*var(--fit,1))}
+.hero__mid{grid-area:z;justify-self:start;align-self:end;max-width:min(48ch,44vw)}
+.hero__bar{grid-area:z;justify-self:end;align-self:end;flex-wrap:nowrap}.qp{flex:0 0 300px}
+}
+:root[data-preset="foco"].entra .hero{animation:foco-busca 19s ease-in-out infinite,foco-prende 1.9s cubic-bezier(.3,0,.1,1) backwards}
+:root[data-preset="foco"] body.is-play .hero{animation:foco-busca 11s ease-in-out infinite,foco-pulso calc(var(--beat)*2) cubic-bezier(.2,.8,.3,1) infinite}
+@keyframes foco-busca{0%,100%{--fx:0;--fy:0}22%{--fx:-9;--fy:-7}48%{--fx:-26;--fy:7}70%{--fx:-5;--fy:11}86%{--fx:8;--fy:-3}}
+@keyframes foco-prende{0%,22%{--fr:0}26%{--fr:.7}30%,38%{--fr:.05}42%{--fr:.9}48%{--fr:.3}100%{--fr:1}}
+@keyframes foco-pulso{0%{--fr:1.13}70%,100%{--fr:1}}
+@media(max-width:1000px){:root[data-preset="foco"][data-hero="propia"] .hero__bar{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:760px){:root[data-preset="foco"][data-hero="propia"]{
+--x:calc(50% + var(--fx)*1.1%);--y:calc(min(54vw,30svh) + var(--fy)*1%);--rad:calc(min(58vw,32svh)*var(--fr));
+.hero{grid-template:"n" auto "m" auto "b" auto/minmax(0,1fr);padding:min(92vw,50svh) 16px 88px;gap:14px}
+.hero__photo{inset:0 0 auto;-webkit-mask:none;mask:none;height:min(150vw,78svh)}.hero::after{inset:min(70vw,38svh) 0 0;background:linear-gradient(#0000,var(--c-bg) min(76vw,40svh));opacity:1}
+.strip{display:none}.hero__name{font-size:calc(min(39vw*var(--ds),21svh*var(--tz))*var(--fit,1))}
+.hero__mid{grid-area:m;max-width:none}.hero__bar{grid-area:b;justify-self:stretch}.qp{flex:none}
+}}

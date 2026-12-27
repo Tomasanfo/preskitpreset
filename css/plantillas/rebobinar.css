@@ -51,3 +51,6 @@
 .hero__photo{border-radius:44px/38px!important}.strip{margin:32px 0 0 30px;font-size:12px}.hero__name{margin:0 28px 26px;font-size:calc(min(27vw*var(--ds),16svh*var(--tz))*var(--fit,1))}
 .hero__mid{margin:0}.hero__bar{flex-wrap:wrap}.qp{flex:none}
 }:root[data-preset="rebobinar"] .section::before{height:20px}:root[data-preset="rebobinar"] .section{padding-top:calc(88px*var(--space))}}
+/* movimiento: el televisor se prende */
+:root[data-preset="rebobinar"] .hero__photo{--v-entra:rebobinar-prende}
+@keyframes rebobinar-prende{0%{scale:.02 .008;filter:brightness(6)}38%{scale:1 .008;filter:brightness(6)}}

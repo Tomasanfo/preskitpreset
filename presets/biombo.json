@@ -1,0 +1,120 @@
+{
+  "name": "Biombo",
+  "desc": "Un vidrio acanalado se corre despacio delante de tu foto: te deja ver, te vuelve a esconder. Cálida, íntima, de luz baja.",
+  "theme": {
+    "accent": "#dcb673",
+    "accent2": "#7c4a2b",
+    "bg": "#20261a",
+    "surface": "#2d3425",
+    "text": "#f4ecda",
+    "font": "original",
+    "fontTitle": "Jost",
+    "fontText": "Hanken Grotesk",
+    "fontUi": "Hanken Grotesk",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "6px",
+      "btnRadius": "4px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "sepia(.24) saturate(.8) contrast(1.08)",
+      "photoHover": "none",
+      "titleWeight": "500",
+      "titleCase": "inicial",
+      "titleTrack": "-0.05em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal"
+    }
+  },
+  "colores": [
+    {
+      "name": "Tabaco",
+      "accent": "#e9a25f",
+      "accent2": "#6d2f1c",
+      "bg": "#1b100b",
+      "surface": "#2a1b14",
+      "text": "#f8ebdd"
+    },
+    {
+      "name": "Azul",
+      "accent": "#a9c9e6",
+      "accent2": "#2f5476",
+      "bg": "#0e1b2a",
+      "surface": "#1a2b3e",
+      "text": "#eaf1f7"
+    },
+    {
+      "name": "Crema",
+      "accent": "#6b2b1e",
+      "accent2": "#b98a4c",
+      "bg": "#ece2cf",
+      "surface": "#f7f0e3",
+      "text": "#2a1a12"
+    }
+  ]
+}

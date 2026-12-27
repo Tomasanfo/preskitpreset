@@ -1,0 +1,120 @@
+{
+  "name": "Punto",
+  "desc": "Casi nada, y siempre moviéndose: un tablero de puntos que cambia apenas, y vos sos el más grande.",
+  "theme": {
+    "accent": "#161815",
+    "accent2": "#e4502b",
+    "bg": "#d6dbd0",
+    "surface": "#e6eae1",
+    "text": "#161815",
+    "font": "original",
+    "fontTitle": "Poppins",
+    "fontText": "Poppins",
+    "fontUi": "Poppins",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "22px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "grayscale(1) contrast(1.1)",
+      "photoHover": "none",
+      "titleWeight": "500",
+      "titleCase": "lowercase",
+      "titleTrack": "-0.07em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "invertido"
+    }
+  },
+  "colores": [
+    {
+      "name": "Blanco",
+      "accent": "#121212",
+      "accent2": "#2456ff",
+      "bg": "#f3f3f1",
+      "surface": "#ffffff",
+      "text": "#121212"
+    },
+    {
+      "name": "Negro",
+      "accent": "#efeee8",
+      "accent2": "#ff5a30",
+      "bg": "#0f100f",
+      "surface": "#1c1e1c",
+      "text": "#efeee8"
+    },
+    {
+      "name": "Lila",
+      "accent": "#22183c",
+      "accent2": "#ff5b3a",
+      "bg": "#cdc6e6",
+      "surface": "#dfd9f1",
+      "text": "#22183c"
+    }
+  ]
+}

@@ -65,3 +65,13 @@ h2{line-height:.92}.sh{margin-left:-.02em}
 .hero__name{line-height:.84}
 }}
 @media(max-width:760px){:root[data-preset="recortes"][data-hero="dividida"]{.hero__photo{height:44svh}.hero::before{width:44vw;aspect-ratio:1;left:-10vw;top:104px;z-index:0}}}
+/* movimiento: los papeles caen en su lugar y la estrella gira */
+:root[data-preset="recortes"][data-hero="dividida"]{
+.hero::before{animation:recortes-gira 70s linear infinite}
+.hero__photo{animation:recortes-mece 8s ease-in-out infinite alternate}
+}
+:root[data-preset="recortes"].entra .hero::before{animation:recortes-cae .9s cubic-bezier(.34,1.56,.64,1) backwards .5s,recortes-gira 70s linear infinite}
+:root[data-preset="recortes"].entra .hero__photo{animation:recortes-cae .9s cubic-bezier(.34,1.56,.64,1) backwards .15s,recortes-mece 8s ease-in-out infinite alternate}
+:root[data-preset="recortes"] body.is-play .hero::before{animation-duration:calc(var(--beat)*32)}
+:root[data-preset="recortes"] body.is-play .hero__photo{animation:recortes-mece calc(var(--beat)*2) ease-in-out infinite alternate}
+@keyframes recortes-gira{to{rotate:374deg}}@keyframes recortes-mece{from{rotate:-1.6deg}to{rotate:2deg}}@keyframes recortes-cae{from{scale:0}}

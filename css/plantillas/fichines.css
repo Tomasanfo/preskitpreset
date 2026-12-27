@@ -63,3 +63,6 @@ body{background:radial-gradient(circle,#fff9 0 1px,#0000 1.4px) 12px 30px/170px 
 .deco i:first-child{grid-area:f;align-self:center;height:26px;margin:0;z-index:0}.hero__photo{z-index:1}
 .deco i:nth-child(2){height:56px}.deco i:last-child{display:none}
 }}
+/* movimiento */
+:root[data-preset="fichines"] .hero__photo{--v-foto:none;--v-entra:fichines-moneda}
+@keyframes fichines-moneda{from{scale:.1}}

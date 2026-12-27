@@ -49,3 +49,7 @@ h2{line-height:.95}
 .deco i{left:calc(50% - 90svh);width:180svh;margin-top:-90svh;top:calc(100px + var(--d0)/2)}
 .hero__name{font-size:calc(min(27vw*var(--ds),17svh*var(--tz))*var(--fit,1))}.qp{max-width:none;flex:none}
 }}
+/* movimiento: la bola baja del techo */
+:root[data-preset="espejos"] .hero__photo{--v-entra:espejos-baja}
+:root[data-preset="espejos"].entra .hero::before{animation:espejos-baja 1.5s cubic-bezier(.7,0,.15,1) backwards}
+@keyframes espejos-baja{from{translate:0 -110svh}}

@@ -1,0 +1,120 @@
+{
+  "name": "Retrato",
+  "desc": "Un retrato grande y tus datos clave al lado: qué tocás, de dónde sos y cómo contratarte, de un vistazo.",
+  "theme": {
+    "accent": "#131313",
+    "accent2": "#c2472b",
+    "bg": "#f1f0ed",
+    "surface": "#ffffff",
+    "text": "#131313",
+    "font": "original",
+    "fontTitle": "Hanken Grotesk",
+    "fontText": "Hanken Grotesk",
+    "fontUi": "Hanken Grotesk",
+    "sizeTitle": 1,
+    "sizeText": 1.02,
+    "style": {
+      "radius": "4px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "grayscale(1) contrast(1.12)",
+      "photoHover": "none",
+      "titleWeight": "500",
+      "titleCase": "inicial",
+      "titleTrack": "-0.055em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "invertido"
+    }
+  },
+  "colores": [
+    {
+      "name": "Negro",
+      "accent": "#f2f1ee",
+      "accent2": "#ff7a59",
+      "bg": "#0f0f10",
+      "surface": "#1b1b1d",
+      "text": "#f2f1ee"
+    },
+    {
+      "name": "Azul",
+      "accent": "#1230c4",
+      "accent2": "#ff6b3d",
+      "bg": "#e9edf6",
+      "surface": "#ffffff",
+      "text": "#0d1430"
+    },
+    {
+      "name": "Verde",
+      "accent": "#1e4636",
+      "accent2": "#d08a2e",
+      "bg": "#e8ece4",
+      "surface": "#fbfcf8",
+      "text": "#12221b"
+    }
+  ]
+}

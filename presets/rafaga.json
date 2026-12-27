@@ -1,0 +1,122 @@
+{
+  "name": "Ráfaga",
+  "desc": "Tu foto sale disparada y deja una estela que cruza toda la pantalla. Rápida, nerviosa, a máxima velocidad.",
+  "theme": {
+    "accent": "#12110c",
+    "accent2": "#d6341c",
+    "bg": "#ffdc1c",
+    "surface": "#ffe95f",
+    "text": "#12110c",
+    "font": "original",
+    "fontTitle": "Saira",
+    "fontText": "Barlow",
+    "fontUi": "Barlow",
+    "sizeTitle": 0.96,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "grayscale(1) contrast(1.2) brightness(1.55)",
+      "photoHover": "none",
+      "titleWeight": "900",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.05em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "84%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "segundo"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "invertido"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "invertido"
+    }
+  },
+  "colores": [
+    {
+      "name": "Blanco",
+      "accent": "#0f0f10",
+      "accent2": "#ff3d1f",
+      "bg": "#f1f1ee",
+      "surface": "#ffffff",
+      "text": "#0f0f10"
+    },
+    {
+      "name": "Naranja",
+      "accent": "#170b05",
+      "accent2": "#fff1df",
+      "bg": "#ff7a33",
+      "surface": "#ff9a5f",
+      "text": "#170b05"
+    },
+    {
+      "name": "Celeste",
+      "accent": "#081a2b",
+      "accent2": "#ff4a2b",
+      "bg": "#8fd3ff",
+      "surface": "#b6e2ff",
+      "text": "#081a2b"
+    }
+  ]
+}

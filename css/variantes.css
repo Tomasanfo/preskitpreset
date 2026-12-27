@@ -179,6 +179,24 @@ body:has(.fondo-foto){background:none}
 :root[data-hero] .hero__bar{width:100%}
 }
 
+/* ---------- Movimiento de la portada ----------
+   Todas las plantillas tienen: una entrada (html.entra), la foto que respira y un latido suave con la música.
+   :where() no suma peso, así que cada plantilla puede poner lo suyo encima. Para sacar una parte: --v-foto, --v-latido, --v-entra o --v-letra en "none". */
+@media(prefers-reduced-motion:no-preference){
+:where(:root:not([data-vida="ninguno"])) .hero__photo :is(img,video){animation:var(--v-foto,respira) 17s ease-in-out infinite alternate}
+:where(:root:not([data-vida="ninguno"]) body.is-play) .hero__photo{animation:var(--v-latido,late) var(--beat) cubic-bezier(.2,.7,.3,1) infinite}
+:where(.entra:not([data-vida="ninguno"])) .hero__photo{animation:var(--v-entra,abre-foto) 1.5s cubic-bezier(.7,0,.15,1) backwards}
+:where(.entra:not([data-vida="ninguno"])) .hero__name:not(.hero__name--logo) [data-path]{animation:var(--v-letra,abre-letra) 1.15s cubic-bezier(.16,1,.3,1) backwards .35s}
+:where(.entra:not([data-vida="ninguno"])) .hero__name:not(.hero__name--logo) [data-path]~[data-path]{animation-delay:.5s}
+:where(.entra:not([data-vida="ninguno"])) :is(.strip,.hero__mid,.hero__datos,.hero__bar,.hero__name--logo){animation:var(--v-resto,asoma) .9s ease-out backwards .75s}
+}
+:root[data-vida="ninguno"] .hero :is(*,*::before,*::after),:root[data-vida="ninguno"] .hero:is(.hero,.hero::before,.hero::after){animation:none!important}
+@keyframes respira{from{scale:1.02;translate:calc(var(--mx,0)*-.9%) calc(var(--my,0)*-.9%)}to{scale:1.07;translate:calc(var(--mx,0)*-1.6%) calc(var(--my,0)*-1.6%)}}
+@keyframes late{0%{scale:1.012}60%,100%{scale:1}}
+@keyframes abre-foto{from{clip-path:inset(-60px -60px 100% -60px)}to{clip-path:inset(-60px)}}
+@keyframes abre-letra{from{clip-path:inset(-10% 100% -20% -5%)}to{clip-path:inset(-10% -10% -20% -5%)}}
+@keyframes asoma{from{opacity:0}}
+
 /* ---------- Movimiento ---------- */
 .rv{opacity:0;translate:0 22px;transition:opacity .7s var(--e),translate .7s cubic-bezier(.16,1,.3,1)}
 :root[data-mov="marcado"] .rv{translate:0 72px;transition-duration:.9s}

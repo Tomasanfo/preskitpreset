@@ -1,0 +1,121 @@
+{
+  "name": "Relieve",
+  "desc": "Un paisaje visto desde el aire: las curvas de nivel nacen de tu foto y se expanden despacio. Luminosa y emotiva.",
+  "theme": {
+    "accent": "#0f4a55",
+    "accent2": "#e5764a",
+    "bg": "#dfe8e6",
+    "surface": "#f0f5f3",
+    "text": "#10282e",
+    "font": "original",
+    "fontTitle": "Sora",
+    "fontText": "Hanken Grotesk",
+    "fontUi": "Hanken Grotesk",
+    "sizeTitle": 0.94,
+    "sizeText": 1,
+    "style": {
+      "radius": "20px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "saturate(.82) contrast(1.02)",
+      "photoHover": "none",
+      "titleWeight": "500",
+      "titleCase": "inicial",
+      "titleTrack": "-0.055em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "carrusel"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Noche",
+      "accent": "#8fe3d2",
+      "accent2": "#e2895a",
+      "bg": "#07171c",
+      "surface": "#10262d",
+      "text": "#e8f4f1"
+    },
+    {
+      "name": "Arena",
+      "accent": "#7a3a1c",
+      "accent2": "#2f8f86",
+      "bg": "#eee3d2",
+      "surface": "#f9f3e8",
+      "text": "#2b1c12"
+    },
+    {
+      "name": "Lavanda",
+      "accent": "#4b2f94",
+      "accent2": "#e07a9a",
+      "bg": "#e6e1f2",
+      "surface": "#f5f2fb",
+      "text": "#1e1536"
+    }
+  ]
+}

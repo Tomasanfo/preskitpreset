@@ -55,3 +55,5 @@ body{background:var(--piso),var(--c-bg)}
 .hero__name{margin:-.55em 0 0;font-size:calc(min(43vw*var(--ds),21svh*var(--tz))*var(--fit,1))}
 .deco i{bottom:22px;height:34px}.strip{left:16px;bottom:22px;height:34px;transform-origin:42vw 50%;font-size:15px;gap:.8em;padding:0 12px}.deco i:nth-child(2){bottom:16px}.qp{max-width:none;flex:none}
 }:root[data-preset="galpon"] .section::before{height:16px}:root[data-preset="galpon"] .section{padding-top:calc(80px*var(--space))}}
+/* movimiento */
+:root[data-preset="galpon"] .hero__photo{--v-entra:none}

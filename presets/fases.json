@@ -1,0 +1,119 @@
+{
+  "name": "Fases",
+  "desc": "Una noche entera en una línea: las lunas crecen, llegan a tu foto y vuelven a achicarse. Paciente, profunda, hipnótica.",
+  "theme": {
+    "accent": "#f4dcbd",
+    "accent2": "#a34a68",
+    "bg": "#0b1122",
+    "surface": "#161d33",
+    "text": "#f6eee6",
+    "font": "original",
+    "fontTitle": "Manrope",
+    "fontText": "Manrope",
+    "fontUi": "Manrope",
+    "sizeTitle": 1,
+    "sizeText": 1.02,
+    "style": {
+      "radius": "18px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "saturate(.75) contrast(1.06)",
+      "photoHover": "none",
+      "titleWeight": "300",
+      "titleCase": "inicial",
+      "titleTrack": "-0.055em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal"
+    }
+  },
+  "colores": [
+    {
+      "name": "Bosque",
+      "accent": "#e7efcb",
+      "accent2": "#2f7d63",
+      "bg": "#07130f",
+      "surface": "#11221c",
+      "text": "#eff5ea"
+    },
+    {
+      "name": "Cobre",
+      "accent": "#ffd3a6",
+      "accent2": "#b4501f",
+      "bg": "#130a07",
+      "surface": "#241511",
+      "text": "#fcefe4"
+    },
+    {
+      "name": "Alba",
+      "accent": "#4a2f7c",
+      "accent2": "#f0906f",
+      "bg": "#f1e6e8",
+      "surface": "#faf4f5",
+      "text": "#251a3b"
+    }
+  ]
+}

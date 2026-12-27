@@ -1,21 +1,21 @@
 {
-  "name": "Mantel",
-  "desc": "Mesa servida al aire libre: mantel a cuadros, tu foto en el plato y tu nombre de almuerzo largo.",
+  "name": "Pasarela",
+  "desc": "Como la tapa de una revista de moda: tu foto al centro y tu nombre cruzándola, negro afuera y blanco adentro.",
   "theme": {
-    "accent": "#d8261c",
-    "accent2": "#f5b51b",
-    "bg": "#fffaf0",
-    "surface": "#fdeedb",
-    "text": "#2b110c",
+    "accent": "#111111",
+    "accent2": "#8c1c13",
+    "bg": "#e6e3de",
+    "surface": "#f2f0ec",
+    "text": "#111111",
     "font": "original",
-    "fontTitle": "Lobster",
-    "fontText": "Nunito",
-    "fontUi": "Nunito",
-    "sizeTitle": 1.05,
+    "fontTitle": "Bodoni Moda",
+    "fontText": "Hanken Grotesk",
+    "fontUi": "Hanken Grotesk",
+    "sizeTitle": 1,
     "sizeText": 1,
     "style": {
-      "radius": "16px",
-      "btnRadius": "99px",
+      "radius": "0px",
+      "btnRadius": "0px",
       "lineWidth": "1px",
       "gridOpacity": "0%",
       "gridSize": "96px",
@@ -30,13 +30,13 @@
       "tagClose": "",
       "labelsDisplay": "none",
       "playerPad": "0px",
-      "photoFilter": "saturate(1.12)",
+      "photoFilter": "grayscale(1) contrast(1.12)",
       "photoHover": "none",
       "titleWeight": "400",
       "titleCase": "inicial",
-      "titleTrack": "0em",
+      "titleTrack": "-0.03em",
       "glow": "0%",
-      "lineOpacity": "22%",
+      "lineOpacity": "30%",
       "mutedOpacity": "76%",
       "width": "1240px",
       "hero": "propia",
@@ -48,7 +48,7 @@
   },
   "diseno": {
     "soundcloud": {
-      "v": "columnas"
+      "v": "lista"
     },
     "bio": {
       "v": "izquierda"
@@ -57,22 +57,19 @@
       "v": "grilla"
     },
     "fotos": {
-      "v": "grilla"
+      "v": "mosaico"
     },
     "contacto": {
-      "v": "formulario",
-      "fondo": "acento"
+      "v": "formulario"
     },
     "fechas": {
-      "v": "lista",
-      "fondo": "panel"
+      "v": "lista"
     },
     "lanzamientos": {
       "v": "tapas"
     },
     "numeros": {
-      "v": "fila",
-      "fondo": "segundo"
+      "v": "fila"
     },
     "citas": {
       "v": "grandes"
@@ -91,33 +88,33 @@
     },
     "cinta": {
       "v": "normal",
-      "fondo": "acento"
+      "fondo": "invertido"
     }
   },
   "colores": [
     {
-      "name": "Azul",
-      "accent": "#1f55b5",
-      "accent2": "#f7b733",
-      "bg": "#fbfaf4",
-      "surface": "#e8eef8",
-      "text": "#0f1c38"
-    },
-    {
-      "name": "Verde",
-      "accent": "#1f7a43",
-      "accent2": "#f2a71b",
-      "bg": "#fbfaf0",
-      "surface": "#e8f1e2",
-      "text": "#10261a"
+      "name": "Hueso",
+      "accent": "#5b1f1a",
+      "accent2": "#b08d57",
+      "bg": "#f3ede2",
+      "surface": "#fbf7ef",
+      "text": "#241a17"
     },
     {
       "name": "Rosa",
-      "accent": "#e0447c",
-      "accent2": "#f5b51b",
-      "bg": "#fff8f6",
-      "surface": "#fde4ea",
-      "text": "#331020"
+      "accent": "#1a1012",
+      "accent2": "#b3203c",
+      "bg": "#eccfcf",
+      "surface": "#f5e1e0",
+      "text": "#1a1012"
+    },
+    {
+      "name": "Negra",
+      "accent": "#f4f1ec",
+      "accent2": "#c9a26b",
+      "bg": "#0d0d0e",
+      "surface": "#19191b",
+      "text": "#f4f1ec"
     }
   ]
 }

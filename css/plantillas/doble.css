@@ -1,0 +1,42 @@
+/* ===== PRESET doble ("Doble"): Tu foto expuesta dos veces en dos colores que se separan y se vuelven a juntar. Nocturna, elegante y un poco peligrosa. ===== */
+@property --dob{syntax:"<number>";inherits:true;initial-value:.5}
+:root[data-preset="doble"]{
+.nav{border-bottom:0;background:linear-gradient(var(--c-bg),#0000)}
+.section{border-top:0!important;padding-block:calc(84px*var(--space))}
+.sh h2{line-height:.92;letter-spacing:-.035em;text-shadow:.045em 0 0 color-mix(in srgb,var(--c-accent2) 78%,transparent)}
+.lead{font-size:calc(clamp(23px,2.1vw,31px)*var(--ts));line-height:1.3;font-weight:500}
+.qp{border:0;background:color-mix(in srgb,var(--fg) 9%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.qp__p{border:0;color:var(--ac)}
+.trk__p{border:0;background:color-mix(in srgb,var(--fg) 11%,transparent)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);color:var(--on-accent)}
+.nums b{letter-spacing:-.05em;text-shadow:.04em 0 0 color-mix(in srgb,var(--c-accent2) 78%,transparent)}
+.prof{border:0;--fg:#fff;color:#fff;background:linear-gradient(100deg,color-mix(in oklab,var(--c-accent2) 46%,#000),color-mix(in oklab,var(--c-accent) 52%,#000))}.prof__x{color:inherit}
+}
+:root[data-preset="doble"][data-hero="propia"]{
+--p:min(74vw,128svh);
+.hero{grid-template:"s" auto "n" 1fr "z" auto/minmax(0,1fr);gap:16px;padding:calc(var(--arriba) + 4px) max(24px,3vw) 32px;align-content:stretch;overflow:hidden;isolation:isolate;animation:doble-respira 11s ease-in-out infinite alternate}
+.hero__photo{position:absolute;z-index:-1;right:0;top:0;bottom:0;width:var(--p);overflow:hidden;isolation:isolate;-webkit-mask:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#000,#000);mask:linear-gradient(90deg,#0000,#000 34%);--v-latido:none;--v-entra:none;border-radius:0!important}
+/* las dos exposiciones: una de cada color, en espejo. La foto original solo se usa si es un video */
+.hero__photo img{opacity:0;animation:none}
+.hero__photo::before,.hero__photo::after{content:"";inset:-3% -18%;height:auto;z-index:0;mix-blend-mode:screen;background-position:0 0,0 0,var(--foto-pos,50%);background-size:auto,auto,cover;background-repeat:no-repeat;background-blend-mode:multiply,saturation,normal;filter:contrast(1.35) brightness(1.25)}
+.hero__photo::before{background-image:linear-gradient(var(--c-accent),var(--c-accent)),linear-gradient(#777,#777),var(--foto,none);transform:translateX(calc(4% + var(--dob)*6.5% + var(--mx,0)*1.5%))}
+.hero__photo::after{background-image:linear-gradient(var(--c-accent2),var(--c-accent2)),linear-gradient(#777,#777),var(--foto,none);transform:translateX(calc(-2% - var(--dob)*8% - var(--mx,0)*1.5%)) scale(-1.1,1.1)}
+.hero--sinfoto .hero__photo{display:block}.hero--sinfoto .hero__photo::before{background:radial-gradient(circle at 62% 42%,var(--c-accent),#0000 46%)}.hero--sinfoto .hero__photo::after{background:radial-gradient(circle at 58% 56%,var(--c-accent2),#0000 48%)}
+.hero__in::before{content:"";position:absolute;z-index:-1;inset:50% 0 0;background:linear-gradient(#0000,var(--c-bg) 94%);pointer-events:none}
+.strip{grid-area:s;display:flex;justify-content:space-between;width:100%;gap:20px;color:inherit}.strip>*{max-width:26ch}.strip .hud--loc{text-align:right;color:inherit;margin:0}
+.hero__name{grid-area:n;align-self:end;line-height:.9;letter-spacing:-.045em;padding-bottom:.05em;font-size:calc(min(26vw*var(--ds),max(70px,(100svh - 330px)*.5)*var(--tz))*var(--fit,1))}
+.hero__name--logo .marca{--alto:38svh}
+.hero__mid{grid-area:z;justify-self:start;align-self:end;max-width:min(46ch,44vw)}
+.hero__bar{grid-area:z;justify-self:end;align-self:end;flex-wrap:nowrap}.qp{flex:0 0 300px}
+}
+:root[data-preset="doble"][data-hero="propia"].entra .hero{animation:doble-respira 11s ease-in-out infinite alternate,doble-junta 2.4s cubic-bezier(.2,.8,.2,1) backwards}
+:root[data-preset="doble"][data-hero="propia"].entra .hero__photo{animation:doble-asoma 1.6s ease-out backwards}
+:root[data-preset="doble"][data-hero="propia"] body.is-play .hero{animation:doble-golpe calc(var(--beat)*2) cubic-bezier(.15,.8,.3,1) infinite}
+@keyframes doble-respira{from{--dob:.1}to{--dob:1}}@keyframes doble-golpe{0%{--dob:.05}50%{--dob:.8}to{--dob:.6}}@keyframes doble-junta{from{--dob:4}}@keyframes doble-asoma{from{opacity:0}}
+@media(max-width:1000px){:root[data-preset="doble"][data-hero="propia"] .hero__bar{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:760px){:root[data-preset="doble"][data-hero="propia"]{
+--p:100vw;
+.hero{grid-template:"n" min(132vw,65svh) "m" auto "b" auto/minmax(0,1fr);padding:0 16px 88px;gap:14px}
+.hero__photo{bottom:auto;height:min(112vw,54svh);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}.strip{display:none}
+.hero__in::before{content:none}
+.hero__name{font-size:calc(min(36vw*var(--ds),18.5svh*var(--tz))*var(--fit,1))}
+.hero__mid{grid-area:m;max-width:none}.hero__bar{grid-area:b;justify-self:stretch}.qp{flex:none}
+}}

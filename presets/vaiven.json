@@ -1,0 +1,121 @@
+{
+  "name": "Vaivén",
+  "desc": "Tu foto partida en cinco barras que suben y bajan como un bajo. Cálida, directa y con ganas de bailar.",
+  "theme": {
+    "accent": "#1d0e07",
+    "accent2": "#ffe9d2",
+    "bg": "#ff6d1f",
+    "surface": "#ff8a47",
+    "text": "#1d0e07",
+    "font": "original",
+    "fontTitle": "Bricolage Grotesque",
+    "fontText": "Bricolage Grotesque",
+    "fontUi": "Bricolage Grotesque",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "26px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "grayscale(1) contrast(1.18)",
+      "photoHover": "none",
+      "titleWeight": "800",
+      "titleCase": "lowercase",
+      "titleTrack": "-0.06em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "84%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "segundo"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "tarjetas"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "invertido"
+    }
+  },
+  "colores": [
+    {
+      "name": "Carbón",
+      "accent": "#ff7a2e",
+      "accent2": "#3a1c0e",
+      "bg": "#100c0a",
+      "surface": "#1d1613",
+      "text": "#fff0e2"
+    },
+    {
+      "name": "Cobalto",
+      "accent": "#ffe45c",
+      "accent2": "#1227a6",
+      "bg": "#2440e6",
+      "surface": "#1b33c9",
+      "text": "#ffffff"
+    },
+    {
+      "name": "Menta",
+      "accent": "#0d2a20",
+      "accent2": "#e6fff2",
+      "bg": "#3ecf98",
+      "surface": "#66dcb0",
+      "text": "#0a221a"
+    }
+  ]
+}

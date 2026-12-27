@@ -40,3 +40,12 @@ background-image:linear-gradient(90deg,var(--grueso) 1px,transparent 1px),linear
 }
 @media(min-width:761px){:root[data-preset="plano"][data-hero="dividida"]{.hero__photo{top:84px;bottom:52px;width:min(44vw,72svh)}.hero__name{line-height:.95;margin-bottom:28px}.hero__mid{max-width:36%}}}
 @media(max-width:760px){:root[data-preset="plano"][data-hero="dividida"]{.hero__photo{height:44svh}.hero__photo::before{inset:-20px -100vw}}}
+/* movimiento: las líneas de eje corren y siguen el mouse */
+:root[data-preset="plano"][data-hero="dividida"]{
+.hero__photo{--v-foto:none;--v-entra:none}
+.hero__photo::before{translate:calc(var(--mx,0)*34px) calc(var(--my,0)*34px);animation:plano-eje 4s steps(41) infinite}
+}
+:root[data-preset="plano"].entra .hero__photo::before{animation:plano-traza 1.5s cubic-bezier(.7,0,.15,1) backwards,plano-eje 4s steps(41) infinite}
+:root[data-preset="plano"].entra .hero__photo{animation:plano-lamina 1.4s cubic-bezier(.7,0,.15,1) backwards}
+:root[data-preset="plano"] body.is-play .hero__photo::before{animation-duration:calc(var(--beat)*2)}
+@keyframes plano-eje{from{background-position:0 50%,50% 0}to{background-position:41px 50%,50% 41px}}@keyframes plano-traza{from{scale:0}}@keyframes plano-lamina{from{background-size:0;opacity:0}40%{opacity:0}}
