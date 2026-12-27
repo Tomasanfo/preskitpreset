@@ -20,7 +20,8 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 │   ├── bloques.js        Tipos de sección, con sus campos y diseños
 │   ├── renderer.js       Arma todo el HTML desde content.json (público y panel)
 │   ├── main.js           Comportamiento del sitio público (audio, modal, zip, booking)
-│   └── admin/            El panel: app.js, paneles.js, lienzo.js, ui.js y github.js (publicar)
+│   └── admin/            El panel: app.js, paneles.js, lienzo.js, ui.js, github.js (publicar),
+│                         falta.js (la lista «Qué falta») y logo.js (subir el logo en PNG)
 ├── data/
 │   └── content.json      TODO el contenido y el tema elegido (lo único que cambia por cliente)
 ├── presets/
@@ -40,11 +41,11 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 | `config.json` | Le dice al panel de qué repo es el sitio cuando **no** está en `usuario.github.io`. Con GitHub Pages normal queda vacío. | Config |
 | `css/styles.css` | Diseño completo. Arriba: variables ("tokens") del look base. Al final: bloques `:root[data-preset="…"]` de presets con diseño propio. | Código |
 | `css/admin.css` | Estilos extra del panel. No afecta al sitio público. | Código |
-| `js/theme.js` | Lista de tipografías (`FONTS`), paletas, tokens (`STYLE`) y la función que los aplica. | Código |
+| `js/theme.js` | Tipografías por grupo (`TITULOS`, `TEXTOS`), combinaciones (`FONTS`), paletas, tokens (`STYLE`) y la función que los aplica. | Código |
 | `js/renderer.js` | Contenido por defecto + el generador de HTML. Lee `data/content.json`. | Código |
-| `js/main.js` | Reproductor SoundCloud, modal de fotos/videos, "bajar todo (.zip)", formulario de booking. | Código |
+| `js/main.js` | Reproductor SoundCloud, modal de fotos/videos, descargas (logos, fondo para pantalla, "bajar todo (.zip)"), formulario de booking. | Código |
 | `js/bloques.js` | Los tipos de sección que se pueden agregar y qué campos tiene cada uno. | Código |
-| `js/admin/` | Todo el panel: acceso con token, edición en el lugar, subida de fotos, publicar, Plantillas, Estilo, Secciones y Ajustes. | Código |
+| `js/admin/` | Todo el panel: acceso con token, edición en el lugar, subida de fotos, publicar, Qué falta, Plantillas, Estilo, Secciones y Ajustes. `letras.js` es el selector de tipografías. | Código |
 | `admin/lienzo.html`, `css/lienzo.css` | La página editable que se ve adentro del panel. | Código |
 | `data/content.json` | Textos, links, fotos y `theme` (colores, fuente, tamaños, estilo, diseños guardados). | **Dato del cliente** |
 | `presets/*.json` | Estilos completos. Solo los lee el panel; al elegir uno, se copia a `content.json → theme`. | Código |
@@ -53,6 +54,19 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 | `assets/` | Imágenes del cliente. | **Dato del cliente** |
 
 **Regla para actualizar a un cliente:** copiá `index.html`, `admin/`, `css/`, `js/` y `presets/`. **Nunca** pises `data/content.json`, `assets/` ni `config.json`.
+
+## Lo que carga el DJ y dónde queda en `content.json`
+
+| Qué | Dónde se carga en el panel | Dónde se guarda |
+|---|---|---|
+| Lista de lo que falta | Pestaña **Qué falta**: revisa el contenido y dice qué cargar, en orden. Detecta los datos de ejemplo. | No se guarda: se calcula. "Más adelante" queda solo en ese navegador. |
+| Logo en lugar del nombre | Qué falta → Tu logo, o Estilo | `hero.logo` |
+| Para flyers y pantallas | Secciones → Press | `fotos.material`: `logo` y `pantalla` prenden las descargas automáticas; `items` son las fotos recortadas, visuales y videos |
+| Quién sacó cada foto | Botón **Crédito** arriba de cada foto de prensa | `credito` y `creditoLink` de cada foto en `fotos.items` |
+| Preguntas del formulario (horario, capacidad…) | Secciones → Booking | `contacto.preguntas` |
+| Fechas que ya pasaron | Secciones → Fechas. Pasan solas a «Fechas anteriores» | `pasadas` y `anteriores` del bloque de fechas |
+
+Los logos en blanco y negro y el fondo de 1920 × 1080 no son archivos: se dibujan en el momento con el logo o, si no hay, con el nombre y la letra del sitio.
 
 ## Cuando cambiás un CSS o un JS: actualizar los `?v=`
 Cada `<link>`/`<script>` tiene un `?v=xxxxxxxx` que es el **MD5 (primeros 8 caracteres) del archivo con saltos de línea LF**. Si editás `styles.css`, `theme.js`, etc. y no cambiás el `?v=`, los visitantes pueden seguir viendo la versión vieja (cache). Para recalcularlos:
@@ -96,7 +110,7 @@ Mandar todo lo del caso A **más**:
 Claude te devuelve: el `.json`, el `styles.css` completo con el bloque nuevo y el `index.json`. Después hay que recalcular los `?v=`.
 
 ### Caso C — una tipografía que no está en la lista
-Caso A **más** `js/theme.js`, y decile el nombre exacto de la fuente en Google Fonts. Devuelve `theme.js` con la línea nueva en `FONTS` (hay que recalcular `?v=`).
+Para usarla en un sitio no hace falta tocar código: en el panel, Estilo → Tipografía → Títulos, escribí su nombre en el buscador y tocá "Buscar en Google Fonts". Para que aparezca en la lista de todos: caso A **más** `js/theme.js`, y decile el nombre exacto de la fuente en Google Fonts. Devuelve `theme.js` con la letra sumada a su grupo (hay que recalcular `?v=`).
 
 ### Caso D — una "perilla" nueva (un token que no existe, ej. grosor de borde)
 Caso A **más** `css/styles.css` y `js/theme.js`. Devuelve los dos archivos y la clave nueva queda disponible para cualquier preset (actualizá también la tabla de `presets/README.md`).

@@ -17,7 +17,7 @@
     'soundcloud.items': { t: 'Tema', campos: Bloques.tipos.soundcloud.campos.items },
     'canales.items': { t: 'Canal', campos: Bloques.tipos.soundcloud.campos.canales },
     'bio.facts': { t: 'Dato' }, 'bio.paragraphs': { t: 'Párrafo' }, 'bio.productoras': { t: 'Productora' }, 'bio.lineup': { t: 'Cabina' }, 'bio.plazas': { t: 'Plaza' },
-    'contacto.redes': { t: 'Red social', campos: Bloques.tipos.contacto.campos.redes }, 'contacto.tipos': { t: 'Tipo de fecha' }
+    'contacto.redes': { t: 'Red social', campos: Bloques.tipos.contacto.campos.redes }, 'contacto.tipos': { t: 'Tipo de fecha' }, 'contacto.preguntas': { t: 'Pregunta' }, 'fotos.items': { t: 'Foto' }, 'fotos.material.items': { t: 'Archivo' }
   };
   const PROPIOS = { fechas: 'Fecha', lanzamientos: 'Lanzamiento', numeros: 'Número', citas: 'Cita', rider: 'Ítem', texto: 'Párrafo', reproductor: 'Reproductor', marcas: 'Logo', botones: 'Botón' };
   const lista = (p) => {
@@ -37,16 +37,33 @@
     return o;
   }
 
+  const varios = (accept) => new Promise((ok) => { const i = h('input', { type: 'file', accept, multiple: true }); i.onchange = () => ok([...i.files]); i.oncancel = () => ok([]); i.click(); });
+  async function subirFotos(fs) {
+    fs ||= await varios('image/*'); let mal = 0;
+    for (const f of fs) try { S.data.fotos.items.push({ src: guardar('g', await UI.achicar(f)), alt: `${S.data.hero.name1} ${S.data.hero.name2}, foto de prensa`.trim(), pos: 50 }); } catch (e) { console.warn(e); mal++; }
+    if (fs.length) App.cambio();
+    if (mal) aviso(`No se ${mal > 1 ? `pudieron leer ${mal} fotos` : 'pudo leer una foto'}. Probá con JPG o PNG.`);
+    return fs.length - mal;
+  }
+  /* material para promotores: fotos recortadas, visuales, flyers, videos */
+  async function subirMaterial(fs) {
+    fs ||= await varios('image/*,video/mp4,video/webm'); const it = S.data.fotos.material.items; let sinFondo = 0, listos = 0, err = '';
+    for (const f of fs) try {
+      const video = /^video/.test(f.type), a = video ? await UI.subirVideo(f) : await UI.achicar(f), m = video ? await UI.cuadro(f) : { ...UI.miniatura(a.c, a.w, a.h), w: a.w, h: a.h };
+      const x = { src: guardar('m', a), nombre: a.alfa ? 'Foto recortada' : video || a.w > a.h * 1.5 ? 'Visual para pantalla' : 'Imagen', ...(m ? { mini: guardar('mini', m), w: m.w, h: m.h } : {}) };
+      if (a.alfa) { x.alfa = true; sinFondo++; }
+      const n = it.filter((y) => (y.nombre || '').replace(/ \d+$/, '') === x.nombre).length; if (n) x.nombre += ' ' + (n + 1);
+      it.push(x); listos++;
+    } catch (e) { console.warn(e); err = e.message; }
+    if (listos) App.cambio();
+    if (err) aviso(err); else if (listos) aviso(sinFondo ? 'Listo: foto recortada, sin fondo.' : listos > 1 ? 'Archivos agregados.' : 'Archivo agregado. Tocá su nombre para cambiarlo.');
+    return { listos, sinFondo };
+  }
+
   async function agregar(l) {
     const p = l.dataset.list, arr = S.get(S.data, p), L = lista(p);
-    if (l.dataset.add === 'photo') {
-      const fs = await new Promise((ok) => { const i = h('input', { type: 'file', accept: 'image/*', multiple: true }); i.onchange = () => ok([...i.files]); i.oncancel = () => ok([]); i.click(); });
-      let mal = 0;
-      for (const f of fs) try { arr.push({ src: guardar('g', await UI.achicar(f)), alt: `${S.data.hero.name1} ${S.data.hero.name2}, foto de prensa`.trim(), pos: 50 }); } catch (e) { console.warn(e); mal++; }
-      if (fs.length) App.cambio();
-      if (mal) aviso(`No se ${mal > 1 ? `pudieron leer ${mal} fotos` : 'pudo leer una foto'}. Probá con JPG o PNG.`);
-      return;
-    }
+    if (l.dataset.add === 'photo') return subirFotos();
+    if (l.dataset.add === 'material') return subirMaterial();
     if (l.dataset.add === 'video') { const v = await video(); if (v) { arr.push(v); App.cambio(); } return; }
     let x = JSON.parse(l.dataset.new);
     if (L.campos) {
@@ -78,18 +95,31 @@
     if (r) { S.set(S.data, p, wa ? r.v.replace(/\D/g, '') : r.v); App.cambio(); }
   }
 
+  /* ---------- Crédito del fotógrafo ---------- */
+  async function credito(i) {
+    const it = S.data.fotos.items, o = it[i] || {}, otras = it.length > 1;
+    const r = await form('¿Quién sacó la foto?', [['credito', 'Nombre', 'text', null, 'Se ve debajo de la foto y va en el nombre del archivo cuando la bajan.'], ['creditoLink', 'Su Instagram o su web (opcional)', 'url'], ...(otras ? [['donde', 'Ponerlo en', 'select', [['una', 'Solo esta foto'], ['vacias', 'Todas las que no tienen crédito'], ['todas', 'Todas las fotos']]]] : [])],
+      { credito: o.credito || '', creditoLink: o.creditoLink || '', donde: i === undefined ? 'vacias' : 'una' });
+    if (!r) return;
+    const link = /^@[\w.]+$/.test(r.creditoLink) ? 'https://instagram.com/' + r.creditoLink.slice(1) : r.creditoLink;
+    it.forEach((x, j) => { if (r.donde === 'todas' || (r.donde === 'vacias' && !x.credito) || j === i || !otras) Object.assign(x, { credito: r.credito, creditoLink: link }); });
+    App.cambio();
+  }
+
   /* ---------- Fotos ---------- */
+  async function subirFoto(p) { try { const a = await archivo('foto'); if (!a) return; Object.assign(S.get(S.data, p), { src: guardar(p.startsWith('hero') ? 'hero' : p.startsWith('bio') ? 'bio' : 'g', a), x: 50, zoom: 1 }); App.cambio(); } catch (e) { aviso(e.message); } }
   function controlesFoto(el) {
     const p = el.dataset.photo, o = S.get(S.data, p), suelta = !p.startsWith('fotos.');
     const im = () => el.querySelector('img,video');
     const mover = (k, v) => { S.get(S.data, p)[k] = v; const i = im(), q = S.get(S.data, p); if (i) { const x = q.x ?? 50, y = q.pos ?? 50; i.style.objectPosition = `${x}% ${y}%`; i.style.scale = q.zoom > 1 ? q.zoom : ''; i.style.transformOrigin = `${x}% ${y}%`; } App.cambio(false); };
     const rango = (t, k, min, max, step, def) => h('label', {}, t, h('input', { type: 'range', min, max, step, value: o[k] ?? def, oninput: (e) => mover(k, +e.target.value) }));
     const enc = h('div.adm-enc', { hidden: true }, rango('Horizontal', 'x', 0, 100, 1, 50), rango('Vertical', 'pos', 0, 100, 1, 50), rango('Zoom', 'zoom', 1, 2.5, .05, 1));
-    const cambiar = async () => { try { const a = await archivo('foto'); if (a) { S.get(S.data, p).src = guardar(p.startsWith('hero') ? 'hero' : p.startsWith('bio') ? 'bio' : 'g', a); App.cambio(); } } catch (e) { aviso(e.message); } };
+    const cambiar = () => subirFoto(p);
     el.append(h('div.adm-photo', { contentEditable: 'false' },
       boton('foto', 'Subir otra foto', cambiar, o.src ? 'Cambiar' : 'Subir foto'),
       o.src && boton('diseno', 'Acomodar la foto dentro del marco', () => (enc.hidden = !enc.hidden), 'Encuadre'),
       o.src && boton('editar', 'Descripción para buscadores y lectores de pantalla', async () => { const r = await form('Descripción de la foto', [['alt', 'Qué se ve', 'text', null, 'No aparece en el sitio: la usan los buscadores y los lectores de pantalla.']], { alt: o.alt }); if (r) { S.get(S.data, p).alt = r.alt; App.cambio(); } }, 'Descripción'),
+      /^fotos\.items\./.test(p) && boton('credito', 'Quién sacó la foto', () => credito(+p.split('.').pop()), 'Crédito'),
       suelta && o.src && boton('borrar', 'Quitar la foto', () => { S.get(S.data, p).src = ''; App.cambio(); }),
       enc));
   }
@@ -109,6 +139,16 @@
     });
   }
 
+  /* sobre el nombre: cambiarlo por el logo. Va suelto en la portada (no adentro del título) para no alterar sus medidas */
+  function controlesNombre() {
+    const h1 = D.querySelector('.hero__name'), hero = D.querySelector('.hero'), con = !!S.data.hero.logo.src, r = h1.getBoundingClientRect(), b = hero.getBoundingClientRect();
+    hero.append(h('div.adm-marca', { contentEditable: 'false', style: { left: Math.max(12, r.left - b.left) + 'px', top: Math.max(58, r.top - b.top - 38) + 'px' } },
+      boton('foto', con ? 'Subir otro logo' : 'Reemplazar el nombre por tu logo', Logo.subir, con ? 'Cambiar logo' : 'Usar mi logo'),
+      !con && boton('letra', 'Cambiar la letra del nombre y los títulos', () => App.panel('estilo', 'fontTitle'), 'Letra'),
+      con && boton('diseno', 'Color y tamaño del logo', () => App.panel('secciones', 'top'), 'Color y tamaño'),
+      con && boton('borrar', 'Volver al nombre escrito', Logo.quitar)));
+  }
+
   function decorar() {
     D.querySelectorAll('#app [data-path]').forEach((e) => { e.contentEditable = 'true'; e.spellcheck = false; });
     D.querySelectorAll('[data-list]').forEach((l) => {
@@ -121,11 +161,11 @@
         c.append(boton('borrar', 'Eliminar', () => { arr.splice(i, 1); App.cambio(); aviso('Eliminado.', 'Deshacer', App.deshacer); }));
       });
       const add = l.dataset.add;
-      l.after(h('button.adm-add', { type: 'button', contentEditable: 'false', onclick: (e) => { e.preventDefault(); agregar(l); } }, icon('mas'), add === 'photo' ? 'Subir fotos' : add === 'video' ? 'Video o reel' : L.t));
+      l.after(h('button.adm-add', { type: 'button', contentEditable: 'false', onclick: (e) => { e.preventDefault(); agregar(l); } }, icon('mas'), add === 'photo' ? 'Subir fotos' : add === 'material' ? 'Subir foto recortada, visual o video' : add === 'video' ? 'Video o reel' : L.t));
     });
     D.querySelectorAll('[data-href]').forEach((el) => ctl(el).append(boton('editar', NOMBRE[el.dataset.href] || 'Cambiar link', () => enlace(el.dataset.href), el.dataset.href === 'contacto.whatsapp' ? 'Número' : 'Link')));
     D.querySelectorAll('[data-photo]').forEach(controlesFoto);
-    barras();
+    barras(); controlesNombre();
   }
 
   /* ---------- Eventos del lienzo (una sola vez) ---------- */
@@ -161,5 +201,13 @@
     });
   }
 
-  window.Lienzo = { conectar, form, guardar, guardarArchivo, ruta, destinos };
+  /* lleva a un texto del sitio y lo deja listo para escribir encima */
+  function escribir(p) {
+    const e = D.querySelector(`#app [data-path="${p}"]`); if (!e) return;
+    if (matchMedia('(max-width:860px)').matches) App.panel('');
+    e.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => { e.focus({ preventScroll: true }); W.getSelection().selectAllChildren(e); }, 350);
+  }
+  const sumar = (p) => { const l = D.querySelector(`[data-list="${p}"]`); if (l) return agregar(l); };
+
+  window.Lienzo = { conectar, form, guardar, guardarArchivo, ruta, destinos, subirFoto, subirFotos, subirMaterial, credito, escribir, sumar };
 })();

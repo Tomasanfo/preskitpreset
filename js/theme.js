@@ -5,10 +5,10 @@
   /* PRESETS = solo paletas de color (panel → Estilo → Colores). Las plantillas completas viven en /presets.
      El quinto color (opcional) es el secundario: lo usan los títulos en degradado y los brillos. */
   const PRESETS = {
-    'Acid Chartreuse': ['#d4ff00', '#080809', '#0e0e10', '#f2f2f0'],
+    'Lima Eléctrico': ['#d4ff00', '#080809', '#0e0e10', '#f2f2f0'],
     'Rojo Carmesí': ['#ff2d46', '#0b0708', '#151012', '#f5eeee'],
     'Cyan Cyberpunk': ['#00f0ff', '#05080d', '#0c121b', '#e8f6fa'],
-    'Violeta Melódico': ['#a970ff', '#0a0710', '#140f1f', '#f1ecf9', '#ff7ab8'],
+    'Violeta y Rosa': ['#a970ff', '#0a0710', '#140f1f', '#f1ecf9', '#ff7ab8'],
     'Ámbar Industrial': ['#ffb000', '#0b0a08', '#16140f', '#f4efe4'],
     'Monocromo Blanco': ['#ffffff', '#080808', '#121212', '#ededed'],
     'Nocturnal Ámbar': ['#cfa36e', '#06080c', '#0c1017', '#eceae4'],
@@ -34,42 +34,59 @@
   /* Combinaciones: nombre, títulos, textos, mono, escala de títulos, consulta a Google Fonts */
   const FONTS = {
     original: ['Original', 'Big Shoulders Display', 'Hanken Grotesk', 'JetBrains Mono', 1, 'Big+Shoulders+Display:wght@800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700'],
-    indie: ['Indie Dance / Club', 'Syne', 'Space Grotesk', '', .72, 'Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700'],
-    melodic: ['Melodic / Futuristic', 'Unbounded', 'Inter', '', .48, 'Unbounded:wght@700;900&family=Inter:wght@400;500;600;700'],
-    berlin: ['Berlin Techno', 'Syncopate', 'JetBrains Mono', 'JetBrains Mono', .45, 'Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700'],
-    acid: ['Acid / Hard Techno', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
-    rave: ['Underground / Rave', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700'],
-    vinilo: ['Vinilo / Minimal', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600'],
-    progressive: ['Progressive / Nocturnal', 'Space Grotesk', 'Inter', 'JetBrains Mono', .7, 'Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
-    nocturno: ['Remates finos / Nocturno', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
-    warehouse: ['Industrial / Warehouse', 'Anton', 'Barlow', '', .92, 'Anton&family=Barlow:wght@400;500;600;700'],
-    techhouse: ['Tech House / Groove', 'Bricolage Grotesque', 'Figtree', '', .68, 'Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700'],
-    afro: ['Afro House / Orgánico', 'Marcellus', 'Karla', '', .72, 'Marcellus&family=Karla:wght@400;500;600;700'],
-    disco: ['House / Disco', 'Shrikhand', 'Outfit', '', .62, 'Shrikhand&family=Outfit:wght@300;400;500;600'],
-    trance: ['Trance / Psytrance', 'Orbitron', 'Exo 2', '', .56, 'Orbitron:wght@800;900&family=Exo+2:wght@300;400;500;600'],
-    synthwave: ['Synthwave / Retro', 'Audiowide', 'Sora', '', .57, 'Audiowide&family=Sora:wght@300;400;500;600'],
-    dnb: ['Drum & Bass / Jungle', 'Rubik Mono One', 'Rubik', '', .5, 'Rubik+Mono+One&family=Rubik:wght@300;400;500;600']
+    indie: ['Contemporánea', 'Syne', 'Space Grotesk', '', .72, 'Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700'],
+    melodic: ['Redonda y ancha', 'Unbounded', 'Inter', '', .48, 'Unbounded:wght@700;900&family=Inter:wght@400;500;600;700'],
+    berlin: ['Ancha y técnica', 'Syncopate', 'JetBrains Mono', 'JetBrains Mono', .45, 'Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700'],
+    acid: ['Cortada en ángulo', 'Chakra Petch', 'Space Mono', 'Space Mono', .72, 'Chakra+Petch:wght@700&family=Space+Mono:wght@400;700'],
+    rave: ['Negra y directa', 'Archivo Black', 'DM Sans', '', .6, 'Archivo+Black&family=DM+Sans:wght@400;500;600;700'],
+    vinilo: ['Geométrica', 'Jost', 'Jost', '', .6, 'Jost:wght@300;400;500;600'],
+    progressive: ['Limpia', 'Space Grotesk', 'Inter', 'JetBrains Mono', .7, 'Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
+    nocturno: ['Remates finos', 'Cormorant Garamond', 'Plus Jakarta Sans', 'JetBrains Mono', .8, 'Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500'],
+    warehouse: ['Alta y pesada', 'Anton', 'Barlow', '', .92, 'Anton&family=Barlow:wght@400;500;600;700'],
+    techhouse: ['Con carácter', 'Bricolage Grotesque', 'Figtree', '', .68, 'Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700'],
+    afro: ['Clásica y cálida', 'Marcellus', 'Karla', '', .72, 'Marcellus&family=Karla:wght@400;500;600;700'],
+    disco: ['Curvas retro', 'Shrikhand', 'Outfit', '', .62, 'Shrikhand&family=Outfit:wght@300;400;500;600'],
+    trance: ['Futurista', 'Orbitron', 'Exo 2', '', .56, 'Orbitron:wght@800;900&family=Exo+2:wght@300;400;500;600'],
+    synthwave: ['Tablero de auto', 'Audiowide', 'Sora', '', .57, 'Audiowide&family=Sora:wght@300;400;500;600'],
+    dnb: ['En bloque', 'Rubik Mono One', 'Rubik', '', .5, 'Rubik+Mono+One&family=Rubik:wght@300;400;500;600']
   };
-  /* Tipografías sueltas para mezclar: escala de título, pesos en Google Fonts, uso (t = títulos, x = textos, m = etiquetas y botones).
-     El cuarto dato (opcional) reemplaza a los pesos cuando hace falta pedir otro eje, por ejemplo el ancho.
-     Cualquier otra de Google Fonts también funciona escribiendo su nombre en el panel. */
-  const FACES = {
-    'Big Shoulders Display': [1, '400;700;800;900', 't'], 'Anton': [.92, '', 't'], 'Bebas Neue': [1.02, '', 't'], 'League Gothic': [1.15, '', 't'],
-    'Anybody': [.44, '', 't', 'wdth,wght@150,300;150,500;150,700;150,900'], 'Archivo': [.52, '', 't', 'wdth,wght@125,300;125,500;125,700;125,900'], 'Saira': [.6, '', 'tm', 'wdth,wght@125,300;125,500;125,700;125,900'], 'Bagel Fat One': [.66, '', 't'],
-    'Oswald': [.85, '500;600;700', 't'], 'Archivo Black': [.6, '', 't'], 'Bowlby One': [.56, '', 't'], 'Dela Gothic One': [.54, '', 't'],
-    'Rubik Mono One': [.5, '', 't'], 'Bricolage Grotesque': [.68, '300;400;500;700;800', 't'], 'Syne': [.72, '400;500;700;800', 't'], 'Unbounded': [.48, '300;400;700;900', 't'],
-    'Syncopate': [.45, '400;700', 't'], 'Krona One': [.46, '', 't'], 'Michroma': [.45, '', 't'], 'Orbitron': [.56, '400;500;700;800;900', 't'],
-    'Audiowide': [.57, '', 't'], 'Zen Dots': [.5, '', 't'], 'Chakra Petch': [.72, '300;400;500;700', 'tm'], 'Righteous': [.68, '', 't'],
-    'Fugaz One': [.66, '', 't'], 'Shrikhand': [.62, '', 't'], 'Chango': [.5, '', 't'], 'Bungee': [.56, '', 't'],
-    'Monoton': [.58, '', 't'], 'Tilt Neon': [.7, '', 't'], 'Climate Crisis': [.4, '', 't'], 'Rubik Glitch': [.58, '', 't'], 'Rubik Wet Paint': [.58, '', 't'],
-    'Silkscreen': [.56, '400;700', 'tm'], 'Major Mono Display': [.56, '', 't'], 'Pirata One': [.92, '', 't'], 'UnifrakturCook': [.85, '700', 't'],
-    'Cormorant Garamond': [.8, '300;400;500;600;700', 't'], 'Playfair Display': [.7, '400;500;700;900', 't'], 'Instrument Serif': [.82, '', 't'], 'Marcellus': [.72, '', 't'],
-    'Limelight': [.68, '', 't'], 'Poiret One': [.72, '', 't'], 'Jost': [.6, '300;400;500;600;700', 'tx'], 'Space Grotesk': [.68, '300;400;500;700', 'txm'],
-    'Hanken Grotesk': [.68, '400;500;600', 'x'], 'Inter': [.66, '400;500;600;700', 'xm'], 'DM Sans': [.68, '400;500;600;700', 'x'], 'Plus Jakarta Sans': [.64, '400;500;600', 'x'],
-    'Barlow': [.76, '400;500;600;700', 'xm'], 'Figtree': [.7, '400;500;600;700', 'x'], 'Karla': [.72, '400;500;600;700', 'x'], 'Outfit': [.68, '300;400;500;600', 'x'],
-    'Exo 2': [.7, '300;400;500;600', 'x'], 'Sora': [.6, '300;400;500;600', 'x'], 'Rubik': [.68, '300;400;500;600', 'x'], 'Manrope': [.66, '400;500;600;700', 'x'],
-    'Work Sans': [.68, '400;500;600', 'x'], 'IBM Plex Sans': [.7, '400;500;600', 'xm'], 'EB Garamond': [.8, '400;500;600', 'x'], 'Lora': [.7, '400;500;600', 'x'],
-    'JetBrains Mono': [.6, '400;500;700', 'xm'], 'Space Mono': [.6, '400;700', 'xm'], 'IBM Plex Mono': [.6, '400;500;600', 'xm'], 'Courier Prime': [.62, '400;700', 'xm']
+  /* Tipografías sueltas para elegir en el panel, agrupadas por cómo se ven. Cada una es  Nombre:escala:pesos
+     escala = qué tan grande va en los títulos (las angostas van más grandes que las anchas, así todas ocupan parecido).
+     pesos  = los que tiene en Google Fonts: "400;700" (sueltos) o "300..900" (variable). Sin pesos = trae uno solo.
+              Si hace falta otro eje, por ejemplo el ancho, va entero: "wdth,wght@125,300..900".
+     Una que ya apareció en otro grupo se repite solo con el nombre. Todas tienen ñ, acentos y ¿ ¡.
+     Cualquier otra de Google Fonts también funciona: se busca por su nombre en el panel. */
+  const TITULOS = {
+    'Altas y angostas': 'Anton:.92|Bebas Neue:1.02|League Gothic:1.15|Oswald:.85:500;600;700|Big Shoulders Display:1:400;700;800;900|Six Caps:1|Antonio:.97:300..700|Barlow Condensed:.92:300;400;500;600;700;800;900|Special Gothic Condensed One:1.04',
+    'Anchas': 'Unbounded:.48:300;400;700;900|Syncopate:.45:400;700|Krona One:.46|Michroma:.45|Archivo:.52:wdth,wght@125,300;125,500;125,700;125,900|Anybody:.44:wdth,wght@150,300;150,500;150,700;150,900|Saira:.6:wdth,wght@125,300;125,500;125,700;125,900|Dela Gothic One:.54|Syne:.72:400;500;700;800|Special Gothic Expanded One:.54',
+    'Bien gruesas': 'Archivo Black:.6|Bowlby One:.56|Bagel Fat One:.66|Chango:.5|Bungee:.56|Rubik Mono One:.5|Titan One:.66|Alfa Slab One:.57|Cherry Bomb One:.66',
+    'Limpias': 'Space Grotesk:.68:300;400;500;700|Bricolage Grotesque:.68:300;400;500;700;800|Jost:.6:300;400;500;600;700|Sora:.6:300..800|Outfit:.68:300..900|Manrope:.66:300..800|Hanken Grotesk:.68:300..900|Work Sans:.68:300..900|Poppins:.64:300;400;500;600;700;800;900',
+    'Futuristas': 'Orbitron:.56:400;500;700;800;900|Audiowide:.57|Zen Dots:.5|Chakra Petch:.72:300;400;500;700|Exo 2:.7:300..900|Tilt Neon:.7|Tektur:.7:400..900|Megrim:.78',
+    'Píxel y máquina': 'Silkscreen:.56:400;700|Press Start 2P:.43|Pixelify Sans:.73:400..700|Doto:.72:300..900|Major Mono Display:.56|Space Mono:.6:400;700|JetBrains Mono:.6:400;500;700|IBM Plex Mono:.6:400;500;600|Courier Prime:.62:400;700|Special Elite:.72',
+    'Góticas': 'Pirata One:.92|UnifrakturCook:.85:700|UnifrakturMaguntia:.55|Grenze Gotisch:.74:300..900|New Rocker:.66|Metal Mania:.89|Jacquard 24:.71',
+    'Elegantes': 'Cormorant Garamond:.8:300;400;500;600;700|Playfair Display:.7:400;500;700;900|Instrument Serif:.82|Marcellus:.72|Poiret One:.72|Bodoni Moda:.58:400..900|Cinzel:.6:400..900|DM Serif Display:.74|Abril Fatface:.67',
+    'Retro': 'Righteous:.68|Fugaz One:.66|Shrikhand:.62|Monoton:.58|Limelight:.68|Bungee Shade:.54|Caprasimo:.6|Rye:.6',
+    'Cursivas': 'Lobster:.81|Pacifico:.67|Yellowtail:.83|Kaushan Script:.77|Mr Dafoe:.88|Sacramento:.71|Great Vibes:.72|Oleo Script:.75:400;700',
+    'A mano': 'Permanent Marker:.66|Rock Salt:.5|Bangers:1.08|Caveat Brush:.92|Protest Revolution:.81|Rubik Wet Paint:.58|Amatic SC:1.09:400;700',
+    'Esténcil': 'Black Ops One:.63|Allerta Stencil:.66|Big Shoulders Stencil:.87:300..900|Stick No Bills:.89:300..800',
+    'Raras': 'Rubik Glitch:.58|Rubik Distressed:.62|Rubik Puddles:.62|Rubik Iso:.62|Climate Crisis:.4|Nosifer:.48|Kablammo:.77|Train One:.61'
+  };
+  const TEXTOS = {
+    'Sin remates': 'Inter:.66:400;500;600;700|Hanken Grotesk|DM Sans:.68:400;500;600;700|Plus Jakarta Sans:.64:400;500;600|Barlow:.76:400;500;600;700|Figtree:.7:400;500;600;700|Karla:.72:400;500;600;700|Outfit|Exo 2|Sora|Rubik:.68:300..900|Manrope|Work Sans|IBM Plex Sans:.7:400;500;600|Space Grotesk|Jost|Bricolage Grotesque|Chakra Petch|Syne|Poppins|Montserrat:.6:300..900|Nunito:.64:300..900',
+    'Con remates': 'EB Garamond:.8:400;500;600|Lora:.7:400;500;600|Cormorant Garamond|Playfair Display|Source Serif 4:.65:300..900',
+    'De máquina': 'JetBrains Mono|Space Mono|IBM Plex Mono|Courier Prime'
+  };
+  const FACES = {};   // nombre → [escala, pesos]
+  const grupos = (g) => Object.fromEntries(Object.entries(g).map(([k, l]) => [k, l.split('|').map((e) => { const [n, d, w = ''] = e.split(':'); if (d) FACES[n] = [+d, w]; return n; })]));
+  const LETRAS = { titulos: grupos(TITULOS), textos: grupos(TEXTOS) };
+  /* las cursivas y las góticas no se leen todas en mayúsculas */
+  const cursiva = (n) => LETRAS.titulos.Cursivas.includes(n) || LETRAS.titulos['Góticas'].includes(n);
+  /* un texto como se ve en los títulos. «inicial» = solo la primera en mayúscula: el CSS la hace con ::first-letter */
+  const caja = (t, c) => { t = String(t); return c === 'uppercase' ? t.toUpperCase() : c === 'lowercase' ? t.toLowerCase() : c === 'inicial' ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t; };
+  /* en grande lucen, pero en chico (menú, frase de la bio, nombres de temas) no se leen: ahí va la letra de los textos */
+  const soloGrande = (n) => {
+    const en = Object.entries(LETRAS.titulos).filter(([, l]) => l.includes(n)).map(([g]) => g);
+    return en.length > 0 && !Object.values(LETRAS.textos).flat().includes(n) && en.every((g) => ['Góticas', 'Píxel y máquina', 'Cursivas', 'A mano', 'Esténcil', 'Raras', 'Retro'].includes(g));
   };
   /* tamaños: multiplicadores (1 = 100%) para títulos y textos, con tope para que no se rompa el sitio */
   const SIZES = { sizeTitle: [.5, 1.5], sizeText: [.8, 1.4] };
@@ -77,7 +94,7 @@
   /* Tokens de estilo (la "forma" del sitio). clave en el preset → [variable CSS, valor por defecto, tipo, opciones]
      tipo 'str' = texto que se escribe entre comillas (para content:).
      tipo 'opt' = una de varias opciones; va como atributo data-… en <html> (ver "VARIANTES" en styles.css).
-     Los demás se usan tal cual. Los valores por defecto son el look Hard Techno de siempre.
+     Los demás se usan tal cual. Los valores por defecto son el look de siempre.
      Para sumar uno nuevo: variable en styles.css, usarla en el CSS, declararla acá y (si querés que se vea en el panel)
      sumarle un control en pEstilo, en js/admin/paneles.js. */
   const STYLE = {
@@ -153,8 +170,14 @@
     n = typeof n === 'string' ? n.trim().replace(/\s+/g, ' ') : '';
     if (!/^[a-z0-9][a-z0-9 ]{1,39}$/i.test(n)) return null;
     const f = FACES[n];
-    return { name: n, ds: f ? f[0] : .68, q: n.replace(/ /g, '+') + (f && f[3] ? ':' + f[3] : f && f[1] ? ':wght@' + f[1] : '') };
+    return { name: n, ds: f ? f[0] : .68, q: n.replace(/ /g, '+') + (f && f[1] ? ':' + (f[1].includes('@') ? '' : 'wght@') + f[1] : '') };
   };
+  /* más combinaciones, armadas con las tipografías de arriba: nombre, títulos, textos y (opcional) etiquetas */
+  for (const [k, n, t, x, m = ''] of [
+    ['cartel', 'De cartel', 'Special Gothic Condensed One', 'Barlow'], ['revista', 'De revista', 'Bodoni Moda', 'DM Sans'], ['gotica', 'Gótica', 'Grenze Gotisch', 'Barlow'],
+    ['pixel', 'Píxel', 'Pixelify Sans', 'IBM Plex Mono', 'IBM Plex Mono'], ['neon', 'Tubo de neón', 'Tilt Neon', 'Outfit'], ['estencil', 'Esténcil', 'Big Shoulders Stencil', 'Barlow'],
+    ['marcador', 'Marcador', 'Permanent Marker', 'Work Sans'], ['firma', 'Firma', 'Yellowtail', 'Jost']
+  ]) FONTS[k] = [n, t, x, m, face(t).ds, [...new Set([t, x, m])].filter(Boolean).map((y) => face(y).q).join('&family=')];
   const gfUrl = (q) => `https://fonts.googleapis.com/css2?family=${q}&display=swap`;
   const link = (id, q) => {
     let l = document.getElementById(id);
@@ -182,6 +205,9 @@
     st.setProperty('--c-accent2', hex(t.accent2) ? t.accent2 : c.accent);
     st.setProperty('--c-on', on(c.accent));
     st.setProperty('--c-on2', on(hex(t.accent2) ? t.accent2 : c.accent));
+    const suave = (x) => (contrast(on(x), x) >= 8 ? '78%' : '100%');   // texto secundario sobre un fondo de color: solo se apaga si sobra contraste
+    st.setProperty('--mut-acento', suave(c.accent));
+    st.setProperty('--mut-segundo', suave(hex(t.accent2) ? t.accent2 : c.accent));
     st.setProperty('--c-inv', contrast(c.accent, c.text) >= 3 ? c.accent : c.bg);   // acento legible sobre una sección invertida
     st.setProperty('--c-inv-on', contrast(c.accent, c.text) >= 3 ? on(c.accent) : c.text);
     st.setProperty('--duo', lum(c.bg) > .3 ? c.bg : c.accent);
@@ -195,6 +221,7 @@
     root.dataset.preset = typeof t.preset === 'string' ? t.preset : ''; // para el diseño propio de un preset
     const f = FONTS[t.font] || FONTS.original, ft = face(t.fontTitle), fx = face(t.fontText), fm = face(t.fontUi);
     st.setProperty('--font-display', `"${ft ? ft.name : f[1]}",Impact,sans-serif`);
+    root.toggleAttribute('data-solo-grande', soloGrande(ft ? ft.name : f[1]));
     st.setProperty('--font-body', `"${fx ? fx.name : f[2]}",system-ui,sans-serif`);
     st.setProperty('--m', fm ? `"${fm.name}",ui-monospace,monospace` : f[3] ? `"${f[3]}",monospace` : 'ui-monospace,monospace');
     st.setProperty('--ds', (ft ? ft.ds : f[4]) * size(t, 'sizeTitle'));
@@ -204,6 +231,7 @@
     for (const [k, [v, , kind]] of Object.entries(STYLE)) {
       let val = token(t, k);
       if (k === 'tagOpen') val = val.replace(/0$/, '');   // el cero lo pone el contador del CSS (01 … 09, 10, 11)
+      if (k === 'titleCase') { root.dataset.caja = val; if (val === 'inicial') val = 'lowercase'; }
       if (kind === 'opt') root.dataset[v] = val; else st.setProperty(v, kind === 'str' ? JSON.stringify(val) : val);
     }
     if (token(t, 'photoFx') === 'trama') trama(document);
@@ -242,5 +270,5 @@
   /* lo que se mezcla en content.json → theme al elegir un preset (no toca "saved" ni la foto de fondo) */
   const presetTheme = (p) => pure({ ...p.theme, preset: p.id });
 
-  window.Theme = { DEF, KEYS, PRESETS, FONTS, FACES, SIZES, STYLE, size, token, hex, lum, on, contrast, face, gfUrl, trama, apply, pure, validPreset, loadPresets, presetTheme };
+  window.Theme = { DEF, KEYS, PRESETS, FONTS, FACES, LETRAS, cursiva, caja, soloGrande, SIZES, STYLE, size, token, hex, lum, on, contrast, face, gfUrl, trama, apply, pure, validPreset, loadPresets, presetTheme };
 })();

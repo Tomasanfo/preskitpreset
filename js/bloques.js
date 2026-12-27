@@ -5,6 +5,7 @@
    ayuda           explicación que aparece al editar la sección
    disenos         [id, nombre] → clase v-<id> en la sección. El primero es el de defecto
    campos          por lista: [clave, etiqueta, tipo, opciones]. Tipos: text (defecto), area, url, date, select, foto, video
+   opciones        interruptores del panel: [clave, etiqueta, aclaración]
    nuevo()         contenido inicial al agregarla (solo bloques)
    lleno(b)        si no hay nada cargado, el público no ve la sección
    render(c)       HTML del cuerpo. c = { b, p, ed, T, list, foto, off, esc, href, lang } */
@@ -33,6 +34,7 @@
 
   const hoy = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
   const dia = (s) => { const m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+  const paso = (x) => { const d = dia(x.fecha); return !!d && d < hoy(); };
   const porFecha = (a, b) => (a.fecha || '9').localeCompare(b.fecha || '9');
   const LINK = 'Link (página, archivo o sección del sitio)';
 
@@ -57,25 +59,28 @@
     },
     fotos: {
       nombre: 'Prensa y fotos', desc: 'Bio corta para copiar, ficha y fotos en alta.',
-      ayuda: 'La gente toca una foto para verla en grande y puede bajarla en HD, o bajar todo junto en un .zip. «Copiar bio» copia el texto para que lo pegue un productor o la prensa.',
+      ayuda: 'De acá sacan todo para anunciarte: bio para copiar, fotos en alta y, en «Para flyers y pantallas», tu logo, tus fotos recortadas y tus visuales. Debajo de cada foto escribí quién la sacó.',
+      opciones: [['material.logo', 'Ofrecer tu logo en PNG', 'Sin logo, se arma con tu nombre y la letra del sitio.'], ['material.pantalla', 'Ofrecer un fondo para pantalla', 'Tu nombre o logo en 1920 × 1080, listo para la pantalla de la cabina.']],
       disenos: [['mosaico', 'Mosaico'], ['grilla', 'Grilla pareja'], ['columnas', 'Columnas libres'], ['carrusel', 'Carrusel']]
     },
     contacto: {
       nombre: 'Booking', desc: 'Formulario que arma el mensaje solo, y tus redes.',
-      ayuda: 'La persona elige el tipo de fecha y el mensaje se arma solo. {tipo}, {fecha} y {lugar} se completan solos: no los borres. El WhatsApp y el email se cargan acá; si quedan vacíos, su botón no se muestra.',
+      ayuda: 'La persona elige el tipo de fecha y el mensaje se arma solo. Las preguntas (horario, capacidad…) son opcionales para quien escribe: cambialas, sacalas o sumá otras. {tipo}, {fecha} y {lugar} se completan solos: no los borres. El WhatsApp y el email se cargan acá; si quedan vacíos, su botón no se muestra.',
       disenos: [['formulario', 'Formulario'], ['directo', 'Contacto directo']],
       campos: { redes: [['nombre', 'Nombre (ej. TikTok)'], ['link', 'Link', 'url']], tipos: [['n', 'Botón (ej. Club)'], ['m', 'En el mensaje dice (ej. una fecha en club)']] }
     },
 
     /* ---------- Bloques que agrega el usuario ---------- */
     fechas: {
-      nombre: 'Fechas', desc: 'Tu agenda. Las fechas pasadas se esconden solas.',
-      ayuda: 'Se ordenan solas por día y las que ya pasaron dejan de verse en el sitio sin que hagas nada (acá las ves atenuadas).',
+      nombre: 'Fechas', desc: 'Tu agenda, y las que ya tocaste.',
+      ayuda: 'Se ordenan solas por día. Cuando una pasa, se guarda sola en «Fechas anteriores» (acá la ves atenuada). Cargá también las que ya tocaste: muestran que tenés experiencia.',
+      opciones: [['pasadas', 'Mostrar las que ya pasaron', 'Van abajo, de la más nueva a la más vieja.']],
       disenos: [['lista', 'Lista'], ['tarjetas', 'Tarjetas']],
       campos: { items: [['fecha', 'Día', 'date'], ['lugar', 'Lugar o evento'], ['ciudad', 'Ciudad'], ['link', 'Link de entradas', 'url'], ['estado', 'Estado', 'select', [['', 'A la venta'], ['agotado', 'Agotado'], ['cancelado', 'Cancelado']]]] },
-      nuevo: () => ({ kicker: 'Fechas', title: 'Fechas', sub: 'Próximas presentaciones.', btn: 'Entradas', agotado: 'Agotado', cancelado: 'Cancelado', items: [] }),
+      nuevo: () => ({ kicker: 'Fechas', title: 'Fechas', sub: 'Próximas presentaciones.', btn: 'Entradas', agotado: 'Agotado', cancelado: 'Cancelado', anteriores: 'Fechas anteriores', pasadas: true, items: [] }),
       orden: porFecha,
-      lleno: (b) => b.items.some((x) => !dia(x.fecha) || dia(x.fecha) >= hoy()),
+      lleno: (b) => b.items.some((x) => !paso(x) || (b.pasadas && x.estado !== 'cancelado')),
+      sinSub: (b) => b.sub === 'Próximas presentaciones.' && !b.items.some((x) => !paso(x)),   // si solo hay pasadas, no anuncia próximas
       render({ b, p, ed, list, esc, href, lang }) {
         const mes = new Intl.DateTimeFormat(lang, { month: 'short' }), h = hoy();
         const fila = (x, i) => {
@@ -86,9 +91,12 @@
             <span class="gig__l" data-path="${p}.items.${i}.lugar">${esc(x.lugar)}</span><span class="gig__c" data-path="${p}.items.${i}.ciudad">${esc(x.ciudad)}</span>
             ${e ? `<em class="gig__e">${esc(b[e])}</em>` : x.link ? `<a class="b b--go gig__b" href="${esc(href(x.link))}" target="_blank" rel="noopener">${esc(b.btn)}</a>` : '<span></span>'}</li>`;
         };
-        return list(p + '.items', 'gigs', 'ul', fila, { fecha: '', lugar: '', ciudad: '', link: '', estado: '' });
+        const lista = list(p + '.items', 'gigs', 'ul', fila, { fecha: '', lugar: '', ciudad: '', link: '', estado: '' });
+        if (ed) return lista;
+        const hay = b.items.some((x) => !paso(x)), viejas = b.pasadas ? b.items.filter((x) => paso(x) && x.estado !== 'cancelado').reverse() : [];
+        return (hay ? lista : '') + (viejas.length ? `<details class="gigs__v"${hay ? '' : ' open'}><summary class="subhead">${esc(b.anteriores)} (${viejas.length})</summary><ul class="gigs">${viejas.map((x) => { const d = dia(x.fecha); return `<li class="gig gig--v"><time class="gig__d" datetime="${esc(x.fecha)}"><b>${String(d.getDate()).padStart(2, '0')}</b><span>${esc(mes.format(d).replace('.', ''))} ${d.getFullYear()}</span></time><span class="gig__l">${esc(x.lugar)}</span><span class="gig__c">${esc(x.ciudad)}</span><span></span></li>`; }).join('')}</ul></details>` : '');
       },
-      textos: [['btn', 'Botón de entradas'], ['agotado', 'Cartel «Agotado»'], ['cancelado', 'Cartel «Cancelado»']]
+      textos: [['anteriores', 'Título de las que ya pasaron'], ['btn', 'Botón de entradas'], ['agotado', 'Cartel «Agotado»'], ['cancelado', 'Cartel «Cancelado»']]
     },
     lanzamientos: {
       nombre: 'Lanzamientos', desc: 'Discografía con tapas, sello y link.',

@@ -32,17 +32,9 @@
   const tok = (t, k, o) => { const n = parseFloat(val(k)), f = o.f || 1; return rango(t, Math.round((Number.isFinite(n) ? n : 0) * f * 1000) / 1000, { ...o, def: parseFloat(T.STYLE[k][1]) * f }, (x) => setS({ [k]: +(x / f).toFixed(4) + (o.g ?? o.u ?? '') })); };
   const tokOp = (t, k, ops, cls) => opciones(t, val(k), ops, (x) => setS({ [k]: x }), cls);
 
-  /* ---------- Muestras de tipografías (solo las letras que hacen falta) ---------- */
-  const pedidas = {};   // tipografía → letras ya pedidas
-  const muestra = (n) => {
-    const f = n && T.face(n); if (!f) return;
-    const antes = pedidas[n] || '', hacen = nombre() + nombre().toUpperCase() + nombre().toLowerCase() + n;
-    if (antes && [...hacen].every((l) => antes.includes(l))) return;
-    const letras = (pedidas[n] = [...new Set((antes + hacen).replace(/\s/g, ''))].join('') + ' ');
-    document.head.append(h('link', { rel: 'stylesheet', href: T.gfUrl(f.q) + '&text=' + encodeURIComponent(letras) }));
-  };
+  const muestra = (n) => Letras.cargar(n, nombre());
   /* el nombre entra justo en cada miniatura, con cualquier tipografía */
-  const medirMinis = () => document.querySelectorAll('.mp__n').forEach((n) => {
+  const medirMinis = () => document.querySelectorAll('.mp__n:not(.mp__n--logo)').forEach((n) => {
     n.style.fontSize = '100px';
     const ls = [...n.children].filter((l) => l.textContent);
     ls.forEach((l) => { l.style.transform = l.style.height = ''; });
@@ -65,15 +57,17 @@
   const usar = (t, dis) => { aplicarDiseno(dis || {}); setT(t, true); };
   const huella = (t) => { const p = T.pure(t); return JSON.stringify([T.KEYS.map((k) => p[k]), p.accent2, p.font, p.fontTitle, p.fontText, p.fontUi, p.sizeTitle, p.sizeText, p.preset, Object.keys(T.STYLE).map((k) => T.token(p, k))]); };
 
+  const molde = (L, t = th()) => ({ '--t': t.text, '--a': t.accent, '--r': L.w ? L.w / L.h : 2, '--src': `url("${new URL(S.src(L.src), location.href).href}")` });
   /* miniatura con el nombre y la foto reales */
   const mini = (t) => {
-    const f = T.FONTS[t.font] || T.FONTS.original, tf = t.fontTitle || f[1], tk = (k) => T.token(t, k), hero = tk('hero'), foto = S.data.hero.photo.src;
+    const f = T.FONTS[t.font] || T.FONTS.original, tf = t.fontTitle || f[1], tk = (k) => T.token(t, k), hero = tk('hero'), foto = S.data.hero.photo.src, L = S.data.hero.logo;
     muestra(tf);
-    const linea = { 'font-family': `"${tf}",Impact,sans-serif`, 'font-weight': tk('titleWeight'), 'text-transform': tk('titleCase'), 'letter-spacing': tk('titleTrack') };
+    const linea = { 'font-family': `"${tf}",Impact,sans-serif`, 'font-weight': tk('titleWeight'), 'text-transform': 'none', 'letter-spacing': tk('titleTrack') };
     if (tk('photoFx') === 'trama') T.trama(document);
     return h('span.mp.mp--' + hero + (tk('titleFx') !== 'solido' ? '.mp--' + tk('titleFx') : '') + (t.preset ? '.mp-' + t.preset : '') + (tk('photoFx') !== 'normal' ? '.mp--duo.mp--' + tk('photoFx') : ''), { style: { '--a': t.accent, '--a2': T.hex(t.accent2) ? t.accent2 : t.accent, '--b': t.bg, '--s': t.surface, '--t': t.text, '--duo': T.lum(t.bg) > .3 ? t.bg : t.accent, '--r': `min(14px,calc(${tk('radius')}/2))`, '--br': tk('btnRadius') === 'var(--radius)' ? tk('radius') : tk('btnRadius') } },
       foto && hero !== 'tipografica' && h('i.mp__f', {}, h('img', { src: S.src(foto), alt: '', style: { filter: tk('photoFx') !== 'normal' ? '' : tk('photoFilter') } })),
-      h('span.mp__n', { style: linea }, h('span', {}, S.data.hero.name1), ' ', h('span', {}, S.data.hero.name2)),
+      L.src ? h('span.mp__n.mp__n--logo', {}, h('i' + (L.w && L.color !== 'original' ? '.marca--' + L.color : ''), { style: molde(L, t) }))
+        : h('span.mp__n', { style: linea }, h('span', {}, T.caja(S.data.hero.name1, tk('titleCase'))), ' ', h('span', {}, T.caja(S.data.hero.name2, tk('titleCase')))),
       h('i.mp__b'), h('i.mp__l'));
   };
   const tarjeta = (t, titulo, desc, marcada, fn, extra) => h('div.plan', {}, h('button.plan__b', { type: 'button', ariaPressed: String(marcada), onclick: fn }, mini(t), h('b', {}, titulo), desc && h('small', {}, desc)), extra);
@@ -83,11 +77,12 @@
   const elegirUno = (a) => a[Math.floor(Math.random() * a.length)];
   function alAzar() {
     const [nom] = [elegirUno(Object.keys(T.PRESETS))], p = T.PRESETS[nom], font = elegirUno(Object.keys(T.FONTS)), claro = T.lum(p[1]) > .3, r = elegirUno(['0px', '0px', '6px', '16px', '28px']), tec = Math.random() < .35;
+    const serios = Object.keys(T.LETRAS.titulos).filter((g) => g !== 'Raras' && g !== 'Cursivas'), titulo = Math.random() < .5 ? elegirUno(T.LETRAS.titulos[elegirUno(serios)]) : '';
     usar({
-      ...Object.fromEntries(T.KEYS.map((k, i) => [k, p[i]])), accent2: p[4] || '', font, fontTitle: '', fontText: '', fontUi: '', sizeTitle: 1, sizeText: 1, preset: '',
+      ...Object.fromEntries(T.KEYS.map((k, i) => [k, p[i]])), accent2: p[4] || '', font, fontTitle: titulo, fontText: '', fontUi: '', sizeTitle: 1, sizeText: 1, preset: '',
       style: {
         hero: elegirUno(S.data.hero.photo.src ? ['dividida', 'completa', 'centrada', 'tipografica', 'estirada'] : ['tipografica', 'estirada']), nav: elegirUno(['barra', 'flotante', 'minima']), pattern: elegirUno(['grilla', 'puntos', 'lineas', 'diagonal', 'ninguno']), gridOpacity: elegirUno(['5%', '8%', '12%']),
-        titleFx: elegirUno(['solido', 'solido', 'solido', 'solido', 'contorno', 'degradado', 'brillo', 'cromo']), titleStretch: elegirUno(['1', '1', '1', '1.35', '1.7']), titleCase: elegirUno(['uppercase', 'uppercase', 'none', 'lowercase']), photoFilter: elegirUno(['none', 'grayscale(1) contrast(1.12)', 'saturate(1.45) contrast(1.1)', 'saturate(.7) sepia(.16) contrast(.94) brightness(.94)']), photoFx: elegirUno(['normal', 'normal', 'normal', 'duotono', 'trama']),
+        titleFx: elegirUno(['solido', 'solido', 'solido', 'solido', 'contorno', 'degradado', 'brillo', 'cromo']), titleStretch: elegirUno(['1', '1', '1', '1.35', '1.7']), titleCase: T.cursiva(titulo || T.FONTS[font][1]) ? 'inicial' : elegirUno(['uppercase', 'uppercase', 'none', 'lowercase']), photoFilter: elegirUno(['none', 'grayscale(1) contrast(1.12)', 'saturate(1.45) contrast(1.1)', 'saturate(.7) sepia(.16) contrast(.94) brightness(.94)']), photoFx: elegirUno(['normal', 'normal', 'normal', 'duotono', 'trama']),
         radius: r, btnRadius: elegirUno(['var(--radius)', '99px']), btnStyle: elegirUno(['lleno', 'lleno', 'borde', 'suave']), noise: elegirUno(['0', '.04', '.08']), glow: claro ? '0%' : elegirUno(['0%', '20%', '40%']), mutedOpacity: claro ? '72%' : '62%',
         corners: tec ? '1' : '0', plus: tec ? '+' : '', bracketOpen: tec ? '[ ' : '', bracketClose: tec ? ' ]' : '', labelsDisplay: tec ? 'block' : 'none', playerPad: tec ? '22px' : '0px', tagOpen: tec ? '[0' : '0', tagMid: tec ? ' // ' : ' — ', tagClose: tec ? ']' : '', tagText: 'seccion', motion: elegirUno(['ninguno', 'suave', 'marcado'])
       }
@@ -111,6 +106,7 @@
     };
     return [
       nota('Una plantilla cambia todo el diseño de un toque. Tus textos, fotos y links no se tocan, y después podés ajustar lo que quieras.'),
+      Logo.perdido() && h('div.alerta', {}, h('p', {}, 'Con esta plantilla tu logo casi no se ve.', h('button', { type: 'button', onclick: () => { S.data.hero.logo.color = 'titulos'; App.cambio(); } }, 'Arreglar'))),
       g, btn('Probar una combinación al azar', alAzar, '.btn--ancho', 'dado'),
       h('h3', {}, 'Mis diseños'), nota('Guardá versiones para comparar o para cambiar según la época.'),
       h('div.plans', {}, mios.map((d, i) => tarjeta(d, d.nombre || 'Diseño ' + (i + 1), '', huella(d) === act, () => usar(T.pure(d), d.diseno), h('div.plan__t', {},
@@ -155,42 +151,24 @@
   };
 
   function tipografia() {
-    const f = T.FONTS[th().font] || T.FONTS.original;
-    const elegir = (t, k, uso, base) => {
-      const cur = th()[k] || '', id = 'f' + ++uid, conocidas = Object.keys(T.FACES).filter((n) => T.FACES[n][2].includes(uso)).sort(), otras = Object.keys(T.FACES).filter((n) => !T.FACES[n][2].includes(uso)).sort();
-      const s = h('select', { id }, h('option', { value: '' }, `La de la combinación${base ? ` (${base})` : ''}`), cur && !T.FACES[cur] && h('option', { value: cur }, cur), h('optgroup', { label: 'Recomendadas' }, conocidas.map((n) => h('option', { value: n }, n))), h('optgroup', { label: 'También podés' }, otras.map((n) => h('option', { value: n }, n))), h('option', { value: '*' }, 'Otra de Google Fonts…'));
-      s.value = cur;
-      s.onchange = async () => {
-        if (s.value !== '*') return setT({ [k]: s.value });
-        const r = await pedir('Usar otra tipografía', [['n', 'Nombre exacto, como figura en fonts.google.com']], { n: '' }, { ok: 'Probar' });
-        const cara = r && T.face(r.n);
-        if (!cara) { s.value = cur; if (r) aviso('Ese nombre no parece válido.'); return; }
-        /* se comprueba que exista antes de usarla */
-        const ok = await fetch(T.gfUrl(cara.q)).then((x) => x.ok).catch(() => false);
-        if (!ok) { s.value = cur; return aviso(`No encontré «${cara.name}» en Google Fonts. Fijate mayúsculas y espacios.`); }
-        setT({ [k]: cara.name }); App.repintar();
-      };
-      return h('div.ctl', {}, h('label', { htmlFor: id }, t), s);
-    };
-    const l = h('div.fonts', {}, Object.entries(T.FONTS).map(([k, x]) => {
-      muestra(x[1]);
-      return h('button', { type: 'button', ariaPressed: String(th().font === k && !th().fontTitle && !th().fontText), onclick: () => { setT({ font: k, fontTitle: '', fontText: '', fontUi: '' }); App.repintar(); } }, h('b', { style: { 'font-family': `"${x[1]}"` } }, nombre()), h('small', {}, `${x[0]} · ${x[1]} + ${x[2]}`));
-    }));
-    const z = (k, t) => rango(t, Math.round(T.size(th(), k) * 100), { min: T.SIZES[k][0] * 100, max: T.SIZES[k][1] * 100, step: 5, u: '%', def: 100 }, (v) => setT({ [k]: v / 100 }));
-    return [l, nota('O armá la tuya, mezclando:'), elegir('Títulos', 'fontTitle', 't', f[1]), elegir('Textos', 'fontText', 'x', f[2]), elegir('Botones y etiquetas', 'fontUi', 'm', f[3] || 'monoespaciada'), z('sizeTitle', 'Tamaño de títulos'), z('sizeText', 'Tamaño de textos')];
+    const accesos = Letras.accesos(), z = (k, t) => rango(t, Math.round(T.size(th(), k) * 100), { min: T.SIZES[k][0] * 100, max: T.SIZES[k][1] * 100, step: 5, u: '%', def: 100 }, (v) => setT({ [k]: v / 100 }));
+    const l = h('div.fonts', {}, Object.entries(T.FONTS).map(([k, x]) => h('button', { type: 'button', ariaPressed: String(th().font === k && !th().fontTitle && !th().fontText && !th().fontUi), onclick: () => { setT({ font: k, fontTitle: '', fontText: '', fontUi: '', ...Letras.conCaja(x[1]) }); App.repintar(); } }, Letras.muestra(x[1], nombre(), { peso: 700, max: 23 }), h('small', {}, `${x[0]} · ${x[1]} + ${x[2]}`))));
+    return [accesos, z('sizeTitle', 'Tamaño de títulos'), z('sizeText', 'Tamaño de textos'), h('div.ctl', {}, h('span.lbl', {}, 'O elegí una combinación ya armada'), l)];
   }
 
   function pEstilo() {
+    if (Letras.abierto) return Letras.vista();
     const filtro = FX.includes(val('photoFx')) ? val('photoFx') : val('photoFilter');
     T.trama(document);
     const si = (k, a, b, t, sub) => interruptor(t, val(k) !== b, (v) => setS({ [k]: v ? a : b }), sub);
     const fondo = th().bgPhoto;
     return [
+      grupo('Tu logo', !!S.data.hero.logo.src, logo()),
       grupo('Colores', true, colores()),
       grupo('Tipografía', false, tipografia()),
       grupo('Títulos', false,
         tokOp('Efecto', 'titleFx', [['solido', 'Liso'], ['contorno', 'Contorno'], ['degradado', 'Degradado'], ['brillo', 'Neón'], ['cromo', 'Cromo']]),
-        tokOp('Mayúsculas', 'titleCase', [['uppercase', 'TODO'], ['none', 'Como lo escribo'], ['lowercase', 'nada']]),
+        tokOp('Mayúsculas', 'titleCase', [['uppercase', 'TODO'], ['inicial', 'Solo la primera'], ['lowercase', 'nada'], ['none', 'Como lo escribo']]),
         tokOp('Grosor', 'titleWeight', [['300', 'Fino'], ['500', 'Medio'], ['700', 'Grueso'], ['900', 'Máximo']]),
         nota('El grosor depende de la tipografía: algunas traen uno solo.'),
         tok('Espacio entre letras', 'titleTrack', { min: -8, max: 30, f: 100, ver: (x) => x + '%', g: 'em' }),
@@ -288,16 +266,34 @@
   }
   const volver = (t) => h('button.volver', { type: 'button', onclick: () => ir(null) }, icon('volver'), t);
 
+  /* suma una sección nueva y devuelve su id. tras = debajo de cuál (vacío = antes de Booking) */
+  function crear(tipo, tras) {
+    const t = TIPOS[tipo]; let i = 1; while (S.data.bloques[tipo + (i > 1 ? i : '')] || S.data.secciones.some((x) => x.id === tipo + (i > 1 ? i : ''))) i++;
+    const id = tipo + (i > 1 ? i : ''), arr = S.data.secciones, s = { id, tipo };
+    if (t.sinTitulo) s.titulo = false; if (t.sinMenu) s.menu = false;
+    S.data.bloques[id] = t.nuevo();
+    const pos = tras === 'top' ? 0 : tras ? arr.findIndex((x) => x.id === tras) + 1 : arr.findIndex((x) => x.id === 'contacto');
+    arr.splice(pos < 0 ? arr.length : pos, 0, s);
+    return id;
+  }
   function catalogo(tras) {
-    return [volver('Secciones'), h('h2', {}, 'Agregar sección'), h('div.cat', {}, Object.entries(TIPOS).filter(([, t]) => t.nuevo).map(([tipo, t]) => h('button', { type: 'button', onclick: () => {
-      let i = 1; while (S.data.bloques[tipo + (i > 1 ? i : '')] || S.data.secciones.some((x) => x.id === tipo + (i > 1 ? i : ''))) i++;
-      const id = tipo + (i > 1 ? i : ''), arr = S.data.secciones, s = { id, tipo };
-      if (t.sinTitulo) s.titulo = false; if (t.sinMenu) s.menu = false;
-      S.data.bloques[id] = t.nuevo();
-      const pos = tras === 'top' ? 0 : tras ? arr.findIndex((x) => x.id === tras) + 1 : arr.findIndex((x) => x.id === 'contacto');
-      arr.splice(pos < 0 ? arr.length : pos, 0, s);
-      vista = id; App.cambio(); App.enfocar(id);
-    } }, h('b', {}, t.nombre), h('small', {}, t.desc))))];
+    return [volver('Secciones'), h('h2', {}, 'Agregar sección'), h('div.cat', {}, Object.entries(TIPOS).filter(([, t]) => t.nuevo).map(([tipo, t]) => h('button', { type: 'button', onclick: () => { vista = crear(tipo, tras); App.cambio(); App.enfocar(vista); } }, h('b', {}, t.nombre), h('small', {}, t.desc))))];
+  }
+
+  /* el logo se maneja igual desde Estilo y desde Portada */
+  function logo() {
+    const L = S.data.hero.logo, pon = (k, modo) => (v) => { S.data.hero.logo[k] = v; App.cambio(modo); };
+    if (!L.src) return [btn('Usar mi logo en lugar del nombre', Logo.subir, '.btn--ancho.btn--si', 'foto'), nota('PNG, SVG o JPG. Si trae fondo liso o márgenes vacíos, se los saco solo.')];
+    return [
+      h('div.logo-v', { style: { background: th().bg } }, L.w ? h('i' + (L.color !== 'original' ? '.marca--' + L.color : ''), { role: 'img', ariaLabel: 'Tu logo', style: molde(L) }) : h('img', { src: S.src(L.src), alt: 'Tu logo' })),
+      h('div.fila', {}, btn('Cambiar logo', Logo.subir, '', 'foto'), btn('Volver al nombre', Logo.quitar)),
+      Logo.perdido() && h('div.alerta', {}, h('p', {}, 'Tu logo casi no se distingue del fondo de este diseño.', h('button', { type: 'button', onclick: () => pon('color')('titulos') }, 'Arreglar'))),
+      L.w && opciones('Color del logo', L.color || 'original', [['original', 'El suyo'], ['titulos', 'Como los títulos'], ['acento', 'Principal']], pon('color')),
+      L.w && nota(L.una ? '«Como los títulos» hace que tu logo cambie de color, y de efecto, con cada plantilla.' : 'Tu logo tiene varios colores: con las otras dos opciones queda de uno solo.'),
+      rango('Tamaño', L.ancho, { min: 20, max: 100, u: '%', def: 80 }, pon('ancho', 'pronto')),
+      interruptor('Usarlo también en el menú', L.barra !== false, pon('barra')),
+      nota('Tu nombre escrito se sigue usando en Google, en la pestaña y en los mensajes.')
+    ];
   }
 
   function portada() {
@@ -309,9 +305,7 @@
       lleno && tok('Oscurecer la foto', 'heroVeil', { min: 0, max: 95, u: '%' }),
       grupo('Nombre y logo', true,
         dato('Nombre, primera línea', 'hero.name1'), dato('Segunda línea (opcional)', 'hero.name2'),
-        h('div.ctl', {}, h('span.lbl', {}, 'Logo en lugar del nombre'), h('div.fila', {}, H.logo.src && h('span.mini-foto.mini-foto--logo', {}, h('img', { src: S.src(H.logo.src), alt: '' })), btn(H.logo.src ? 'Cambiar' : 'Subir logo (PNG)', () => subir('logo', (a) => (S.data.hero.logo.src = Lienzo.guardar('logo', a))), '', 'foto'), H.logo.src && btn('Quitar', () => { S.data.hero.logo.src = ''; App.cambio(); }))),
-        H.logo.src && rango('Tamaño del logo', H.logo.ancho, { min: 15, max: 100, u: '%', def: 60 }, (v) => { S.data.hero.logo.ancho = v; App.cambio('pronto'); }),
-        H.logo.src && interruptor('Usarlo también en el menú', H.logo.barra !== false, (v) => { S.data.hero.logo.barra = v; App.cambio(); })),
+        logo()),
       grupo('Video de fondo', !!H.video,
         nota('Un loop corto y sin sonido reemplaza a la foto. MP4 de hasta 15 MB; 10 segundos alcanzan.'),
         h('div.fila', {}, btn(H.video ? 'Cambiar video' : 'Subir video', () => subir('video', (a) => (S.data.hero.video = Lienzo.guardar('video', a)))), H.video && btn('Quitar', () => { S.data.hero.video = ''; App.cambio(); }))),
@@ -333,6 +327,7 @@
       s.tipo === 'cinta' && dato('Texto que se desliza', p + '.texto'),
       t.boton && [dato('Botón: a dónde lleva', p + '.link', { tipo: 'url', ph: 'https://… o #contacto', ayuda: 'Vacío = sin botón.' }), b.link && dato('Botón: texto', p + '.btn')],
       t.archivo && h('div.ctl', {}, h('span.lbl', {}, 'Archivo PDF'), h('div.fila', {}, btn(b.archivo ? 'Cambiar PDF' : 'Subir PDF', async () => { try { const a = await archivo('pdf'); if (a) { S.set(S.data, p + '.archivo', Lienzo.guardar('rider', a)); App.cambio(); } } catch (e) { aviso(e.message); } }), b.archivo && btn('Quitar', () => { S.set(S.data, p + '.archivo', ''); App.cambio(); })), h('small', {}, b.archivo ? 'Cargado. El botón de descarga ya aparece.' : 'Hasta 10 MB.')),
+      (t.opciones || []).map(([k, n, sub]) => interruptor(n, S.get(S.data, p + '.' + k), (v) => { S.set(S.data, p + '.' + k, v); App.cambio(); }, sub)),
       (t.textos || []).map(([k, n]) => dato(n, p + '.' + k)),
       interruptor('Visible en el sitio', !s.oculta, (v) => poner('oculta', !v, false)),
       !t.franja && interruptor('Mostrar el título', s.titulo !== false, (v) => poner('titulo', v, true)),
@@ -343,8 +338,8 @@
   const pSecciones = () => (vista === null ? lista() : vista[0] === '+' ? catalogo(vista.slice(1)) : vista === 'top' ? portada() : detalle(vista));
 
   /* ================= AJUSTES ================= */
-  const EN = { plazasTitle: 'Cities', copyShort: 'Copy short bio', copyFull: 'Copy full bio', zip: 'Download all (.zip)', menu: '[MENU / INFO]', listen: 'LISTEN ↗', soon: 'SOON', dl: '[ DOWNLOAD HD ↓ ]', date: 'Date', place: 'Venue / city', message: 'Message', template: "Hi! I'd like to check availability for {tipo}{fecha}{lugar}. Could you send me your fee and terms? Thanks.", copyEmail: 'Copy email',
-    msg: { noAudio: 'No audio yet', loading: 'Loading audio…', noTrackAudio: 'This track has no audio yet', audioFail: 'Could not load the audio. Tap play to try again.', copied: 'Copied', copiedBtn: 'COPIED ✓', copyFail: 'Could not copy', zipBusy: 'PACKING…', zipFail: 'Could not build the .zip', noLink: 'No link yet', loadFail: 'Could not load the content. Try again in a few minutes.', play: 'Play', volume: 'Volume', on: 'on', in: 'in', subject: 'Booking' } };
+  const EN = { plazasTitle: 'Cities', copyShort: 'Copy short bio', copyFull: 'Copy full bio', zip: 'Download all (.zip)', menu: '[MENU / INFO]', listen: 'LISTEN ↗', soon: 'SOON', dl: '[ DOWNLOAD HD ↓ ]', credito: 'Photo:', matTitle: 'For flyers and screens', matSub: 'Transparent logos, cut-out photos and visuals, ready to use.', matColor: 'Color logo', matBlanco: 'White logo', matNegro: 'Black logo', matPantalla: 'Screen background', matSinFondo: 'Transparent PNG', matDl: 'Download', date: 'Date', place: 'Venue / city', message: 'Message', template: "Hi! I'd like to check availability for {tipo}{fecha}{lugar}. Could you send me your fee and terms? Thanks.", copyEmail: 'Copy email',
+    msg: { noAudio: 'No audio yet', loading: 'Loading audio…', noTrackAudio: 'This track has no audio yet', audioFail: 'Could not load the audio. Tap play to try again.', copied: 'Copied', copiedBtn: 'COPIED ✓', copyFail: 'Could not copy', zipBusy: 'PACKING…', zipFail: 'Could not build the .zip', dlFail: 'Could not download', noLink: 'No link yet', loadFail: 'Could not load the content. Try again in a few minutes.', play: 'Play', volume: 'Volume', on: 'on', in: 'in', subject: 'Booking' } };
   async function idioma(l) {
     if (l === (S.data.meta.lang || 'es')) return;
     const ok = await confirmar(l === 'en' ? '¿Pasar los textos fijos a inglés?' : '¿Pasar los textos fijos a español?', 'Cambia botones, avisos y el formulario de booking. Lo que escribiste vos (bio, títulos, secciones) queda igual y lo traducís a mano.', 'Cambiar');
@@ -353,10 +348,12 @@
     const base = S.DEFAULT.ui, src = l === 'en' ? EN : Object.fromEntries(Object.keys(EN).map((k) => [k, base[k]]));
     S.data.ui = { ...S.data.ui, ...src, msg: { ...src.msg } };
     S.data.contacto.tipos = l === 'en' ? [{ n: 'Club', m: 'a club date' }, { n: 'Festival', m: 'a festival date' }, { n: 'Private', m: 'a private event' }] : [{ n: base.club, m: base.clubText }, { n: base.festival, m: base.festivalText }, { n: base.private, m: base.privateText }];
+    /* las preguntas de fábrica se traducen; las que escribió el usuario quedan */
+    const otra = l === 'en' ? 'es' : 'en'; S.data.contacto.preguntas = S.data.contacto.preguntas.map((q) => { const i = S.PREGUNTAS[otra].findIndex((x) => x.n === q.n && x.e === q.e); return i < 0 ? q : { ...S.PREGUNTAS[l][i] }; });
     S.data.contacto.btnMail = l === 'en' ? 'Send an email' : S.DEFAULT.contacto.btnMail;
     App.cambio();
   }
-  const MSG = { copied: 'Al copiar', copiedBtn: 'Botón al copiar', loading: 'Cargando audio', noAudio: 'Sin audio cargado', noTrackAudio: 'Tema sin audio', audioFail: 'Falla el audio', noLink: 'Link vacío', zipBusy: 'Armando el .zip', zipFail: 'Falla el .zip', copyFail: 'No se pudo copiar', loadFail: 'Falla la página', play: 'Botón play', subject: 'Asunto del mail', on: '«el» (fecha)', in: '«en» (lugar)' };
+  const MSG = { copied: 'Al copiar', copiedBtn: 'Botón al copiar', loading: 'Cargando audio', noAudio: 'Sin audio cargado', noTrackAudio: 'Tema sin audio', audioFail: 'Falla el audio', noLink: 'Link vacío', zipBusy: 'Armando el .zip', zipFail: 'Falla el .zip', dlFail: 'Falla una descarga', copyFail: 'No se pudo copiar', loadFail: 'Falla la página', play: 'Botón play', subject: 'Asunto del mail', on: '«el» (fecha)', in: '«en» (lugar)' };
 
   function pAjustes() {
     const m = S.data.meta, prev = h('div.wa'), pintar = async () => { const img = await App.compartir().catch(() => ''); prev.replaceChildren(img ? h('img', { src: img, alt: '' }) : h('span.wa__x'), h('b', {}, S.data.meta.title), h('small', {}, S.data.meta.desc || App.descripcion()), h('i', {}, (GitHub.url() || 'tu-sitio.github.io').replace(/^https?:\/\//, '').replace(/\/$/, ''))); };
@@ -385,8 +382,8 @@
   ];
 
   /* ================= */
-  const PANELES = { plantillas: ['Plantillas', pPlantillas], estilo: ['Estilo', pEstilo], secciones: ['Secciones', pSecciones], ajustes: ['Ajustes', pAjustes] };
+  const PANELES = { falta: ['Qué le falta a tu press kit', () => Falta.panel()], plantillas: ['Plantillas', pPlantillas], estilo: ['Estilo', pEstilo], secciones: ['Secciones', pSecciones], ajustes: ['Ajustes', pAjustes] };
   window.Paneles = {
-    PANELES, conectar(app) { App = app; S = app.S; }, ver(v) { vista = v ?? null; }, get vista() { return vista; }, dibujar: (k) => PANELES[k][1]().flat(9).filter(Boolean), medirMinis
+    PANELES, crear, conectar(app) { App = app; S = app.S; }, ver(v) { vista = v ?? null; }, get vista() { return vista; }, dibujar: (k) => PANELES[k][1]().flat(9).filter(Boolean), medirMinis
   };
 })();

@@ -13,9 +13,9 @@
 .rv{opacity:1;translate:none}
 
 .ico{display:inline-grid;width:15px;height:15px;flex:none}.ico svg{width:100%;height:100%;display:block}
-.adm-ctl button,.adm-photo button,.adm-sec button,.adm-mas button,.adm-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:30px;min-height:30px;padding:0 8px;border:0;background:none;color:inherit;font:500 12px/1 system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer}
-:is(.adm-ctl,.adm-photo,.adm-sec) button:hover{background:var(--ed);color:var(--ed-on)}
-.adm-ctl,.adm-photo,.adm-sec{background:var(--ed-bg);color:var(--ed-fg);box-shadow:0 0 0 1px var(--ed-l),0 6px 18px #0006;text-shadow:none;-webkit-text-stroke:0}
+.adm-ctl button,.adm-photo button,.adm-sec button,.adm-marca button,.adm-mas button,.adm-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:30px;min-height:30px;padding:0 8px;border:0;background:none;color:inherit;font:500 12px/1 system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer}
+:is(.adm-ctl,.adm-photo,.adm-sec,.adm-marca) button:hover{background:var(--ed);color:var(--ed-on)}
+.adm-ctl,.adm-photo,.adm-sec,.adm-marca{background:var(--ed-bg);color:var(--ed-fg);box-shadow:0 0 0 1px var(--ed-l),0 6px 18px #0006;text-shadow:none;-webkit-text-stroke:0}
 
 /* cada ítem */
 .adm-ctl{position:absolute;top:-16px;right:2px;z-index:12;display:flex;opacity:0;pointer-events:none;transition:opacity .12s}
@@ -26,6 +26,10 @@
 .adm-add{margin-top:14px;min-height:38px;padding:0 14px;border:1px dashed var(--ed)!important;background:color-mix(in srgb,var(--ed) 14%,var(--bg));color:var(--fg)}
 .adm-add:hover{background:var(--ed);color:var(--ed-on)}
 .hero__bar .adm-add,.soc .adm-add{margin:0}.soc .adm-add{justify-self:start;margin-top:12px}
+
+/* nombre o logo de la portada */
+.adm-marca{position:absolute;z-index:13;display:flex;opacity:0;pointer-events:none;transition:opacity .12s}
+.hero:hover>.adm-marca,.hero.is-sel>.adm-marca,.hero:focus-within>.adm-marca{opacity:1;pointer-events:auto}
 
 /* fotos */
 .adm-photo{position:absolute;left:10px;top:10px;z-index:9;display:flex;flex-wrap:wrap;max-width:calc(100% - 20px);opacity:0;transition:opacity .12s}
@@ -48,9 +52,15 @@
 [data-sec]:hover>.adm-mas,.is-sel>.adm-mas{opacity:1}
 .section--franja .adm-sec{top:4px}.section--franja{overflow:visible;min-height:64px}
 .is-foco{outline:3px solid var(--ed);outline-offset:-3px}
-@media(hover:none){.adm-sec{opacity:.94;pointer-events:auto}.adm-ctl button,.adm-photo button,.adm-sec button{min-width:38px;min-height:38px}}
+@media(hover:none){.adm-sec,.adm-marca{opacity:.94;pointer-events:auto}.adm-ctl button,.adm-photo button,.adm-sec button{min-width:38px;min-height:38px}}
+
+.gigs>.is-past{order:1}.gigs{display:grid}
+#app .m__c b:empty{min-width:0}#app .m__c b:empty::before{content:"¿quién la sacó?"}
+.mat .adm-add{align-self:start;margin:0;min-height:120px;white-space:normal}
 
 /* formulario de booking en modo edición */
+.adm-eg{padding:12px;border:1px solid var(--line);color:var(--mut);font:400 16px/1.5 var(--b);text-transform:none;letter-spacing:0}
+.book__q+.adm-add{margin:0 0 16px}
 .adm-seg{flex:1;min-width:0;display:grid;gap:6px;align-content:start;padding:12px 8px;border:1px solid var(--line);font:500 12px var(--m);text-align:center}
 .adm-seg small{color:var(--mut);font-size:10px}
 .adm-msg{min-height:170px;padding:12px;border:1px solid var(--line);font:400 16px/1.5 var(--b);text-transform:none;letter-spacing:0}

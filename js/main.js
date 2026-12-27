@@ -124,7 +124,7 @@
       const yt = o.type === 'youtube';
       M.dataset.r = yt && !o.short ? 'w' : 't';
       c.innerHTML = `<iframe src="${yt ? `https://www.youtube.com/embed/${o.id}?autoplay=1&rel=0&playsinline=1` : `https://www.instagram.com/reel/${o.id}/embed`}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    } else { M.dataset.r = 'w'; c.innerHTML = `<img src="${S.esc(S.src(o.src))}" alt="${S.esc(o.alt)}">`; }
+    } else { M.dataset.r = 'w'; c.innerHTML = `<img src="${S.esc(S.src(o.src))}" alt="${S.esc(o.alt)}">${o.credito ? `<p class="md__t">${S.esc(S.data.ui.credito)} ${S.esc(o.credito)}</p>` : ''}`; }
     $$('.md__p,.md__n', M).forEach((b) => (b.hidden = l.length < 2));
   };
   const openM = (k, i, from) => {
@@ -162,18 +162,28 @@
     const end = new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), 0, 0]);
     return new Blob([...parts, ...cen, end], { type: 'application/zip' });
   };
+  /* ---------- Material para flyers y pantallas ---------- */
+  const TINTA = { blanco: '#ffffff', negro: '#000000', color: '' };
+  const dibujar = async (k) => { const c = k === 'pantalla' ? await S.pantalla() : await S.rotulo(TINTA[k]); return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no()), 'image/png')); };
+  const nombreMat = (k) => `${S.slug(S.data.hero)}-${k === 'pantalla' ? 'pantalla-1920x1080' : 'logo-' + k}.png`;
+  const guardar = (blob, nombre) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nombre }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  const doMat = async (b) => { b.disabled = true; try { guardar(await dibujar(b.dataset.mat), nombreMat(b.dataset.mat)); } catch { toast(MSG('dlFail')); } b.disabled = false; };
   const doZip = async (b) => {
     const o = b.textContent, d = S.data, enc = new TextEncoder();
     b.disabled = true; b.textContent = MSG('zipBusy');
     try {
-      const files = [];
-      for (const [i, p] of d.fotos.items.entries()) {
-        const r = await fetch(S.src(p.src)); if (!r.ok) throw 0;
-        files.push({ n: `fotos/${S.slug(d.hero)}-${i + 1}.jpg`, d: new Uint8Array(await r.arrayBuffer()) });
-      }
-      files.push({ n: 'bio-corta.txt', d: enc.encode(d.fotos.bioCorta) }, { n: 'bio-completa.txt', d: enc.encode(d.bio.paragraphs.join('\n\n')) }, { n: 'contacto.txt', d: enc.encode(d.contacto.email) });
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(zip(files)), download: `${S.slug(d.hero)}-presskit.zip` });
-      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      const files = [], bytes = async (x) => new Uint8Array(await x.arrayBuffer()), m = d.fotos.material;
+      const bajar = async (src) => { const r = await fetch(S.src(src)); if (!r.ok) throw 0; return bytes(r); };
+      for (const [i, p] of d.fotos.items.entries()) files.push({ n: 'fotos/' + S.archivoFoto(i), d: await bajar(p.src) });
+      for (const [k] of S.logos()) files.push({ n: 'logos/' + nombreMat(k), d: await bytes(await dibujar(k)) });
+      if (m.pantalla) files.push({ n: 'pantallas y flyers/' + nombreMat('pantalla'), d: await bytes(await dibujar('pantalla')) });
+      const usados = new Set();
+      for (const [i, p] of m.items.entries()) { let n = S.archivoMaterial(i); if (usados.has(n)) n = `${i + 1}-${n}`; usados.add(n); files.push({ n: 'pantallas y flyers/' + n, d: await bajar(p.src) }); }
+      const creditos = d.fotos.items.map((p, i) => p.credito && `${S.archivoFoto(i)}: ${d.ui.credito} ${p.credito}${p.creditoLink ? ` (${p.creditoLink})` : ''}`).filter(Boolean);
+      if (creditos.length) files.push({ n: 'creditos.txt', d: enc.encode(creditos.join('\r\n')) });
+      const c = d.contacto, contacto = [`${d.hero.name1} ${d.hero.name2}`.trim(), S.wa() && `WhatsApp: +${S.wa()}`, c.email && `${d.ui.email}: ${c.email}`, c.instagram && `Instagram: ${c.instagram}`, location.protocol.startsWith('http') && location.href.split(/[?#]/)[0]].filter(Boolean).join('\r\n');
+      for (const [n, t] of [['bio-corta', d.fotos.bioCorta], ['bio-completa', d.bio.paragraphs.join('\r\n\r\n')], ['contacto', contacto]]) if (t) files.push({ n: n + '.txt', d: enc.encode(t) });
+      guardar(zip(files), `${S.slug(d.hero)}-presskit.zip`);
     } catch { toast(MSG('zipFail')); }
     b.disabled = false; b.textContent = o;
   };
@@ -181,11 +191,24 @@
   /* ---------- Booking ---------- */
   const bk = { t: 0 };
   const tipo = () => S.data.contacto.tipos[bk.t] || { n: '', m: '' };
+  /* Cómo entra cada dato en el mensaje: primero dentro de la frase y, si no hay dónde, como un renglón al final */
+  const FORMAS = {
+    tipo: [(t) => t.m, (t) => `\n${MSG('subject')}: ${t.n}`],
+    fecha: [(x) => ` ${MSG('on')} ${x}`, (x) => `\n${S.data.ui.date}: ${x}`],
+    lugar: [(x) => ` ${MSG('in')} ${x}`, (x) => `\n${S.data.ui.place}: ${x}`]
+  };
+  const formas = (k) => FORMAS[k] || [(x) => `\n${S.data.contacto.preguntas[k].n}: ${x}`];
+  const cambiar = (txt, k, antes, ahora) => {
+    if (antes) for (const f of formas(k)) { const a = f(antes); if (a.trim() && txt.includes(a)) return txt.replace(a, () => (ahora ? f(ahora) : '')); }
+    return ahora ? txt.trimEnd() + formas(k).at(-1)(ahora) : txt;
+  };
   const bkMsg = () => {
-    const d = $('#bk-d').value, p = $('#bk-p').value.trim();
-    const v = { tipo: tipo().m, fecha: d ? (' ' + MSG('on') + ' ') + d.split('-').reverse().join('/') : '', lugar: p ? (' ' + MSG('in') + ' ') + p : '' };
-    if (!bk.edited) $('#bk-m').value = S.data.ui.template.replace(/\{(tipo|fecha|lugar)\}/g, (_, k) => v[k]);
-    bkLinks();
+    const m = $('#bk-m'), a = bk.v || {}, v = { tipo: S.data.contacto.tipos[bk.t] || null, fecha: $('#bk-d').value.split('-').reverse().join('/'), lugar: $('#bk-p').value.trim() };
+    $$('[data-bq]').forEach((i) => (v[i.dataset.bq] = i.value.trim()));
+    const resp = Object.keys(v).filter((k) => !FORMAS[k] && v[k]);
+    if (!bk.edited) m.value = S.data.ui.template.replace(/\{(tipo|fecha|lugar)\}/g, (_, k) => (v[k] ? FORMAS[k][0](v[k]) : '')) + (resp.length ? '\n' + resp.map((k) => formas(k)[0](v[k])).join('') : '');
+    else for (const k of Object.keys(v)) if (v[k] !== a[k]) m.value = cambiar(m.value, k, a[k], v[k]);   // ya escribió algo propio: se cambia solo ese dato
+    bk.v = v; bkLinks();
   };
   const bkLinks = () => {
     const m = encodeURIComponent($('#bk-m').value);
@@ -208,12 +231,13 @@
     else if ((el = q('[data-vid]'))) openM('v', +el.dataset.vid, el);
     else if ((el = q('.m__f'))) openM('p', $$('.m__f').indexOf(el), el);
     else if ((el = q('[data-zip]'))) doZip(el);
+    else if ((el = q('[data-mat]'))) doMat(el);
     else if ((el = q('[data-m]'))) el.dataset.m === 'x' ? closeM() : stepM(el.dataset.m === 'n' ? 1 : -1);
     else if (t === M) closeM();
   });
   document.addEventListener('input', (e) => {
     if (e.target.matches('.qp__v')) { vol = +e.target.value; e.target.style.setProperty('--v', vol + '%'); return setVol(); }
-    if (e.target.id === 'bk-d' || e.target.id === 'bk-p') bkMsg(); else if (e.target.id === 'bk-m') { bk.edited = !!e.target.value.trim(); bkLinks(); }
+    if (e.target.matches('#bk-d,#bk-p,[data-bq]')) bkMsg(); else if (e.target.id === 'bk-m') { bk.edited = !!e.target.value.trim(); bkLinks(); }
   });
   document.addEventListener('keydown', (e) => {
     if (!mo) return e.key === 'Escape' && $('#sheet') && sheet(false);

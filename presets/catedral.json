@@ -1,0 +1,106 @@
+{
+  "name": "Catedral",
+  "desc": "Piedra negra y rojo sangre: tu foto detrás de tres ventanales y letra gótica. Con la música, los vitrales laten.",
+  "theme": {
+    "accent": "#d3162f",
+    "accent2": "#8d8791",
+    "bg": "#0b0a0c",
+    "surface": "#161317",
+    "text": "#ece5d8",
+    "font": "gotica",
+    "fontTitle": "UnifrakturCook",
+    "fontText": "Barlow",
+    "fontUi": "Barlow",
+    "sizeTitle": 1.15,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "width": "1240px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "tagDisplay": "none",
+      "motion": "suave",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "",
+      "tagMid": " · ",
+      "tagClose": "",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": ".06",
+      "photoFilter": "grayscale(1) contrast(1.2) brightness(1.05)",
+      "photoHover": "contrast(1.05)",
+      "titleWeight": "400",
+      "titleCase": "inicial",
+      "titleTrack": "0em",
+      "titleStretch": "1",
+      "glow": "18%",
+      "lineOpacity": "18%",
+      "mutedOpacity": "72%",
+      "space": "1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda",
+      "fondo": "invertido"
+    },
+    "videos": {
+      "v": "destacado"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "acento"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "gigantes",
+      "fondo": "invertido"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "panel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "grande"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  }
+}

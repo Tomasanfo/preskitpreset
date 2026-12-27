@@ -3,7 +3,7 @@
   const { h, icon, aviso, confirmar } = UI, $ = (s) => document.querySelector(s);
   const frame = $('#lienzo'), cuerpo = $('#panel-c');
   const refs = (j) => new Set(j.match(/assets\/[^"\\]+/g) || []);
-  const MIME = { jpg: 'image/jpeg', png: 'image/png', mp4: 'video/mp4', webm: 'video/webm', pdf: 'application/pdf' };
+  const MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', mp4: 'video/mp4', webm: 'video/webm', pdf: 'application/pdf' };
   let S, sha = null, publicado = '', enLinea = new Set(), ocupado = false;
   const subidos = {};   // ruta → sha: si publicar falla a mitad de camino, el reintento no vuelve a subir lo que ya subió
 
@@ -43,6 +43,7 @@
   function marcar() {
     const v = hayCambios();
     $('#pub').disabled = ocupado || !v; $('#disc').disabled = ocupado || !v;
+    Falta.marcar();
     $('#un').disabled = H.i < 1 && !H.t; $('#re').disabled = H.i >= H.a.length - 1;
     if (!ocupado) estado(App.demo ? 'Modo prueba: nada se publica' : v ? 'Cambios sin publicar' : 'Todo publicado', v || App.demo ? 'st--mod' : '');
   }
@@ -65,6 +66,7 @@
       App.abierto = k; document.body.classList.toggle('con-panel', !!k);
       document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === k)));
       if (k === 'secciones') Paneles.ver(vista);
+      if (k === 'estilo') Letras.abrir(vista);
       if (k) App.repintar(true);
       medir();
       if (vista && vista[0] !== '+') App.enfocar(vista);
@@ -136,12 +138,12 @@
 
   /* ---------- Imagen automática para WhatsApp y redes: foto de portada + nombre, 1200 × 630 ---------- */
   const cache = { k: '', url: '' };
-  const claveTarjeta = () => { const d = S.data, t = d.theme, p = d.hero.photo, s = JSON.stringify([p.src, p.x, p.pos, d.hero.name1, d.hero.name2, d.hero.tag, t.bg, t.accent, t.text, t.font, t.fontTitle, ...['titleCase', 'titleWeight', 'photoFilter', 'photoFx'].map((k) => Theme.token(t, k))]); let n = 5381; for (let i = 0; i < s.length; i++) n = (n * 33) ^ s.charCodeAt(i); return (n >>> 0).toString(36); };
+  const claveTarjeta = () => { const d = S.data, t = d.theme, p = d.hero.photo, s = JSON.stringify([p.src, p.x, p.pos, d.hero.name1, d.hero.name2, d.hero.tag, t.bg, t.accent, t.text, t.font, t.fontTitle, ...['titleCase', 'titleWeight', 'photoFilter', 'photoFx'].map((k) => Theme.token(t, k)), ...(d.hero.logo.src ? [d.hero.logo.src, d.hero.logo.color] : [])]); let n = 5381; for (let i = 0; i < s.length; i++) n = (n * 33) ^ s.charCodeAt(i); return (n >>> 0).toString(36); };
   async function tarjeta() {
     const k = claveTarjeta(); if (cache.k === k) return cache.url;
     const d = S.data, t = d.theme, D = App.D, c = D.createElement('canvas'), x = c.getContext('2d'), cs = App.W.getComputedStyle(D.documentElement), W = c.width = 1200, A = c.height = 630;
     const f = cs.getPropertyValue('--font-display'), fb = cs.getPropertyValue('--font-body'), peso = Theme.token(t, 'titleWeight'), caso = Theme.token(t, 'titleCase'), duo = Theme.token(t, 'photoFx') !== 'normal', filtro = Theme.token(t, 'photoFilter');
-    const may = (s) => (caso === 'uppercase' ? s.toUpperCase() : caso === 'lowercase' ? s.toLowerCase() : s), n1 = may(String(d.hero.name1)), n2 = may(String(d.hero.name2));
+    const n1 = Theme.caja(d.hero.name1, caso), n2 = Theme.caja(d.hero.name2, caso);
     await Promise.all([D.fonts.load(`${peso} 100px ${f}`, n1 + n2), D.fonts.load(`500 30px ${fb}`, d.hero.tag)]).catch(() => {});
     x.fillStyle = t.bg; x.fillRect(0, 0, W, A);
     if (d.hero.photo.src) {
@@ -158,8 +160,14 @@
     const tam = Math.min(lineas.length > 1 ? 170 : 250, ...lineas.map((l) => (1080 / medir1(l)) * 100));
     x.textBaseline = 'alphabetic'; let y = A - 60;
     if (d.hero.tag) { x.font = `500 30px ${fb}`; x.fillStyle = t.text; x.fillText(d.hero.tag, 60, y, 1080); y -= 58; }
+    const L = d.hero.logo, dib = L.src && (await S.tenir(L.src, L.color === 'titulos' ? t.text : L.color === 'acento' ? t.accent : '').catch(() => null));
     x.font = `${peso} ${tam}px ${f}`; x.fillStyle = t.text;
-    lineas.reverse().forEach((l) => { x.fillText(l, 60, y); y -= tam * .92; });
+    if (dib) { const e = Math.min(900 / dib.width, 300 / dib.height); x.imageSmoothingQuality = 'high'; x.drawImage(dib, 60, y - dib.height * e + (d.hero.tag ? 6 : 0), dib.width * e, dib.height * e); } else {
+      /* de abajo hacia arriba, con lugar para la cola de la «j» y para los acentos, y sin pasarse de alto */
+      const renglones = (px) => { x.font = `${peso} ${px}px ${f}`; let alto = 0, abajo = null; return lineas.map((l) => { const m = x.measureText(l), baja = m.actualBoundingBoxDescent; alto += abajo ? Math.max(px * .92, abajo.actualBoundingBoxAscent + baja + px * .05) : Math.max(0, baja - 14); abajo = m; return [l, alto, alto + m.actualBoundingBoxAscent]; }); };
+      lineas.reverse(); const total = renglones(tam).pop()[2], hay = y - 96;
+      renglones(total > hay ? tam * hay / total : tam).forEach(([l, sube]) => x.fillText(l, 60, y - sube));
+    }
     x.fillStyle = t.accent; x.fillRect(60, 56, 26, 26);
     cache.k = k; cache.url = c.toDataURL('image/jpeg', .86);
     return cache.url;
@@ -229,7 +237,7 @@
 
   /* ---------- Carga ---------- */
   const lienzo = () => new Promise((ok) => {
-    frame.onload = () => { App.W = frame.contentWindow; App.D = frame.contentDocument; App.S = S = App.W.Site; Lienzo.conectar(App); Paneles.conectar(App); App.D.addEventListener('keydown', teclas(true)); ok(); };
+    frame.onload = () => { App.W = frame.contentWindow; App.D = frame.contentDocument; App.S = S = App.W.Site; Lienzo.conectar(App); Paneles.conectar(App); Falta.conectar(App); Letras.conectar(App); App.D.addEventListener('keydown', teclas(true)); ok(); };
     frame.src = 'lienzo.html';
   });
   async function cargar(conBorrador = true) {
@@ -249,7 +257,7 @@
         if (igual) aviso('Recuperamos tus cambios sin publicar.', 'Descartarlos', descartar);
       } else await Borrador.borrar();
     }
-    marcar(); App.panel(esCelu() ? '' : 'plantillas');
+    marcar(); App.panel(esCelu() ? '' : Falta.basico() ? 'falta' : 'plantillas');
   }
   async function descartar() {
     if (!(await confirmar('¿Descartar los cambios?', 'El panel vuelve a lo último que publicaste.', 'Descartar', true))) return;

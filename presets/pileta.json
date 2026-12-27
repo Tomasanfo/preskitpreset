@@ -1,0 +1,107 @@
+{
+  "name": "Pileta",
+  "desc": "Tarde de sol: tu foto en un salvavidas a rayas, agua con reflejos de atardecer y guardas de venecitas.",
+  "theme": {
+    "accent": "#ff6a4a",
+    "accent2": "#22b8c6",
+    "bg": "#fff3e0",
+    "surface": "#ffe3c2",
+    "text": "#0d3b47",
+    "font": "disco",
+    "fontTitle": "Titan One",
+    "fontText": "Nunito",
+    "fontUi": "Nunito",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "26px",
+      "btnRadius": "99px",
+      "lineWidth": "2px",
+      "width": "1240px",
+      "heroVeil": "45%",
+      "bgPhotoOpacity": "22%",
+      "hero": "dividida",
+      "nav": "flotante",
+      "pattern": "ninguno",
+      "titleFx": "solido",
+      "photoFx": "normal",
+      "align": "izquierda",
+      "btnStyle": "lleno",
+      "tagText": "seccion",
+      "tagDisplay": "none",
+      "motion": "suave",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "tagOpen": "",
+      "tagMid": " · ",
+      "tagClose": "",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "photoFilter": "saturate(1.12) contrast(1.03)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "none",
+      "titleTrack": "-0.01em",
+      "titleStretch": "1",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "82%",
+      "space": "1"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha",
+      "fondo": "segundo"
+    },
+    "videos": {
+      "v": "carrusel"
+    },
+    "fotos": {
+      "v": "grilla",
+      "fondo": "panel"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "acento"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "segundo"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "izquierda",
+      "fondo": "panel"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  }
+}

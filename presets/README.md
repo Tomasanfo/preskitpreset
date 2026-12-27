@@ -6,7 +6,7 @@ Una plantilla cambia **todo el diseño** del sitio de un golpe: colores, tipogra
 presets/
   index.json          ← orden en que aparecen en el panel
   estrobo.json        ← una plantilla = un archivo
-  amanecer.json, cromo.json, plano.json, recortes.json, laser.json, mostaza.json, senal.json, fotocopia.json, arcilla.json
+  amanecer.json, cromo.json, plano.json, recortes.json, laser.json, mostaza.json, senal.json, fotocopia.json, arcilla.json, catedral.json, pileta.json
   horizonte.json
   indie-tech.json     ← es "Cemento"
   progressive.json    ← es "Editorial"
@@ -30,8 +30,8 @@ Los nombres describen cómo se ve cada plantilla, nunca un género musical: cual
 | `desc` | Una línea de descripción. |
 | `theme.accent`, `bg`, `surface`, `text` | Colores en formato `#rrggbb`: principal, fondo, tarjetas y texto. |
 | `theme.accent2` | Color secundario (degradados y brillo). Vacío = igual al principal. |
-| `theme.font` | Clave de tipografía: `original`, `indie`, `melodic`, `berlin`, `acid`, `rave`, `vinilo`, `progressive`, `nocturno`, `warehouse`, `techhouse`, `afro`, `disco`, `trance`, `synthwave`, `dnb` (combinaciones definidas en `FONTS`, `js/theme.js`). |
-| `theme.fontTitle`, `fontText`, `fontUi` | Opcional: cambia solo la letra de títulos, textos o detalles por una de `FACES` (`js/theme.js`), por ejemplo `"Exo 2"`. Algunas, como `Anybody` o `Saira`, se cargan en su versión ancha: es el cuarto dato de su línea en `FACES`. Vacío = la de `theme.font`. |
+| `theme.font` | Clave de tipografía: `original`, `indie`, `melodic`, `berlin`, `acid`, `rave`, `vinilo`, `progressive`, `nocturno`, `warehouse`, `techhouse`, `afro`, `disco`, `trance`, `synthwave`, `dnb`, `cartel`, `revista`, `gotica`, `pixel`, `neon`, `estencil`, `marcador`, `firma` (combinaciones definidas en `FONTS`, `js/theme.js`). |
+| `theme.fontTitle`, `fontText`, `fontUi` | Opcional: cambia solo la letra de títulos, textos o detalles por cualquiera de las listas `TITULOS` y `TEXTOS` (`js/theme.js`), por ejemplo `"Exo 2"`. También sirve otra de Google Fonts, con su nombre exacto. Vacío = la de `theme.font`. |
 | `theme.sizeTitle`, `sizeText` | Escala de títulos (0.5–1.5) y de textos (0.8–1.4). `1` = 100%. |
 | `theme.style` | La forma del sitio. Tablas de abajo. |
 | `diseno` | Opcional: diseño y fondo sugeridos por tipo de sección, ej. `{ "soundcloud": { "v": "tarjetas" }, "fechas": { "v": "lista", "fondo": "panel" } }`. Los diseños de cada tipo están en `js/bloques.js`; los fondos son `panel`, `acento`, `segundo` (el color secundario) e `invertido`. |
@@ -57,7 +57,7 @@ Todos son opcionales. Entre paréntesis, el valor por defecto.
 | `photoFilter` (`grayscale(1) contrast(1.12)`) | Filtro de las fotos | `none`, `saturate(1.2)`, `sepia(.3)` |
 | `photoHover` (`none`) | Filtro de la foto al pasar el mouse | igual que arriba |
 | `titleWeight` (`900`) | Grosor de los títulos | `400`, `700`, `800` |
-| `titleCase` (`uppercase`) | Mayúsculas en títulos | `none`, `lowercase` |
+| `titleCase` (`uppercase`) | Mayúsculas en títulos | `inicial` (solo la primera), `lowercase`, `none` |
 | `titleTrack` (`0em`) | Espaciado extra entre letras de los títulos | `.04em`, `-.02em` |
 | `titleStretch` (`1`) | Estira los títulos a lo alto | `1.3`, `1.6` |
 | `glow` (`20%`) | Brillo del color de acento sobre la foto principal | `0%`, `40%` |
@@ -89,7 +89,7 @@ Los valores van **entre comillas**, también los números (`"noise": ".05"`).
 - **Plantillas** (esta carpeta): cambian colores + tipografía + tamaños + forma + diseño de las secciones.
 
 ## Qué agregar cuando un estilo necesita algo nuevo
-- **Una tipografía suelta**: sumar una línea en `FACES` de `js/theme.js`. **Una combinación**: una línea en `FONTS`, y usar su clave en `theme.font`.
+- **Una tipografía suelta**: sumarla a su grupo en `TITULOS` o `TEXTOS` de `js/theme.js`, como `Nombre:escala:pesos` (la explicación está arriba de esas listas). Los pesos tienen que existir en Google Fonts: con uno que no existe, no carga. **Una combinación**: una línea junto a las otras de `FONTS`, y usar su clave en `theme.font`.
 - **Un ajuste de forma que no existe** (ej. grosor de borde): declarar la variable en el bloque `TOKENS DE ESTILO` de `css/styles.css`, usarla donde corresponda y sumarla a `STYLE` en `js/theme.js`. Después ya se puede usar en cualquier plantilla. Para que el usuario lo vea en el panel, sumarle un control en `pEstilo` (`js/admin/paneles.js`).
 - **Una opción de las de lista**: igual, pero con tipo `opt`: va como atributo `data-…` en `<html>` y su CSS vive en el bloque `VARIANTES` de `css/styles.css`.
 - **Un tipo de sección nuevo**: una entrada en `js/bloques.js` (la explicación está arriba de ese archivo) y su CSS en el bloque `BLOQUES`. El panel lo toma solo.
