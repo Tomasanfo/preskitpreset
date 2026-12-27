@@ -1,0 +1,124 @@
+{
+  "name": "Surco",
+  "desc": "Un vinilo que asoma de su funda: tu foto es la tapa. Con la música, el disco sale y gira.",
+  "theme": {
+    "accent": "#f0812b",
+    "accent2": "#e8b73a",
+    "bg": "#2b1810",
+    "surface": "#3f2519",
+    "text": "#f8ebd2",
+    "font": "original",
+    "fontTitle": "Shrikhand",
+    "fontText": "Outfit",
+    "fontUi": "Outfit",
+    "sizeTitle": 1.05,
+    "sizeText": 1,
+    "style": {
+      "radius": "6px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "sepia(.14) saturate(1.1) contrast(1.05)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "inicial",
+      "titleTrack": "-0.01em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "columnas"
+    },
+    "bio": {
+      "v": "derecha",
+      "fondo": "panel"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "acento"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "segundo"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "panel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Mostaza",
+      "accent": "#c8401f",
+      "accent2": "#2f6f62",
+      "bg": "#f1c453",
+      "surface": "#e6b440",
+      "text": "#2a1710"
+    },
+    {
+      "name": "Azul noche",
+      "accent": "#ff7d5c",
+      "accent2": "#f6c667",
+      "bg": "#132238",
+      "surface": "#1d3050",
+      "text": "#f7ecd9"
+    },
+    {
+      "name": "Crema",
+      "accent": "#d1481f",
+      "accent2": "#1f6a5b",
+      "bg": "#f5ead6",
+      "surface": "#ead9bb",
+      "text": "#2a1710"
+    }
+  ]
+}

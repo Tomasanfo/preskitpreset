@@ -279,6 +279,7 @@
     try {
       await S.load();
       document.title = S.data.meta.title;
+      await Promise.race([window.Theme.hoja(S.data.theme && S.data.theme.preset), new Promise((ok) => setTimeout(ok, 3000))]);   // que no aparezca un instante sin su diseño
       S.mount();
       document.readyState === 'complete' ? preload() : addEventListener('load', preload);
     } catch (e) {

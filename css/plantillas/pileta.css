@@ -1,0 +1,100 @@
+/* ===== PRESET pileta: tarde de sol. La foto flota en un salvavidas a rayas sobre agua con reflejos de atardecer; bordes de venecitas ===== */
+:root[data-preset="pileta"]{
+--hondo:color-mix(in oklab,var(--c-accent2) 44%,var(--c-text));
+--rosa:color-mix(in oklab,var(--c-accent) 55%,#ff8fc4);--oro:color-mix(in oklab,var(--c-accent) 34%,#ffd76a);
+--red-agua:url(agua.svg);
+/* venecitas: 20 px cada una, con junta clara y unas más oscuras y otras más claras, sin que se note la repetición */
+--junta:color-mix(in srgb,var(--c-bg) 80%,transparent);
+--venecitas:linear-gradient(90deg,var(--junta) 2px,#0000 0) 0 0/20px 20px,linear-gradient(var(--junta) 2px,#0000 0) 0 0/20px 20px,
+linear-gradient(90deg,#fff6 20px,#0000 0) 40px 0/100px 40px,linear-gradient(90deg,color-mix(in srgb,var(--c-text) 46%,transparent) 20px,#0000 0) 0 0/140px 20px no-repeat,
+conic-gradient(from 90deg at 20px 20px,#0000 90deg,#0000 0) 0 0/40px 40px,
+linear-gradient(90deg,color-mix(in srgb,var(--c-text) 40%,transparent) 20px,#0000 0) 60px 20px/180px 40px,linear-gradient(90deg,#fff4 20px,#0000 0) 20px 20px/160px 40px,linear-gradient(90deg,color-mix(in srgb,var(--c-text) 24%,transparent) 20px,#0000 0) 100px 0/220px 40px,linear-gradient(var(--c-accent2),var(--c-accent2));
+--rayas:repeating-conic-gradient(from -11.25deg,var(--c-accent) 0 22.5deg,var(--c-bg) 0 45deg);
+.nav a,.nav__st,.dock,.sheet__in a,.lnk,.b,.dl,.seg button,.prof__b,.gig__e{font:700 14.5px var(--b);letter-spacing:0;text-transform:none}
+.nav{border-bottom:0}
+.nav__mark{font-weight:900!important;font-size:16px!important}
+.nav__mark::before{width:20px;height:20px;margin-right:9px;vertical-align:-4px;border-radius:50%!important;background:var(--rayas);-webkit-mask:radial-gradient(closest-side,#0000 42%,#000 46%);mask:radial-gradient(closest-side,#0000 42%,#000 46%)}
+.nav__cta::after,.lnk--cta::after{content:none}
+.nav__cta{padding:9px 20px;border:0;background:var(--ac);color:var(--on-accent)!important}.nav__cta:hover{background:var(--fg);color:var(--bg)!important}
+.nav__i{height:4px;border-radius:9px!important}
+.strip,.hud--loc{font:700 14.5px/1.45 var(--b);letter-spacing:0;text-transform:none}
+.strip{padding:0;border:0;background:none}
+.hero__tag{font-weight:800;letter-spacing:-.01em;line-height:1.14}
+.lnk--cta{min-height:64px;padding:0 38px;border:0;font-size:calc(18px*var(--ts));font-weight:800}
+.lnk--cta:hover{background:var(--c-bg);color:var(--c-text)}
+.lnk--x,.b,.dl,.seg button{border:2px solid var(--fg)}
+.b--go,.seg button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}.b--go:hover{background:var(--ac);border-color:var(--ac);color:var(--on-accent)}
+.qp{align-items:center;gap:4px;padding:7px 14px 7px 7px;border:0;background:var(--c-bg);color:var(--c-text);--mut:color-mix(in srgb,var(--c-text) 80%,var(--c-bg));--accent-dim:color-mix(in srgb,var(--c-text) 34%,transparent)}.qp__m{border:0}.qp__t{font-weight:700}
+/* los botones de play también son salvavidas */
+.qp__p,.trk__p{position:relative;isolation:isolate;border:0;border-radius:50%!important;color:var(--c-text);background:var(--c-bg)}
+:is(.qp__p,.trk__p)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--c-bg) 56%,#0000 59%),var(--rayas);transition:rotate .4s}
+:is(.qp__p,.trk__p):hover{background:var(--c-bg);color:var(--c-text)}:is(.qp__p,.trk__p):hover::after{rotate:45deg}
+.qp__p{width:62px;height:62px;min-height:62px}.trk__p{width:52px;height:52px}
+body.is-play .qp__p,.trk.is-on .trk__p{color:var(--c-text)}
+body.is-play .qp__p::after,body.is-play .trk.is-on .trk__p::after{animation:gira calc(var(--beat)*16) linear infinite}
+/* secciones: vereda clara, agua y atardecer. Las que tienen color llevan su guarda de venecitas arriba */
+.section,.fondo+.section{border-top:0}
+.section{isolation:isolate;padding-block:calc(112px*var(--space))}
+.section::after{content:none}.section::before{content:none}
+.section.fondo::before{content:"";z-index:0;top:0;left:0;right:0;height:42px;background:var(--venecitas)}
+.section.fondo{padding-top:calc(150px*var(--space))}
+.fondo-segundo::after{content:"";z-index:-1;inset:42px 0 0;top:42px;opacity:.3;background:var(--c-bg);-webkit-mask:var(--red-agua) 50% 0/520px;mask:var(--red-agua) 50% 0/520px}
+.section.fondo-acento{background:linear-gradient(var(--c-accent),color-mix(in oklab,var(--c-accent) 48%,#ffc95e))}
+h2{line-height:.96}
+/* andarivel: la soga con boyas que separa los carriles */
+.sh::after{content:"";display:block;width:min(320px,70%);height:12px;margin-top:20px;background:radial-gradient(closest-side,var(--boya,var(--c-accent)) 94%,#0000) 0 0/32px 12px,radial-gradient(closest-side,var(--boya2,var(--c-accent2)) 94%,#0000) 16px 0/32px 12px;border-radius:9px}
+.fondo-acento{--boya:var(--c-bg);--boya2:var(--c-text)}.fondo-segundo{--boya2:var(--c-bg)}
+&[data-alinea="centro"] .sh::after{margin-inline:auto}
+.s-cinta .sh::after{content:none}
+.section__sub{margin:18px 0 42px;font-size:calc(19px*var(--ts));font-weight:600;color:var(--fg)}
+.trk{min-height:84px}.trk__t,.gig__l{font:800 calc(21px*var(--ts))/1.2 var(--b);letter-spacing:-.01em;text-transform:none}
+.trk__n,.trk__m,.trk__sc,.facts dt,.spec dt,.fld span,.cred__h,.subhead,.gig__d,.rider dt,.footer{font:700 14.5px/1.45 var(--b);letter-spacing:0;text-transform:none}
+.deck,.deck button{border-radius:99px!important}
+.prof{padding:40px 36px;border:0;background:var(--c-accent2);color:var(--c-on2)}.prof__x{color:inherit}.prof__b{border:0;padding:14px 24px;background:var(--c-bg);color:var(--c-text)}
+.bio__text .lead{font:800 calc(clamp(25px,3.1vw,42px)*var(--ts))/1.18 var(--b);letter-spacing:-.022em;text-wrap:pretty}
+.ficha,.vid,.m{border:0;padding:0;background:none}
+.ficha__photo{margin:0 0 22px}
+/* las fotos son toallas: rayas arriba y abajo */
+.m__f,.ficha__photo{position:relative;overflow:hidden;border-radius:var(--radius)!important}
+:is(.m__f,.ficha__photo) img{border-radius:0!important}
+:is(.m__f,.ficha__photo)::after{content:"";position:absolute;inset:0;pointer-events:none;--r:var(--c-accent) 0 7px,var(--c-bg) 0 14px,var(--toalla,var(--c-accent2)) 0 21px,var(--c-bg) 0 25px,#0000 0;background:linear-gradient(var(--r)),linear-gradient(0deg,var(--r))}
+.m:nth-child(3n+2) .m__f{--toalla:#ffc95e}.m:nth-child(3n) .m__f{--toalla:var(--c-text)}
+.m__c{z-index:1}
+.video__cover{border:0;border-radius:var(--radius)!important}.ig{background:linear-gradient(200deg,var(--oro),var(--c-accent) 45%,var(--rosa));color:var(--c-on)}.ig u{color:inherit}
+.video__cover::after{right:14px;bottom:14px;width:58px;height:58px;padding:0;display:grid;place-items:center;border:0;border-radius:50%!important;background:var(--c-bg);color:var(--c-text)}
+.fld input,.fld textarea{border:2px solid transparent;background:var(--c-bg);color:var(--c-text);border-radius:18px!important}.fld input:focus,.fld textarea:focus{border-color:var(--c-text)}
+.s-contacto:not(.fondo) :is(.fld input,.fld textarea){border-color:var(--c-text)}
+.soc a{border-inline:0;padding:0 4px;min-height:80px;font:800 calc(24px*var(--ts)) var(--b);letter-spacing:-.01em;text-transform:none}
+.nums b{color:var(--fg)}
+.footer{color:var(--fg)}
+}
+:root[data-preset="pileta"][data-hero="dividida"]{
+.hero{--bg:var(--hondo);--text:var(--c-bg);--fg:var(--c-bg);--mut:color-mix(in srgb,var(--c-bg) 92%,var(--hondo));--line:color-mix(in srgb,var(--c-bg) 60%,transparent);isolation:isolate;
+--cielo:var(--oro) 0,var(--c-accent) 15%,var(--rosa) 27%,color-mix(in oklab,color-mix(in oklab,var(--rosa) 46%,var(--c-accent2)) 52%,#a78bf5) 37%,var(--c-accent2) 47%,color-mix(in oklab,var(--c-accent2) 62%,var(--hondo)) 58%,var(--hondo) 76%;
+color:var(--fg);background:linear-gradient(90deg,color-mix(in srgb,var(--hondo) 72%,transparent),transparent 46%),linear-gradient(228deg,var(--cielo))}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 -620px -620px 0;opacity:.34;background:var(--c-bg);-webkit-mask:var(--red-agua) 0 0/620px;mask:var(--red-agua) 0 0/620px;animation:corriente 70s linear infinite}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:42px;background:var(--venecitas)}
+.hero__in{padding-bottom:68px}
+.hero__photo{border:0;border-radius:50%!important;overflow:visible;animation:flota 7s ease-in-out infinite alternate;filter:drop-shadow(-26px 46px 26px color-mix(in srgb,var(--c-text) 55%,transparent))}
+.hero__photo :is(img,video){border-radius:50%!important}
+.hero__photo::after{inset:-17%;border-radius:50%;opacity:1;
+background:var(--rayas);-webkit-mask:radial-gradient(closest-side,#0000 72.2%,#000 72.8%);mask:radial-gradient(closest-side,#0000 72.2%,#000 72.8%)}
+.hero__photo::before{content:"";display:block;position:absolute;z-index:1;inset:-17%;border-radius:50%;opacity:1;pointer-events:none;
+background:radial-gradient(closest-side,#0000 72%,color-mix(in srgb,var(--c-text) 46%,transparent) 72.4%,#0000 78%,#fff0 80%,#fffb 86%,#fff0 91%,#0000 93%,color-mix(in srgb,var(--c-text) 42%,transparent) 100%)}
+body.is-play .hero__photo::after{animation:gira calc(var(--beat)*32) linear infinite}
+.hero__name{line-height:.9;margin-bottom:26px;text-shadow:0 .035em 0 color-mix(in oklab,var(--c-accent) 88%,#000),0 .07em .16em color-mix(in srgb,var(--c-text) 60%,transparent)}
+.hero .lnk:not(.lnk--cta,.lnk--x){display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:var(--btn-r)!important;background:var(--c-bg);color:var(--c-text)}.hero .lnk:not(.lnk--cta):hover{background:var(--c-text);color:var(--c-bg)}
+.hero__mid,.strip{text-shadow:0 0 3px var(--hondo),0 0 12px var(--hondo)}
+}
+@media(min-width:761px){:root[data-preset="pileta"][data-hero="dividida"]{
+.hero__photo{--lado:min(33vw,58svh);top:calc(50% + 14px - var(--lado)/2)!important;right:calc(4vw + 5.5vh);bottom:auto;width:var(--lado);height:var(--lado)}
+.hero__name{font-size:calc(max(64px,min(clamp(120px,19.8vw,330px)*var(--ds),(64svh - 300px)*var(--tz)))*var(--fit,1))}
+.hero__mid{max-width:36%}
+}}
+@media(max-width:760px){:root[data-preset="pileta"]{.section{padding-block:calc(76px*var(--space))}.section.fondo{padding-top:calc(112px*var(--space))}}
+:root[data-preset="pileta"][data-hero="dividida"]{.hero__photo{width:min(66vw,40svh);height:auto;aspect-ratio:1;margin:46px auto 52px}.hero{background:linear-gradient(192deg,var(--cielo))}.hero__in{padding-bottom:72px}}
+:root[data-preset="pileta"] .strip{padding-inline:16px}
+:root[data-preset="pileta"][data-hero="dividida"] :is(.strip,.hud--loc){color:var(--c-text);text-shadow:none}}
+@keyframes flota{from{transform:translateY(-7px) rotate(-1.5deg)}to{transform:translateY(9px) rotate(2deg)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes corriente{to{transform:translate(-620px,-620px)}}

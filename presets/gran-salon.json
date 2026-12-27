@@ -1,0 +1,124 @@
+{
+  "name": "Gran salón",
+  "desc": "Dorado sobre verde noche, abanicos y escalones: un salón de baile de los años veinte.",
+  "theme": {
+    "accent": "#dcb562",
+    "accent2": "#f3e2b0",
+    "bg": "#0d1714",
+    "surface": "#15241f",
+    "text": "#f7eed6",
+    "font": "original",
+    "fontTitle": "Limelight",
+    "fontText": "Jost",
+    "fontUi": "Jost",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "sepia(.2) contrast(1.08)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "uppercase",
+      "titleTrack": "0em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave",
+      "align": "centro"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "columnas"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "acento"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "panel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Bordó",
+      "accent": "#e0b566",
+      "accent2": "#f6e3b4",
+      "bg": "#2a0a12",
+      "surface": "#3b111b",
+      "text": "#faecd9"
+    },
+    {
+      "name": "Azul",
+      "accent": "#d9c08a",
+      "accent2": "#f4ead0",
+      "bg": "#0b1530",
+      "surface": "#132145",
+      "text": "#f1efe6"
+    },
+    {
+      "name": "Marfil",
+      "accent": "#8a6420",
+      "accent2": "#1d3b33",
+      "bg": "#f5eedd",
+      "surface": "#eadfc6",
+      "text": "#1c1a14"
+    }
+  ]
+}

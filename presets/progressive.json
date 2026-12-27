@@ -34,5 +34,10 @@
       "mutedOpacity": "57%",
       "space": "1"
     }
-  }
+  },
+  "colores": [
+    {"name": "Papel", "accent": "#141414", "accent2": "", "bg": "#f4f2ed", "surface": "#e8e5dd", "text": "#141414"},
+    {"name": "Azul noche", "accent": "#a9c1ff", "accent2": "", "bg": "#0a1020", "surface": "#121a30", "text": "#e8ecf5"},
+    {"name": "Tabaco", "accent": "#f0d9b5", "accent2": "", "bg": "#17110c", "surface": "#221a13", "text": "#f3eadd"}
+  ]
 }

@@ -1,0 +1,84 @@
+/* ===== PRESET estrobo: muro de letras, tinta negra sobre papel rojo y barras de luz que golpean con los BPM del tema ===== */
+:root[data-preset="estrobo"]{
+--corte:cubic-bezier(.1,.9,.2,1);
+/* barras de luz: tres series de anchos distintos que nunca coinciden */
+.section,.ig{--barras:repeating-linear-gradient(90deg,var(--luz) 0 3px,#0000 3px 17px),repeating-linear-gradient(90deg,var(--luz) 0 22px,#0000 22px 131px),repeating-linear-gradient(90deg,var(--luz) 0 64px,#0000 64px 389px)}
+a,button,.trk,.m img,.b,.lnk{transition-duration:0s}
+body{font-weight:500}
+.nav{background:var(--bg);border:0}
+.nav__mark::before{width:12px;height:12px}
+.nav a,.nav__st,.dock,.sheet__in{letter-spacing:.02em;font-weight:700;font-size:13px}
+.nav__cta{border:0;padding:12px 16px}
+.nav__cta:hover{background:var(--fg)}
+
+.hero{background:var(--bg)}
+.strip{font-weight:700;letter-spacing:.02em}
+.hero__tag,.hero__lead{display:table;padding:.22em .5em .28em;background:var(--bg);color:var(--fg)}
+.hero__tag{margin:0;font:700 calc(clamp(19px,1.8vw,26px)*var(--ts))/1.15 var(--b)}
+.hero__lead{font-size:calc(15px*var(--ts));line-height:1.4}
+.qp{border:0;background:var(--bg)}.qp__p{border:0;background:var(--fg);color:var(--bg)}.qp__p:hover{background:var(--ac)}
+.qp__m{border:0}.qp__w{height:24px;image-rendering:pixelated}
+.lnk--cta{border:0;font-weight:800;font-size:calc(17px*var(--ts));letter-spacing:0}
+.hero .lnk:not(.lnk--cta,.lnk--x){display:flex;align-items:center;min-height:58px;padding:0 22px;background:var(--fg);color:var(--bg);font-weight:800;letter-spacing:.02em}
+.hero .lnk:not(.lnk--cta,.lnk--x):hover{background:var(--ac);text-decoration:none}
+
+.section{border-top:0;padding-top:calc(118px*var(--space));--luz:var(--fg)}
+.section::before{content:"";top:0;left:0;right:0;height:34px;background:var(--barras)}
+.section::after{content:none}
+.section__sub{margin:28px 0 44px;font-size:calc(19px*var(--ts));color:var(--fg)}
+.deck{border-width:0;background:var(--s1)}.deck button{border:0}.deck button:hover{background:var(--ac);color:var(--on-accent)}
+.seek::before{height:4px;translate:0 -2px}.seek b{height:4px;translate:0 -2px}
+
+.trk{min-height:88px;padding-inline:12px}
+.trk__t{font:var(--h-weight) calc(clamp(19px,2.5vw,36px)*var(--ts)*min(1,var(--ds)*1.7))/1.02 var(--d);text-transform:var(--h-case);letter-spacing:-.01em}
+.trk__m{color:var(--fg);letter-spacing:.02em;font-size:13px}
+.trk__p{width:52px;height:52px;border:0;background:var(--fg);color:var(--bg)}
+.trk:hover{background:var(--fg);color:var(--bg)}
+.trk:hover :is(.trk__n,.trk__m,.trk__sc){color:var(--bg)}.trk:hover .trk__p{background:var(--bg);color:var(--fg)}
+.trk.is-on{background:var(--ac);color:var(--on-accent)}
+.trk.is-on :is(.trk__n,.trk__m,.trk__sc){color:var(--on-accent)}.trk.is-on .trk__p{background:var(--on-accent);color:var(--ac)}
+.trk__bar b{height:4px;translate:0 -3px;background:currentColor}
+.prof{border:0;background:var(--ac);color:var(--on-accent);padding:36px 28px}
+.prof__t{font-size:calc(clamp(30px,6vw,84px)*min(1,var(--ds)*1.7)*var(--tz))}
+.prof__x{color:inherit}.prof__b{border-color:currentColor;font-weight:700}
+.prof:hover .prof__b{background:var(--on-accent);color:var(--ac)}
+
+.bio__text .lead{font:700 calc(clamp(25px,3.5vw,46px)*var(--ts))/1.08 var(--b);letter-spacing:-.02em;text-wrap:balance}
+.ficha{border:0;padding:0;background:none}
+.facts dt,.spec dt{color:var(--fg);font-weight:700;letter-spacing:.02em}
+.facts>div{display:flex;justify-content:space-between;gap:16px}.facts dd{text-align:right}
+.cred__h{font:var(--h-weight) 17px/1.1 var(--dt);letter-spacing:0;color:var(--fg)}
+.quotes p{font-weight:700;font-size:calc(clamp(26px,4.4vw,60px)*var(--ts));line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.gig__l{font:var(--h-weight) calc(clamp(17px,2.2vw,32px)*var(--ts)*min(1,var(--ds)*1.7))/1.05 var(--d);text-transform:var(--h-case)}.gig__c{color:var(--fg)}
+
+.vid{border:0;padding:0;background:none}.videos{gap:8px}
+.ig{--luz:color-mix(in srgb,var(--fg) 9%,transparent);background:var(--barras) center/200% 100%,var(--s1)}
+.video__cover{border:0}.video__cover::after{right:0;bottom:0;padding:16px 19px;border:0;background:var(--ac);color:var(--on-accent)}
+.rel__s{font-size:min(23px,9.4cqi);line-height:1}
+.mosaic{gap:8px}.m{border:0;padding:0;background:none}
+.dl{margin:0;border:0;background:var(--fg);color:var(--bg)}
+.b{min-height:58px;padding:0 24px;font-weight:700;font-size:14px;letter-spacing:.02em}.direct__m{font-weight:700}.b--go{background:var(--ac);color:var(--on-accent)}.b--go:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)!important}
+.fld span{color:var(--fg);font-weight:700}
+.soc a{min-height:84px;font:var(--h-weight) calc(clamp(17px,2vw,28px)*min(1,var(--ds)*1.7))/1 var(--d);letter-spacing:0;border-left:0;border-right:0}
+.fondo-invertido,.fondo-acento,.fondo-segundo{--duo:var(--bg)}
+
+/* el golpe: solo mientras suena un tema */
+body.is-play .hero__name span{animation:golpe var(--beat) var(--corte) infinite}
+body.is-play .hero__name span+span{animation-name:golpe2}
+body.is-play .hero__name .marca{animation:golpe var(--beat) var(--corte) infinite}
+body.is-play .section::before{animation:barras calc(var(--beat)*4) steps(4,jump-none) infinite}
+body.is-play .nav__mark::before,body.is-play .trk.is-on .trk__p{animation:golpe var(--beat) var(--corte) infinite}
+/* las secciones entran de un corte, como si se abriera una persiana (queda una rendija: tapadas del todo, el navegador no avisa que llegaron a la pantalla) */
+.rv{opacity:1;translate:none!important;clip-path:inset(0 96% 0 0);transition:clip-path .42s steps(7)}.rv.is-in{clip-path:inset(-60px -100vw)}
+
+@media(min-width:761px){.section .sh{display:grid;grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:760px){
+ .section{padding-top:calc(84px*var(--space))}.section::before{height:22px}
+ .trk{min-height:74px;padding-inline:8px}.trk__p{width:46px;height:46px}.trk__t{font-size:calc(17px*var(--ts))}
+ .hero .lnk:not(.lnk--cta,.lnk--x){justify-content:center;min-height:52px}
+ .hero__bar{gap:6px}
+}
+}
+@keyframes golpe{0%{scale:1 1.07}}
+@keyframes golpe2{0%{scale:1 1.07;translate:0 1.4svh}}
+@keyframes barras{to{background-position:51px 0,393px 0,-1167px 0}}

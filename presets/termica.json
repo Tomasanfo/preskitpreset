@@ -1,0 +1,123 @@
+{
+  "name": "Térmica",
+  "desc": "Tu foto vista por una cámara de calor, con mira y escala de temperatura. Todo brilla por dentro.",
+  "theme": {
+    "accent": "#ff8a1f",
+    "accent2": "#d81fa0",
+    "bg": "#0a0420",
+    "surface": "#1b0c3c",
+    "text": "#fff4e2",
+    "font": "original",
+    "fontTitle": "Special Gothic Expanded One",
+    "fontText": "Chakra Petch",
+    "fontUi": "Chakra Petch",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "4px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.02em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave",
+      "photoFx": "termica"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "gigantes",
+      "fondo": "acento"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "rapida",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Hielo",
+      "accent": "#4fd8ff",
+      "accent2": "#5a4bff",
+      "bg": "#050a24",
+      "surface": "#0e1a44",
+      "text": "#eefaff"
+    },
+    {
+      "name": "Ácida",
+      "accent": "#c8ff2e",
+      "accent2": "#12b886",
+      "bg": "#04140f",
+      "surface": "#0b2a20",
+      "text": "#f3ffe6"
+    },
+    {
+      "name": "Roja",
+      "accent": "#ff5a36",
+      "accent2": "#a3123f",
+      "bg": "#120308",
+      "surface": "#2c0a16",
+      "text": "#ffeee6"
+    }
+  ]
+}

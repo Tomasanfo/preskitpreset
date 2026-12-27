@@ -81,8 +81,10 @@
   const LETRAS = { titulos: grupos(TITULOS), textos: grupos(TEXTOS) };
   /* las cursivas y las góticas no se leen todas en mayúsculas */
   const cursiva = (n) => LETRAS.titulos.Cursivas.includes(n) || LETRAS.titulos['Góticas'].includes(n);
-  /* un texto como se ve en los títulos. «inicial» = solo la primera en mayúscula: el CSS la hace con ::first-letter */
-  const caja = (t, c) => { t = String(t); return c === 'uppercase' ? t.toUpperCase() : c === 'lowercase' ? t.toLowerCase() : c === 'inicial' ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t; };
+  /* un texto como se ve en los títulos. «inicial» = solo la primera de cada palabra en mayúscula («DJ TOMI» → «DJ Tomi»); si ya viene mezclado, queda como lo escribieron */
+  const CHICAS = /^(y|e|o|u|a|de|del|la|las|el|los|en|con|the|of|and|in|at|to)$/;
+  const inicial = (t) => (t !== t.toUpperCase() ? t : t.replace(/[\p{L}\p{N}]+/gu, (p, i) => (/^(DJ|MC|VJ|II|III|IV)$/.test(p) || (p.length < 3 && !CHICAS.test(p.toLowerCase())) ? p : i && CHICAS.test(p.toLowerCase()) ? p.toLowerCase() : p[0] + p.slice(1).toLowerCase())));
+  const caja = (t, c) => { t = String(t); return c === 'uppercase' ? t.toUpperCase() : c === 'lowercase' ? t.toLowerCase() : c === 'inicial' ? inicial(t) : t; };
   /* en grande lucen, pero en chico (menú, frase de la bio, nombres de temas) no se leen: ahí va la letra de los textos */
   const soloGrande = (n) => {
     const en = Object.entries(LETRAS.titulos).filter(([, l]) => l.includes(n)).map(([g]) => g);
@@ -127,14 +129,15 @@
     width: ['--ancho', '1280px'],
     heroVeil: ['--velo', '45%'],
     bgPhotoOpacity: ['--bgp-o', '22%'],
-    hero: ['hero', 'dividida', 'opt', ['dividida', 'completa', 'centrada', 'tipografica', 'estirada']],
+    hero: ['hero', 'dividida', 'opt', ['dividida', 'completa', 'centrada', 'tipografica', 'estirada', 'propia']],
     nav: ['nav', 'barra', 'opt', ['barra', 'flotante', 'minima']],
     pattern: ['patron', 'grilla', 'opt', ['grilla', 'puntos', 'lineas', 'diagonal', 'ninguno']],
     titleFx: ['titulo', 'solido', 'opt', ['solido', 'contorno', 'degradado', 'brillo', 'cromo']],
-    photoFx: ['foto', 'normal', 'opt', ['normal', 'duotono', 'trama']],
+    photoFx: ['foto', 'normal', 'opt', ['normal', 'duotono', 'trama', 'termica']],
     align: ['alinea', 'izquierda', 'opt', ['izquierda', 'centro']],
     btnStyle: ['boton', 'lleno', 'opt', ['lleno', 'borde', 'suave']],
     tagText: ['etiqueta', 'fijo', 'opt', ['fijo', 'seccion']],
+    ui: ['ui', 'tecnica', 'opt', ['tecnica', 'llana']],
     motion: ['mov', 'ninguno', 'opt', ['ninguno', 'suave', 'marcado']]
   };
   /* un valor de preset solo entra si es texto/número corto y sin caracteres que rompan el CSS */
@@ -162,6 +165,8 @@
   };
   /* contraste entre dos colores (1 = iguales, 21 = negro sobre blanco) */
   const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  /* k % de un color y el resto del otro */
+  const mezcla = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round((parseInt(a.slice(i, i + 2), 16) * k + parseInt(b.slice(i, i + 2), 16) * (100 - k)) / 100).toString(16).padStart(2, '0')).join('');
   /* texto negro o blanco según la luminancia del acento (el que más contrasta) */
   const on = (h) => (lum(h) > .179 ? '#000000' : '#ffffff');
 
@@ -187,7 +192,8 @@
     if (l.href !== url) l.href = url;
   };
 
-  /* fotos con trama de fotocopia: puntos de tinta negra, más gordos donde la foto es más oscura. El "papel" es el fondo del marco (--duo). */
+  /* filtros para las fotos. termica: cámara de calor (violeta lo oscuro, amarillo lo claro). gel: brillo de gelatina para las letras de Chicle.
+     trama: fotocopia, puntos de tinta negra, más gordos donde la foto es más oscura. El "papel" es el fondo del marco (--duo). */
   const trama = (doc) => {
     if (doc.getElementById('trama')) return;
     const s = doc.createElement('div');
@@ -195,8 +201,33 @@
       <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 .59 .11 0 0"/><feComponentTransfer result="tinta"><feFuncA type="table" tableValues="1 .7 .5 .36 .25 .16 .09 .03 0"/></feComponentTransfer>
       <feFlood x="0" y="0" width="4" height="4" result="p1"/><feFlood x="4" y="4" width="4" height="4" result="p2"/><feMerge x="0" y="0" width="8" height="8"><feMergeNode in="p1"/><feMergeNode in="p2"/></feMerge><feTile/><feGaussianBlur stdDeviation="1.3" result="puntos"/>
       <feComposite in="tinta" in2="puntos" operator="arithmetic" k2="1" k3="1.7" k4="-.95"/><feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.7"/></feComponentTransfer>
+    </filter><filter id="termica" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".34 .52 .14 0 0 .34 .52 .14 0 0 .34 .52 .14 0 0 0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues=".03 .2 .52 .84 .98 1 1 1"/><feFuncG type="table" tableValues=".01 .01 .03 .13 .4 .68 .9 1"/><feFuncB type="table" tableValues=".14 .46 .62 .42 .1 .08 .3 .86"/></feComponentTransfer>
+    </filter><filter id="gel" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feSpecularLighting in="b" surfaceScale="7" specularConstant="1.05" specularExponent="26" lighting-color="#fff" result="luz"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="luz" in2="SourceAlpha" operator="in" result="luz"/>
+      <feFlood flood-color="#000" flood-opacity=".26"/><feComposite in2="b" operator="out"/><feOffset dx="-2" dy="-4"/><feComposite in2="SourceAlpha" operator="in" result="sombra"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sombra"/><feMergeNode in="luz"/></feMerge>
     </filter></svg>`;
     (doc.body || doc.documentElement).append(s.firstChild);
+  };
+
+  /* Plantillas con CSS a medida: css/plantillas/<id>.css. Se baja solo el de la elegida, y va antes de variantes.css para que el panel pueda cambiarle todo.
+     1 = además trae su propia portada (hero: "propia") */
+  const HOJAS = {
+    'minimal-claro': 0, progressive: 0, horizonte: 0, estrobo: 0, cromo: 0, plano: 0, amanecer: 0, recortes: 0, catedral: 0, pileta: 0, surco: 1, casete: 1, entrada: 1, credencial: 1, espejos: 1, 'primera-plana': 1, kiosco: 1, cuaderno: 1, escritorio: 1, fichines: 1, rebobinar: 1, termica: 1, tunel: 1, galpon: 1, mantel: 1, jungla: 1, chicle: 1, 'gran-salon': 1, telon: 1, neon: 1, marquesina: 1, orbita: 1, cordillera: 1, galeria: 1, vidrio: 1
+  };
+  const version = ((document.currentScript || {}).src || '').match(/\?v=\w+/) || [''];
+  const hoja = (id) => {
+    if (!(id in HOJAS)) return Promise.resolve();
+    let l = document.getElementById('pl-' + id);
+    if (!l) {
+      l = Object.assign(document.createElement('link'), { id: 'pl-' + id, rel: 'stylesheet', href: `${window.BASE_PATH || './'}css/plantillas/${id}.css${version[0]}` });
+      l.listo = new Promise((ok) => { l.onload = l.onerror = ok; });
+      const v = document.querySelector('link[href*="variantes.css"]');
+      v ? v.before(l) : document.head.append(l);
+      l.listo.then(() => window.Site && window.Site.data && document.querySelector('.hero') && window.Site.ajustar());
+    }
+    return l.listo;
   };
 
   const apply = (t = {}) => {
@@ -205,6 +236,10 @@
     st.setProperty('--c-accent2', hex(t.accent2) ? t.accent2 : c.accent);
     st.setProperty('--c-on', on(c.accent));
     st.setProperty('--c-on2', on(hex(t.accent2) ? t.accent2 : c.accent));
+    /* el acento para letra chica: si no se lee sobre el fondo, se acerca al color del texto lo justo */
+    const leible = (x) => { for (let k = 100; k > 0; k -= 5) { const m = mezcla(x, c.text, k); if (Math.min(contrast(m, c.bg), contrast(m, c.surface)) >= 4.5) return m; } return c.text; };
+    st.setProperty('--c-act', leible(c.accent));
+    st.setProperty('--c-act2', leible(hex(t.accent2) ? t.accent2 : c.accent));
     const suave = (x) => (contrast(on(x), x) >= 8 ? '78%' : '100%');   // texto secundario sobre un fondo de color: solo se apaga si sobra contraste
     st.setProperty('--mut-acento', suave(c.accent));
     st.setProperty('--mut-segundo', suave(hex(t.accent2) ? t.accent2 : c.accent));
@@ -219,6 +254,7 @@
     st.setProperty('--sch-segundo', esquema(hex(t.accent2) ? t.accent2 : c.accent));
     st.setProperty('--sch-invertido', esquema(c.text));
     root.dataset.preset = typeof t.preset === 'string' ? t.preset : ''; // para el diseño propio de un preset
+    hoja(root.dataset.preset);
     const f = FONTS[t.font] || FONTS.original, ft = face(t.fontTitle), fx = face(t.fontText), fm = face(t.fontUi);
     st.setProperty('--font-display', `"${ft ? ft.name : f[1]}",Impact,sans-serif`);
     root.toggleAttribute('data-solo-grande', soloGrande(ft ? ft.name : f[1]));
@@ -231,17 +267,20 @@
     for (const [k, [v, , kind]] of Object.entries(STYLE)) {
       let val = token(t, k);
       if (k === 'tagOpen') val = val.replace(/0$/, '');   // el cero lo pone el contador del CSS (01 … 09, 10, 11)
-      if (k === 'titleCase') { root.dataset.caja = val; if (val === 'inicial') val = 'lowercase'; }
+      if (k === 'titleCase') { root.dataset.caja = val; if (val === 'inicial') val = 'none'; }   // «inicial» la escribe Site.ajustar
+      if (k === 'hero' && val === 'propia' && !HOJAS[t.preset]) val = 'dividida';
+      if (k === 'mutedOpacity') { let n = parseFloat(val); while (n < 100 && contrast(mezcla(c.text, c.bg, n), c.bg) < 4.5) n++; val = n + '%'; }   // el texto secundario siempre se lee
       if (kind === 'opt') root.dataset[v] = val; else st.setProperty(v, kind === 'str' ? JSON.stringify(val) : val);
     }
-    if (token(t, 'photoFx') === 'trama') trama(document);
+    if (['trama', 'termica'].includes(token(t, 'photoFx')) || t.preset === 'chicle') trama(document);
     link('gf', f[5]); link('gf-t', ft && ft.q); link('gf-x', fx && fx.q); link('gf-m', fm && fm.q);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = c.bg;
   };
 
-  /* Presets: cada plantilla es un archivo presets/<id>.json. La lista y el orden salen de presets/index.json
-     (GitHub Pages no puede listar carpetas, por eso hay que anotar cada id ahí). */
+  /* Presets: cada plantilla es un archivo presets/<id>.json. La lista, el orden y los packs salen de presets/index.json
+     (GitHub Pages no puede listar carpetas, por eso hay que anotar cada id ahí): [{ pack, desc, plantillas: [id…] }…], o ids sueltos. */
+  const indice = (o) => (Array.isArray(o) ? o : []).flatMap((x) => (typeof x === 'string' ? [{ id: x, pack: '', packDesc: '' }] : (x && Array.isArray(x.plantillas) ? x.plantillas : []).map((id) => ({ id, pack: String(x.pack || ''), packDesc: String(x.desc || '') }))));
   const validPreset = (p) => !!(p && typeof p === 'object' && p.name && p.theme && KEYS.every((k) => hex(p.theme[k])) && FONTS[p.theme.font]);
   const loadPresets = async (base = window.BASE_PATH || './') => {
     const bust = '?v=' + Date.now(), opt = { cache: 'no-store' };
@@ -249,13 +288,13 @@
     try {
       const r = await fetch(base + 'presets/index.json' + bust, opt);
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      ids = await r.json();
+      ids = indice(await r.json());
     } catch (e) { console.warn('No se pudo leer presets/index.json:', e); return []; }
-    const all = await Promise.all((Array.isArray(ids) ? ids : []).map(async (id) => {
+    const all = await Promise.all(ids.map(async ({ id, pack, packDesc }) => {
       try {
         const r = await fetch(`${base}presets/${encodeURIComponent(id)}.json${bust}`, opt);
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        return { ...(await r.json()), id };
+        return { ...(await r.json()), id, pack, packDesc };
       } catch (e) { console.warn('Preset no encontrado o ilegible:', id, e); return null; }
     }));
     return all.filter((p) => { const ok = validPreset(p); if (p && !ok) console.warn('Preset inválido (revisá colores #rrggbb y la tipografía):', p.id); return ok; });
@@ -270,5 +309,5 @@
   /* lo que se mezcla en content.json → theme al elegir un preset (no toca "saved" ni la foto de fondo) */
   const presetTheme = (p) => pure({ ...p.theme, preset: p.id });
 
-  window.Theme = { DEF, KEYS, PRESETS, FONTS, FACES, LETRAS, cursiva, caja, soloGrande, SIZES, STYLE, size, token, hex, lum, on, contrast, face, gfUrl, trama, apply, pure, validPreset, loadPresets, presetTheme };
+  window.Theme = { DEF, KEYS, PRESETS, FONTS, FACES, LETRAS, cursiva, caja, soloGrande, SIZES, STYLE, size, token, hex, lum, on, contrast, face, gfUrl, trama, HOJAS, hoja, apply, pure, validPreset, indice, loadPresets, presetTheme };
 })();

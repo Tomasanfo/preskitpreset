@@ -1,0 +1,124 @@
+{
+  "name": "Rebobinar",
+  "desc": "Un televisor viejo que te muestra a pantalla completa, con el color corrido y rayas de videocasete.",
+  "theme": {
+    "accent": "#ffd21f",
+    "accent2": "#ff3557",
+    "bg": "#1a1ad0",
+    "surface": "#1414a8",
+    "text": "#f6f4ff",
+    "font": "original",
+    "fontTitle": "Fugaz One",
+    "fontText": "Outfit",
+    "fontUi": "Space Mono",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "14px",
+      "btnRadius": "10px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "saturate(1.3) contrast(1.08)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "inicial",
+      "titleTrack": "0em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "columnas"
+    },
+    "bio": {
+      "v": "derecha",
+      "fondo": "panel"
+    },
+    "videos": {
+      "v": "destacado"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "acento"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "segundo"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "panel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Negra",
+      "accent": "#ffb21f",
+      "accent2": "#ff3b30",
+      "bg": "#101018",
+      "surface": "#1d1d2a",
+      "text": "#f7f3ea"
+    },
+    {
+      "name": "Verde",
+      "accent": "#f6ff5a",
+      "accent2": "#ff7a3c",
+      "bg": "#0b5a4a",
+      "surface": "#0a493d",
+      "text": "#f3fff6"
+    },
+    {
+      "name": "Rosa",
+      "accent": "#fff3a0",
+      "accent2": "#ff8a2b",
+      "bg": "#a8124f",
+      "surface": "#8b0d40",
+      "text": "#fff0f5"
+    }
+  ]
+}

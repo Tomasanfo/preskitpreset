@@ -74,5 +74,10 @@
     "citas": {
       "v": "grandes"
     }
-  }
+  },
+  "colores": [
+    {"name": "Monte", "accent": "#d9b25c", "accent2": "#8fc08a", "bg": "#10170f", "surface": "#1b2519", "text": "#eef0df"},
+    {"name": "Vino", "accent": "#f08a7a", "accent2": "#f2b879", "bg": "#1a0b10", "surface": "#29131b", "text": "#f6e6e4"},
+    {"name": "Noche", "accent": "#e8c48a", "accent2": "#7fb0c8", "bg": "#0d1518", "surface": "#17242a", "text": "#eef0ea"}
+  ]
 }

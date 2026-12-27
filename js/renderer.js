@@ -303,6 +303,18 @@
     ajustar() {
       /* menú de arriba: si las secciones no entran, primero se juntan y después se pliegan en un botón */
       const R = document.documentElement, nav = document.querySelector('.nav');
+      /* títulos con solo la primera en mayúscula: se escriben así (el CSS no sabe hacerlo). Mientras se está editando uno, no se toca */
+      const caso0 = window.Theme.token(this.data.theme, 'titleCase');
+      document.querySelectorAll('.hero__name [data-path],.sh h2[data-path],.prof__t[data-path]').forEach((e) => {
+        const crudo = String(get(this.data, e.dataset.path) ?? ''), v = caso0 === 'inicial' ? window.Theme.caja(crudo, caso0) : crudo;
+        if (e !== document.activeElement && e.textContent !== v) e.textContent = v;
+      });
+      /* con botones simples, «[MENU / INFO]» se lee «Menu / Info» */
+      const mb = document.querySelector('.nav__m');
+      if (mb && mb !== document.activeElement) { const c = String(this.data.ui.menu ?? ''), v = R.dataset.ui === 'llana' ? window.Theme.caja(c.replace(/^\[\s*|\s*\]$/g, ''), 'inicial') : c; if (mb.textContent !== v) mb.textContent = v; }
+      /* la foto de portada, disponible para el CSS de las plantillas como var(--foto) (Vidrio la usa desenfocada de fondo) */
+      const hero = document.querySelector('.hero'), im = hero && hero.querySelector('.hero__photo img');
+      if (hero) hero.style.setProperty('--foto', im && im.src ? `url("${im.src}")` : 'none');
       delete R.dataset.menu;
       if (nav && innerWidth > 760) for (const m of ['junto', 'plegado']) if (nav.scrollWidth > nav.clientWidth + 1) R.dataset.menu = m;
       /* portada tipográfica: cada línea del nombre se estira hasta ocupar todo el ancho (con un tope de alto) */
@@ -333,7 +345,8 @@
         if (hero && (tipo || estirada)) return;
         const caja = el.parentElement, cs = getComputedStyle(caja);
         el.style.setProperty('--fit', 1); el.classList.add('is-midiendo');
-        const hay = hero ? caja.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) : caja.clientWidth, usa = el.scrollWidth;
+        /* en la portada propia el nombre se mide contra su propio lugar en la grilla */
+        const hay = !hero ? caja.clientWidth : R.dataset.hero === 'propia' ? el.clientWidth : caja.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), usa = el.scrollWidth;
         el.classList.remove('is-midiendo');
         if (hay > 0 && usa > hay + 1) el.style.setProperty('--fit', Math.max(.2, (hay / usa) * .99).toFixed(3));
         /* títulos estirados a lo alto: el estirado no ocupa lugar, así que se le reserva con un margen */
@@ -439,7 +452,7 @@
         ? `<h1 class="hero__name hero__name--logo" style="--logo:${num(logo.ancho, 60)}%">${dibujo()}</h1>`
         : `<h1 class="hero__name">${T('hero.name1')} ${ed || d.hero.name2 ? T('hero.name2') : ''}</h1>`;
       const extras = list('hero.botones', 'hero__btns', 'div', (x, i) => (ed || x.link ? `<a data-item data-i="${i}" class="lnk lnk--x" href="${esc(href(x.link))}"${ext(x.link)}><span data-path="hero.botones.${i}.texto">${esc(x.texto)}</span></a>` : ''), { texto: 'Mi botón', link: '' });
-      const hero = `<header class="hero${d.hero.photo.src || video ? '' : ' hero--sinfoto'}" id="top" data-sec="top">${fotoHero}
+      const hero = `<header class="hero${d.hero.photo.src || video ? '' : ' hero--sinfoto'}" id="top" data-sec="top"><div class="deco" aria-hidden="true"><i></i><i></i><i></i></div>${fotoHero}
         <div class="hero__in">${ver.strip ? `<p class="strip">${T('ui.strip')}${T('ui.loc', 'span', 'hud hud--loc')}</p>` : '<span></span>'}
         <div class="hero__mid">${ver.tag ? T('hero.tag', 'p', 'hero__tag') : ''}${ver.lead ? T('hero.lead', 'p', 'hero__lead') : ''}</div>
         ${h1}

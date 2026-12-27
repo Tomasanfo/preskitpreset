@@ -1,0 +1,58 @@
+/* ===== PRESET entrada ("Entrada"): Tu portada es una entrada de papel, con su talón para cortar y código de barras. ===== */
+:root[data-preset="entrada"]{
+--barras:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100' preserveAspectRatio='none'%3E%3Crect y='0.0' width='40' height='1'/%3E%3Crect y='2.4' width='40' height='1'/%3E%3Crect y='5.6' width='40' height='2.4'/%3E%3Crect y='9.4' width='40' height='1'/%3E%3Crect y='11.4' width='40' height='1'/%3E%3Crect y='13.4' width='40' height='2.4'/%3E%3Crect y='18.0' width='40' height='1.6'/%3E%3Crect y='20.6' width='40' height='1'/%3E%3Crect y='23.8' width='40' height='3.4'/%3E%3Crect y='28.6' width='40' height='1.6'/%3E%3Crect y='31.2' width='40' height='1'/%3E%3Crect y='33.6' width='40' height='1'/%3E%3Crect y='35.6' width='40' height='1.6'/%3E%3Crect y='38.6' width='40' height='1'/%3E%3Crect y='40.6' width='40' height='1.6'/%3E%3Crect y='43.6' width='40' height='1.6'/%3E%3Crect y='46.2' width='40' height='3.4'/%3E%3Crect y='51.0' width='40' height='2.4'/%3E%3Crect y='55.6' width='40' height='1'/%3E%3Crect y='57.6' width='40' height='1'/%3E%3Crect y='60.0' width='40' height='1.6'/%3E%3Crect y='62.6' width='40' height='3.4'/%3E%3Crect y='67.4' width='40' height='1'/%3E%3Crect y='69.8' width='40' height='3.4'/%3E%3Crect y='75.4' width='40' height='1.6'/%3E%3Crect y='79.2' width='40' height='1'/%3E%3Crect y='81.6' width='40' height='2.4'/%3E%3Crect y='86.2' width='40' height='1.6'/%3E%3Crect y='89.2' width='40' height='2.4'/%3E%3Crect y='92.6' width='40' height='1'/%3E%3Crect y='95.0' width='40' height='1.6'/%3E%3Crect y='97.6' width='40' height='1'/%3E%3Crect y='99.6' width='40' height='2.4'/%3E%3C/svg%3E");
+
+--papel:var(--c-text);--tinta:color-mix(in oklab,var(--c-bg) 78%,#000);
+--cortes:radial-gradient(circle at 0 50%,#0000 0 7px,#000 7.5px) 0 0/51% 22px repeat-y,radial-gradient(circle at 100% 50%,#0000 0 7px,#000 7.5px) 100% 0/51% 22px repeat-y;
+.nav{border-bottom:0}
+.nav__mark::before{width:24px;height:15px;margin-right:9px;vertical-align:-2px;background:radial-gradient(circle at 0 50%,#0000 0 3.4px,var(--ac) 3.9px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 0 3.4px,var(--ac) 3.9px) 100% 0/51% 100% no-repeat}
+.qp{border:0;background:color-mix(in srgb,var(--c-text) 12%,transparent)}.qp__p{background:var(--c-text);color:var(--c-bg)}
+.trk__p{border:2px solid var(--fg)}.trk__p:hover,.trk.is-on .trk__p{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+/* separadores: la línea de puntos para cortar */
+.section,.fondo+.section{border-top:0}
+.section::before{content:"";position:absolute;inset:-4px 0 auto;height:8px;z-index:1;background:radial-gradient(circle,var(--c-text) 0 2.6px,#0000 3px) 50% 0/18px 8px repeat-x}
+h2{line-height:.92}
+.trk__n{font:400 20px/1 var(--d);color:var(--ac2-t)}.fondo .trk__n{color:inherit}
+.tracks,.trk{border-style:dashed;border-width:0 0 2px;border-color:color-mix(in srgb,var(--fg) 34%,transparent)}
+/* cada fecha y el perfil son entradas */
+.gigs{display:grid;gap:12px;border:0}
+.v-lista .gig{padding:16px 30px;min-height:96px}
+.gig,.prof,.prof:hover{border:0;border-radius:0!important;background:var(--papel);color:var(--tinta);--fg:var(--tinta);--mut:color-mix(in srgb,var(--tinta) 78%,var(--papel));--bg:var(--papel);-webkit-mask:var(--cortes);mask:var(--cortes)}
+.gig__e{border:2px solid currentColor;color:var(--tinta)}.gig .b--go{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on)}
+.prof{padding:34px 40px}.prof__x{color:inherit}
+.gig.is-past{opacity:.62}
+.m__f,.ficha__photo,.rel__f{border:8px solid var(--papel)}.ficha__photo img{margin:0}
+.fld input,.fld textarea{border:0;background:var(--papel);color:var(--tinta)}
+.lnk--x,.b,.dl,.seg button{border-width:2px;border-color:color-mix(in srgb,var(--fg) 60%,transparent)}
+.nums b{color:var(--ac2-t)}.fondo .nums b{color:var(--fg)}
+.soc a{font:400 calc(24px*var(--ts)) var(--d)}
+}
+:root[data-preset="entrada"][data-hero="propia"]{
+--w:min(94vw,1320px,150svh);--h:max(300px,min(54svh,var(--w)*.42));--talon:calc(var(--w)*.17);--fw:calc(var(--h)*.82);
+.hero{grid-template:"t" auto "b" auto/minmax(0,1fr);row-gap:34px;justify-items:center;background:radial-gradient(90% 80% at 50% 30%,color-mix(in oklab,var(--c-bg) 78%,#fff) ,var(--c-bg) 60%,color-mix(in oklab,var(--c-bg) 86%,#000))}
+.hero::before{content:"";grid-area:t;align-self:start;width:var(--w);height:var(--h);filter:drop-shadow(0 1px 0 #0003);background:linear-gradient(90deg,#0000 calc(100% - var(--talon)),color-mix(in srgb,var(--c-accent2) 100%,transparent) 0),repeating-linear-gradient(135deg,#0000 0 9px,color-mix(in srgb,var(--c-bg) 6%,transparent) 9px 10px),var(--papel);
+-webkit-mask:radial-gradient(circle at calc(100% - var(--talon)) 0,#0000 0 17px,#000 17.6px) 0 0/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--talon)) 100%,#0000 0 17px,#000 17.6px) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at calc(100% - var(--talon)) 0,#0000 0 17px,#000 17.6px) 0 0/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--talon)) 100%,#0000 0 17px,#000 17.6px) 0 100%/100% 51% no-repeat}
+.hero__photo,.hero__name,.hero__mid,.strip,.deco i{grid-area:t;place-self:start}
+.hero__photo{z-index:1;width:calc(var(--fw) - 20px);height:calc(var(--h) - 28px);margin:14px 0 0 calc((100% - var(--w))/2 + 14px)}
+.hero__name{--fg:var(--tinta);color:var(--tinta);width:calc(var(--w) - var(--fw) - var(--talon) - 64px);margin:calc(var(--h)*.09) 0 0 calc((100% - var(--w))/2 + var(--fw) + 26px);line-height:.92;font-size:calc((var(--h) - 190px)*.66*var(--ds)*var(--tz)*var(--fit,1)*1.22)}
+.hero__name--logo{--alto:calc(var(--h)*.42)}
+.hero__mid{align-self:start;width:calc(var(--w) - var(--fw) - var(--talon) - 64px);height:calc(var(--h)*.91);margin:0 0 0 calc((100% - var(--w))/2 + var(--fw) + 26px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--tinta);--mut:color-mix(in srgb,var(--tinta) 80%,var(--papel));pointer-events:none}
+.hero__mid>*{pointer-events:auto;max-width:50ch}.hero__tag{padding-top:12px;border-top:3px solid var(--tinta);max-width:none}
+.deco{display:contents}
+.deco i:first-child{z-index:2;width:0;height:calc(var(--h) - 40px);margin:20px 0 0 calc((100% + var(--w))/2 - var(--talon) - 2px);border-left:4px dotted var(--c-bg)}
+.deco i:nth-child(2){z-index:2;width:calc(var(--talon)*.36);height:calc(var(--h) - 64px);margin:32px 0 0 calc((100% + var(--w))/2 - var(--talon)*.5);background:var(--tinta);-webkit-mask:var(--barras) 0 0/100% 100%;mask:var(--barras) 0 0/100% 100%}
+.deco i:last-child{display:none}
+.strip{writing-mode:vertical-rl;rotate:180deg;height:calc(var(--h) - 64px);width:calc(var(--talon)*.3);margin:32px 0 0 calc((100% + var(--w))/2 - var(--talon)*.86);color:var(--tinta);font-weight:700;overflow:hidden}.strip .hud--loc{color:var(--tinta);font-weight:500}
+.hero__bar{grid-area:b;width:var(--w);justify-content:flex-start}.qp{flex:0 1 420px}
+}
+@media(max-width:760px){:root[data-preset="entrada"][data-hero="propia"]{
+--w:calc(100vw - 32px);--ph:min(78vw,36svh);
+.hero{grid-template:"f" auto "n" auto "m" auto "s" auto "b" auto/minmax(0,1fr);row-gap:0}
+.hero::before{grid-area:1/1/5/2;height:auto;align-self:stretch;background:repeating-linear-gradient(135deg,#0000 0 9px,color-mix(in srgb,var(--c-bg) 6%,transparent) 9px 10px),var(--papel);--corte:calc(100% - 78px);-webkit-mask:radial-gradient(circle at 0 var(--corte),#0000 0 13px,#000 13.6px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--corte),#0000 0 13px,#000 13.6px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 var(--corte),#0000 0 13px,#000 13.6px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--corte),#0000 0 13px,#000 13.6px) 100% 0/51% 100% no-repeat}
+.hero__photo{grid-area:f;width:calc(100% - 24px);height:var(--ph);margin:12px}
+.hero__name{grid-area:n;width:calc(100% - 32px);margin:6px 16px 12px;font-size:calc(27vw*var(--ds)*var(--tz)*var(--fit,1))}
+.hero__mid{grid-area:m;width:calc(100% - 32px);height:auto;margin:0 16px 14px}
+.strip{grid-area:s;writing-mode:horizontal-tb;rotate:none;width:calc(100% - 32px);height:78px;margin:0 16px;padding:18px 0 0;border-top:3px dotted var(--c-bg)}
+.deco i:first-child,.deco i:nth-child(2){display:none}
+.hero__bar{grid-area:b;margin-top:18px}.qp{flex:none}
+}:root[data-preset="entrada"] .v-lista .gig{padding:14px 22px}}

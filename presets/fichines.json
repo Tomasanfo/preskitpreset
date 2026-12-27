@@ -1,0 +1,122 @@
+{
+  "name": "Fichines",
+  "desc": "Un videojuego de los ochenta: elegí tu personaje, que sos vos. Bichitos, corazones y bloques.",
+  "theme": {
+    "accent": "#ffe22e",
+    "accent2": "#ff3d8b",
+    "bg": "#0d0a2b",
+    "surface": "#1d1850",
+    "text": "#f3f1ff",
+    "font": "original",
+    "fontTitle": "Press Start 2P",
+    "fontText": "Space Grotesk",
+    "fontUi": "Space Grotesk",
+    "sizeTitle": 0.95,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "contrast(1.1) saturate(1.25)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.03em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "segundo"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "panel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Verde",
+      "accent": "#b6ff3a",
+      "accent2": "#29b36b",
+      "bg": "#0a1f14",
+      "surface": "#123322",
+      "text": "#eaffef"
+    },
+    {
+      "name": "Celeste",
+      "accent": "#ffffff",
+      "accent2": "#ff7a5c",
+      "bg": "#1640b8",
+      "surface": "#123599",
+      "text": "#f0f5ff"
+    },
+    {
+      "name": "Violeta",
+      "accent": "#5cf2ff",
+      "accent2": "#b07cff",
+      "bg": "#1b0b36",
+      "surface": "#2d1656",
+      "text": "#f7efff"
+    }
+  ]
+}

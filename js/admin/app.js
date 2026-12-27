@@ -86,18 +86,16 @@
       e.classList.add('is-foco'); setTimeout(() => e.classList.remove('is-foco'), 1100);
     },
 
-    /* ---------- Plantillas: todo .json de /presets aparece solo (menos index.json y los que empiezan con "_"). index.json define el orden ---------- */
+    /* ---------- Plantillas: todo .json de /presets aparece solo (menos index.json y los que empiezan con "_"). index.json define los packs y el orden ---------- */
     async plantillas() {
       const local = async () => ({ list: await Theme.loadPresets('../'), bad: [] });
       if (App.demo) return local();
       try {
         const files = (await GitHub.list('presets')).map((f) => f.name).filter((n) => n.endsWith('.json') && n !== 'index.json' && !n.startsWith('_'));
-        const leer = async (n) => JSON.parse((await GitHub.text('presets/' + encodeURIComponent(n))).text);
-        let orden = []; try { const o = await leer('index.json'); if (Array.isArray(o)) orden = o; } catch (e) { console.warn(e); }
-        const pos = (n) => { const i = orden.indexOf(n.slice(0, -5)); return i < 0 ? orden.length : i; }, bad = [];
-        files.sort((a, b) => pos(a) - pos(b) || a.localeCompare(b));
-        const list = await Promise.all(files.map(async (n) => { try { const p = { ...(await leer(n)), id: n.slice(0, -5) }; if (Theme.validPreset(p)) return p; } catch (e) { console.warn(n, e); } bad.push(n); return null; }));
-        return { list: list.filter(Boolean), bad };
+        /* las que ya están publicadas se leen del sitio, que es más rápido; las recién subidas, de GitHub */
+        const list = await Theme.loadPresets('../'), bad = [], hay = new Set(list.map((p) => p.id));
+        const extra = await Promise.all(files.filter((n) => !hay.has(n.slice(0, -5))).sort().map(async (n) => { try { const p = { ...JSON.parse((await GitHub.text('presets/' + encodeURIComponent(n))).text), id: n.slice(0, -5), pack: '', packDesc: '' }; if (Theme.validPreset(p)) return p; } catch (e) { console.warn(n, e); } bad.push(n); return null; }));
+        return { list: [...list, ...extra.filter(Boolean)], bad };
       } catch (e) { console.warn(e); return local(); }
     },
 
@@ -142,7 +140,7 @@
   async function tarjeta() {
     const k = claveTarjeta(); if (cache.k === k) return cache.url;
     const d = S.data, t = d.theme, D = App.D, c = D.createElement('canvas'), x = c.getContext('2d'), cs = App.W.getComputedStyle(D.documentElement), W = c.width = 1200, A = c.height = 630;
-    const f = cs.getPropertyValue('--font-display'), fb = cs.getPropertyValue('--font-body'), peso = Theme.token(t, 'titleWeight'), caso = Theme.token(t, 'titleCase'), duo = Theme.token(t, 'photoFx') !== 'normal', filtro = Theme.token(t, 'photoFilter');
+    const f = cs.getPropertyValue('--font-display'), fb = cs.getPropertyValue('--font-body'), peso = Theme.token(t, 'titleWeight'), caso = Theme.token(t, 'titleCase'), fx = Theme.token(t, 'photoFx'), duo = fx === 'duotono' || fx === 'trama', filtro = fx === 'termica' ? 'url(#termica)' : Theme.token(t, 'photoFilter');
     const n1 = Theme.caja(d.hero.name1, caso), n2 = Theme.caja(d.hero.name2, caso);
     await Promise.all([D.fonts.load(`${peso} 100px ${f}`, n1 + n2), D.fonts.load(`500 30px ${fb}`, d.hero.tag)]).catch(() => {});
     x.fillStyle = t.bg; x.fillRect(0, 0, W, A);

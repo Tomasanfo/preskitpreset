@@ -103,5 +103,10 @@
       "v": "normal",
       "fondo": "acento"
     }
-  }
+  },
+  "colores": [
+    {"name": "Limón", "accent": "#f2a900", "accent2": "#1a9fd0", "bg": "#fffbe6", "surface": "#fff0b8", "text": "#0c3350"},
+    {"name": "Rosa", "accent": "#ff5d9e", "accent2": "#36aee2", "bg": "#fff0f5", "surface": "#ffdce8", "text": "#2a1650"},
+    {"name": "Mandarina", "accent": "#ff7d1f", "accent2": "#27ad84", "bg": "#fff6e2", "surface": "#ffe8c0", "text": "#0d3a30"}
+  ]
 }

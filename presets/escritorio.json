@@ -1,0 +1,121 @@
+{
+  "name": "Escritorio",
+  "desc": "Una compu de los noventa: cada parte de tu página es una ventana, con su barra y sus botones.",
+  "theme": {
+    "accent": "#1b1f9e",
+    "accent2": "#0b8a87",
+    "bg": "#c8c5bd",
+    "surface": "#dedbd3",
+    "text": "#111111",
+    "font": "original",
+    "fontTitle": "Pixelify Sans",
+    "fontText": "Work Sans",
+    "fontUi": "Work Sans",
+    "sizeTitle": 1.05,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "600",
+      "titleCase": "inicial",
+      "titleTrack": "0em",
+      "glow": "0%",
+      "lineOpacity": "26%",
+      "mutedOpacity": "80%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "panel"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Uva",
+      "accent": "#5b1a8c",
+      "accent2": "#e8679f",
+      "bg": "#d6cfe0",
+      "surface": "#e9e3f0",
+      "text": "#160b1f"
+    },
+    {
+      "name": "Lima",
+      "accent": "#0d5b3a",
+      "accent2": "#9bd13c",
+      "bg": "#d3d2c4",
+      "surface": "#e6e5da",
+      "text": "#10160f"
+    },
+    {
+      "name": "Atardecer",
+      "accent": "#b3261e",
+      "accent2": "#f2a65a",
+      "bg": "#e0d3c4",
+      "surface": "#efe5d9",
+      "text": "#1c100b"
+    }
+  ]
+}

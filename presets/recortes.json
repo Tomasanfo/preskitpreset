@@ -107,5 +107,10 @@
       "v": "normal",
       "fondo": "invertido"
     }
-  }
+  },
+  "colores": [
+    {"name": "Menta", "accent": "#d81f5f", "accent2": "#ffd23f", "bg": "#8fd9c4", "surface": "#c4efe2", "text": "#0e2b27"},
+    {"name": "Sol", "accent": "#1f4fd8", "accent2": "#ff8fb5", "bg": "#ffd24a", "surface": "#ffe48a", "text": "#1d1503"},
+    {"name": "Cielo", "accent": "#d93a00", "accent2": "#ffe04a", "bg": "#a9d4ff", "surface": "#d3e9ff", "text": "#0b1c38"}
+  ]
 }

@@ -71,5 +71,10 @@
     "fechas": {
       "v": "tarjetas"
     }
-  }
+  },
+  "colores": [
+    {"name": "Fuego", "accent": "#ff5a4a", "accent2": "#ffb03a", "bg": "#120406", "surface": "#220a0d", "text": "#fff0ec"},
+    {"name": "Verde", "accent": "#5cff8a", "accent2": "#d8ff3e", "bg": "#03100a", "surface": "#0a2015", "text": "#ecfff2"},
+    {"name": "Violeta", "accent": "#c08bff", "accent2": "#6f8cff", "bg": "#0a0620", "surface": "#170f38", "text": "#f2edff"}
+  ]
 }

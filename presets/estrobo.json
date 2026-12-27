@@ -97,5 +97,10 @@
       "v": "rapida",
       "fondo": "acento"
     }
-  }
+  },
+  "colores": [
+    {"name": "Azul eléctrico", "accent": "#3d5cff", "accent2": "#ffffff", "bg": "#050507", "surface": "#14151c", "text": "#ffffff"},
+    {"name": "Verde", "accent": "#38ff5a", "accent2": "#ffffff", "bg": "#040604", "surface": "#121812", "text": "#ffffff"},
+    {"name": "Blanco", "accent": "#e01e00", "accent2": "#0a0a0a", "bg": "#f4f4f2", "surface": "#e3e3df", "text": "#0a0a0a"}
+  ]
 }

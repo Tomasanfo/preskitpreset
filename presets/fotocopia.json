@@ -78,5 +78,10 @@
     "numeros": {
       "v": "gigantes"
     }
-  }
+  },
+  "colores": [
+    {"name": "Amarillo", "accent": "#0d0d0d", "accent2": "#d00f28", "bg": "#ffe600", "surface": "#fff06b", "text": "#0d0d0d"},
+    {"name": "Verde", "accent": "#0d0d0d", "accent2": "#a8007f", "bg": "#6bf08a", "surface": "#9df7b1", "text": "#0d0d0d"},
+    {"name": "Naranja", "accent": "#0d0d0d", "accent2": "#1a1fc4", "bg": "#ff9248", "surface": "#ffb27d", "text": "#0d0d0d"}
+  ]
 }

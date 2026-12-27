@@ -89,5 +89,10 @@
     "texto": {
       "v": "derecha"
     }
-  }
+  },
+  "colores": [
+    {"name": "Verde", "accent": "#ffffff", "accent2": "#ffd84d", "bg": "#0c5a45", "surface": "#116a52", "text": "#ffffff"},
+    {"name": "Negro", "accent": "#f2f5f8", "accent2": "#ff6a3d", "bg": "#0d1014", "surface": "#161b22", "text": "#f2f5f8"},
+    {"name": "Bordó", "accent": "#ffffff", "accent2": "#ffc6a8", "bg": "#7a1230", "surface": "#8c1a3b", "text": "#ffffff"}
+  ]
 }

@@ -74,5 +74,10 @@
     "citas": {
       "v": "tarjetas"
     }
-  }
+  },
+  "colores": [
+    {"name": "Terracota", "accent": "#5a1030", "accent2": "#16424a", "bg": "#ea8f62", "surface": "#f2a983", "text": "#2a0f06"},
+    {"name": "Menta", "accent": "#9c1c16", "accent2": "#1f4f8a", "bg": "#9fd3b8", "surface": "#bbe3cd", "text": "#0c2a20"},
+    {"name": "Celeste", "accent": "#8a1240", "accent2": "#5a2c8f", "bg": "#9cc9e8", "surface": "#bbdcf2", "text": "#0b2136"}
+  ]
 }

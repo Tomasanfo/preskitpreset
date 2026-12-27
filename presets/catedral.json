@@ -102,5 +102,10 @@
       "v": "normal",
       "fondo": "acento"
     }
-  }
+  },
+  "colores": [
+    {"name": "Violeta", "accent": "#7f4dff", "accent2": "#8d8791", "bg": "#0a090d", "surface": "#15131a", "text": "#e9e5f0"},
+    {"name": "Dorado", "accent": "#c99a3a", "accent2": "#8d8791", "bg": "#0c0a07", "surface": "#17140e", "text": "#efe6d2"},
+    {"name": "Hielo", "accent": "#6fb6d6", "accent2": "#8a929a", "bg": "#090b0d", "surface": "#12161a", "text": "#e6edf0"}
+  ]
 }

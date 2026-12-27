@@ -48,5 +48,10 @@
       "tagText": "seccion",
       "motion": "suave"
     }
-  }
+  },
+  "colores": [
+    {"name": "Violeta", "accent": "#b79bff", "accent2": "", "bg": "#0a0714", "surface": "#141022", "text": "#eeeaf6"},
+    {"name": "Verde agua", "accent": "#6fd6c0", "accent2": "", "bg": "#050d0e", "surface": "#0b1719", "text": "#e6f2ef"},
+    {"name": "Rojo", "accent": "#ff6b57", "accent2": "", "bg": "#0d0607", "surface": "#180c0e", "text": "#f5e8e4"}
+  ]
 }

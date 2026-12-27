@@ -1,0 +1,60 @@
+/* ===== PRESET marquesina ("Marquesina"): La fachada de un teatro: tu nombre en letras negras sobre el cartel luminoso, con lamparitas que corren. ===== */
+:root[data-preset="marquesina"]{
+--foco:radial-gradient(circle,#fffdf0 0 3.4px,#ffe28a 5px,#ffb52b 6.4px,#7a1d0c66 7.4px 9px,#0000 9.6px);
+--foco0:radial-gradient(circle,#c98a3a 0 4px,#8a4a18 6.2px,#0000 7px);
+--carril:repeating-linear-gradient(#0000 0 calc(var(--alto-r) - 3px),#0002 0 calc(var(--alto-r) - 1px),#fff9 0 var(--alto-r));
+--papel:#fff7e0;
+.nav{border-bottom:0;box-shadow:0 4px 0 var(--c-accent)}
+.nav__mark{font:400 27px/1 var(--d)!important}.nav__mark::before{width:12px;height:12px;margin-right:10px;vertical-align:5px;border-radius:50%!important;background:#fffdf0;box-shadow:0 0 0 2px var(--c-accent2),0 0 10px var(--c-accent2)}
+.lnk--cta{font:400 calc(28px*var(--ts))/1 var(--d);text-transform:uppercase;letter-spacing:.02em}
+.qp,.prof{--fg:#fff4dc;--mut:#fff4dcc7;color:#fff4dc}.qp{border:0;background:color-mix(in oklab,var(--c-bg) 46%,#000)}.qp__p{background:var(--c-accent2);color:#2a1700}body.is-play .qp__p{color:#2a1700}
+.section,.fondo+.section{border-top:0}
+/* hilera de lamparitas entre secciones */
+.section::before{content:"";position:absolute;inset:0 0 auto;height:30px;background:var(--foco) 50% 50%/30px 30px,var(--c-accent)}
+.section.fondo-acento::before{background:var(--foco) 50% 50%/30px 30px,color-mix(in oklab,var(--c-accent) 70%,#000)}
+.section{padding-top:calc(116px*var(--space))}
+/* títulos: cartelito luminoso */
+.sh{display:table;padding:18px;background:var(--foco) 0 0/18px 18px round,var(--c-accent);border-radius:6px!important}
+.fondo-acento .sh{background:var(--foco) 0 0/18px 18px round,color-mix(in oklab,var(--c-accent) 66%,#000)}
+.sh h2{--alto-r:1000px;padding:.1em .28em .06em;line-height:.98;background:linear-gradient(#0000 calc(50% - 1.5px),#0002 0 calc(50% + .5px),#fff 0 calc(50% + 2px),#0000 0),radial-gradient(90% 120% at 50% 50%,#fffdf4,var(--papel) 60%,#f3dfae);color:#17110b;box-shadow:inset 0 0 0 2px #0003}
+.section__sub{margin-top:22px}
+.trk__n{font:400 28px/1 var(--d);color:var(--ac2-t)}.fondo .trk__n{color:inherit}
+.trk__p{border:2px solid var(--fg)}.trk__p:hover,.trk.is-on .trk__p{background:var(--c-accent2);border-color:var(--c-accent2);color:#2a1700}
+/* fechas: renglones del cartel */
+.gigs{border:0;display:grid;gap:8px}.gig{border:0;background:linear-gradient(#0000 calc(100% - 3px),#0002 0),var(--papel);color:#17110b;--fg:#17110b;--mut:#5b4a34;--bg:var(--papel);--line:#17110b44;padding-inline:24px}
+.gig__l{font:400 calc(34px*var(--ts))/1 var(--d);text-transform:uppercase}.gig .b--go{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on)}
+.m__f,.ficha__photo,.rel__f{border:8px solid var(--papel);box-shadow:0 0 0 3px #0003,0 0 34px color-mix(in srgb,var(--c-accent2) 34%,transparent)}.ficha__photo img{margin:0}
+.prof{border:0;background:color-mix(in oklab,var(--c-bg) 46%,#000)}.prof__x{color:inherit}.fondo .prof{color:#fff4dc}
+.fld input,.fld textarea{border:0;background:var(--papel);color:#17110b}
+.quotes p{font:400 calc(clamp(36px,5.4vw,80px)*var(--ts))/.98 var(--d);letter-spacing:0;text-transform:uppercase}
+.nums b{color:var(--ac2-t)}.fondo .nums b{color:var(--fg)}
+.soc a{font:400 calc(38px*var(--ts))/1 var(--d);text-transform:uppercase}
+}
+:root[data-preset="marquesina"][data-hero="propia"]{
+--mg:30px;--alto-r:.96em;
+.hero{grid-template:"n f" auto "m f" auto "b f" auto/minmax(0,1.7fr) minmax(0,1fr);gap:22px 3.4vw;padding:calc(var(--arriba) + 4px) max(24px,4vw) 30px;overflow:hidden;background:radial-gradient(70% 70% at 40% 34%,color-mix(in oklab,var(--c-bg) 76%,var(--c-accent2)),#0000 80%),repeating-linear-gradient(90deg,#0000 0 118px,#0002 118px 120px),repeating-linear-gradient(#0000 0 58px,#0002 58px 60px),var(--c-bg)}
+.hero::before{content:"";position:absolute;inset:auto 0 0;height:12svh;background:linear-gradient(#0009,#0003 8px,#0006)}
+/* cartel con marco de lamparitas */
+.deco{display:contents}
+.deco i:first-child{grid-area:n;z-index:0;border-radius:10px!important;background:var(--foco) 0 0/30px 30px round,linear-gradient(color-mix(in oklab,var(--c-accent) 88%,#fff),var(--c-accent) 20%,color-mix(in oklab,var(--c-accent) 66%,#000));box-shadow:0 26px 60px #0008,0 0 90px color-mix(in srgb,var(--c-accent2) 34%,transparent)}
+.deco i:nth-child(2){grid-area:n;z-index:0;border-radius:10px!important;background:var(--foco0) 0 0/30px 30px round;-webkit-mask:repeating-linear-gradient(45deg,#000 0 42.43px,#0000 0 84.85px) 0 0/120px 120px;mask:repeating-linear-gradient(45deg,#000 0 42.43px,#0000 0 84.85px) 0 0/120px 120px;animation:marquesina-corre 1.6s steps(4) infinite}
+.deco i:last-child{display:none}
+.hero__name{grid-area:n;z-index:1;margin:var(--mg);padding:calc(.16em + 26px) .16em .08em;text-align:center;line-height:.96;color:#17110b;--fg:#17110b;background:linear-gradient(#0000 calc(100% - .06em),#0000),radial-gradient(80% 110% at 50% 50%,#fffef6,var(--papel) 55%,#f1d999);box-shadow:inset 0 0 0 3px #0003,inset 0 0 40px #d9a53c66;font-size:calc(min(20vw*var(--ds),(100svh - 430px)*.58*var(--tz))*var(--fit,1))}
+.hero__name span{width:auto;border-bottom:3px solid #0002;box-shadow:0 2px 0 #fff}.hero__name span:last-child{border:0;box-shadow:none}
+.hero__name--logo{padding:58px 28px 26px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center}.hero__name--logo .marca{--alto:32svh}
+.strip{grid-area:n;z-index:2;align-self:start;justify-self:stretch;display:flex;justify-content:space-between;gap:20px;margin:calc(var(--mg) + 10px) calc(var(--mg) + 22px) 0;color:#17110b;font-weight:600;border-bottom:3px solid #0002;padding-bottom:7px}.strip .hud--loc{color:#17110b}
+/* afiche iluminado */
+.hero__photo{grid-area:f;align-self:stretch;min-height:min(62svh,560px);border:10px solid var(--papel);outline:8px solid color-mix(in oklab,var(--c-accent) 60%,#000);margin:8px;box-shadow:0 26px 60px #0008,0 0 90px color-mix(in srgb,var(--c-accent2) 40%,transparent)}
+.hero__photo img,.hero__photo video{position:absolute;inset:0;width:100%;height:100%}
+.hero__photo::after{content:"";inset:0;height:auto;background:linear-gradient(118deg,#fff4,#fff0 26% 60%,#fff2 61% 70%,#fff0 71%)}
+.hero__mid{grid-area:m;max-width:60ch}.hero__bar{grid-area:b}.qp{flex:0 1 380px}
+}
+@keyframes marquesina-corre{to{-webkit-mask-position:120px 0;mask-position:120px 0}}
+:root[data-preset="marquesina"] body.is-play .hero .deco i:nth-child(2){animation-duration:calc(var(--beat)*2)}
+@media(max-width:760px){:root[data-preset="marquesina"][data-hero="propia"]{
+--mg:20px;
+.hero{grid-template:"n" auto "f" auto "m" auto "b" auto/minmax(0,1fr);padding:66px 14px 28px}
+.deco i:first-child{background-size:20px 20px,auto}.deco i:nth-child(2){background-size:20px 20px}
+.strip{margin:28px 34px 0;font-size:12px;padding-bottom:5px;flex-wrap:wrap;gap:0 12px}.hero__name{padding-top:50px;font-size:calc(min(43vw*var(--ds),18svh*var(--tz))*var(--fit,1))}
+.hero__photo{min-height:min(88vw,42svh)}.qp{flex:none}
+}:root[data-preset="marquesina"] .section{padding-top:calc(86px*var(--space))}:root[data-preset="marquesina"] .sh{padding:14px}:root[data-preset="marquesina"] .gig{padding-inline:16px}}

@@ -88,5 +88,10 @@
     "texto": {
       "v": "izquierda"
     }
-  }
+  },
+  "colores": [
+    {"name": "Aurora", "accent": "#b8ffc9", "accent2": "#1f9f86", "bg": "#071226", "surface": "#0f2a45", "text": "#effcf6"},
+    {"name": "Rosa", "accent": "#ffc4dc", "accent2": "#c43d7c", "bg": "#1d0d38", "surface": "#43195a", "text": "#fff0f7"},
+    {"name": "Invierno", "accent": "#ffe3b0", "accent2": "#4f7be0", "bg": "#0b1030", "surface": "#1a2a5e", "text": "#f3f6ff"}
+  ]
 }

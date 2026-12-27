@@ -1,0 +1,122 @@
+{
+  "name": "Galería",
+  "desc": "Una sala de museo: tu foto enmarcada en la pared, con su luz, su cartelito y mucho aire.",
+  "theme": {
+    "accent": "#1b1a18",
+    "accent2": "#a63d2a",
+    "bg": "#efede8",
+    "surface": "#e3e0d9",
+    "text": "#1b1a18",
+    "font": "original",
+    "fontTitle": "Instrument Serif",
+    "fontText": "Figtree",
+    "fontUi": "Figtree",
+    "sizeTitle": 1.05,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "inicial",
+      "titleTrack": "-0.025em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "panel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "invertido"
+    }
+  },
+  "colores": [
+    {
+      "name": "Azul",
+      "accent": "#16264a",
+      "accent2": "#b5553a",
+      "bg": "#dfe6ee",
+      "surface": "#d0dae5",
+      "text": "#121d33"
+    },
+    {
+      "name": "Verde",
+      "accent": "#1d3a2e",
+      "accent2": "#b0702c",
+      "bg": "#dde4da",
+      "surface": "#cdd7ca",
+      "text": "#15251d"
+    },
+    {
+      "name": "Noche",
+      "accent": "#f1ece2",
+      "accent2": "#d9a45b",
+      "bg": "#1d1c1f",
+      "surface": "#29282c",
+      "text": "#f1ece2"
+    }
+  ]
+}

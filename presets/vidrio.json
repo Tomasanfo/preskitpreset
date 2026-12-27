@@ -1,0 +1,122 @@
+{
+  "name": "Vidrio",
+  "desc": "Tu foto nítida al centro y, detrás, la misma foto enorme y desenfocada. Todo sobre placas de vidrio.",
+  "theme": {
+    "accent": "#ffffff",
+    "accent2": "#8fb8ff",
+    "bg": "#0f1218",
+    "surface": "#1c212b",
+    "text": "#f7f9fc",
+    "font": "original",
+    "fontTitle": "Outfit",
+    "fontText": "Outfit",
+    "fontUi": "Outfit",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "20px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "none",
+      "photoHover": "none",
+      "titleWeight": "600",
+      "titleCase": "inicial",
+      "titleTrack": "-0.04em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha",
+      "fondo": "panel"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "mosaico"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "carrusel"
+    },
+    "numeros": {
+      "v": "fila"
+    },
+    "citas": {
+      "v": "tarjetas"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "panel"
+    }
+  },
+  "colores": [
+    {
+      "name": "Violeta",
+      "accent": "#efe6ff",
+      "accent2": "#9a7bff",
+      "bg": "#120e1f",
+      "surface": "#201a33",
+      "text": "#f7f3ff"
+    },
+    {
+      "name": "Cálido",
+      "accent": "#ffe9d2",
+      "accent2": "#ff8a5c",
+      "bg": "#1b1210",
+      "surface": "#2b1f1b",
+      "text": "#fff5ec"
+    },
+    {
+      "name": "Verde",
+      "accent": "#d8ffe9",
+      "accent2": "#3ccf91",
+      "bg": "#0b1613",
+      "surface": "#17261f",
+      "text": "#f0fff8"
+    }
+  ]
+}

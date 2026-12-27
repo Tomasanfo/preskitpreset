@@ -1,0 +1,54 @@
+/* ===== PRESET surco ("Surco"): Un vinilo que asoma de su funda: tu foto es la tapa. Con la música, el disco sale y gira. ===== */
+:root[data-preset="surco"]{
+--disco:repeating-radial-gradient(circle,#0000 0 2px,#ffffff12 2px 3px),radial-gradient(circle,var(--c-bg) 0 1.6%,var(--c-accent) 1.9% 14.6%,var(--c-accent2) 15% 17%,#120c0a 17.4% 18.4%,#1c1412 18.8% 48.4%,#0a0605 49%);
+--luz:conic-gradient(from 24deg,#fff0,#ffffff30 7%,#fff0 17% 50%,#ffffff30 57%,#fff0 67%);
+--bandas:linear-gradient(var(--c-accent) 0 33.4%,var(--c-accent2) 0 66.7%,var(--c-text) 0);
+--rayas:radial-gradient(circle at 0 100%,#0000 0 40%,var(--c-text) 40.15% 45%,var(--c-accent2) 45.15% 50%,var(--c-accent) 50.15% 55%,color-mix(in oklab,var(--c-accent) 58%,var(--c-bg)) 55.15% 60%,#0000 60.15%);
+.nav{border-bottom:0}
+.nav__mark::before{width:18px;height:18px;margin-right:9px;vertical-align:-4px;border-radius:50%!important;background:radial-gradient(circle,var(--bg) 0 14%,var(--ac) 18% 44%,var(--fg) 48%)}
+.lnk--cta{font-weight:700}
+.qp{border:0;background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.qp__p,.trk__p{position:relative;border:0;border-radius:50%!important;color:var(--c-bg);background:radial-gradient(circle,var(--c-text) 0 56%,#120c0a 59%)}
+.trk__p{color:#1a0f0a;background:radial-gradient(circle,var(--c-accent2) 0 52%,#120c0a 55%)}:is(.qp__p,.trk__p):hover{background:radial-gradient(circle,var(--c-accent) 0 60%,#120c0a 63%);color:var(--c-on)}
+/* tres bandas de color entre secciones */
+.section,.fondo+.section{border-top:0}
+.section::before{content:"";position:absolute;inset:0 0 auto;height:21px;background:var(--bandas)}
+.fondo-acento::before,.fondo-segundo::before{height:0}
+.section{padding-top:calc(112px*var(--space))}
+h2{line-height:.95}
+.trk{border-bottom-color:color-mix(in srgb,var(--fg) 18%,transparent)}
+.trk__n{font:400 26px/1 var(--d);color:var(--ac-t)}.fondo-acento .trk__n{color:inherit}
+.v-columnas .trk__n{font-size:22px}
+.prof{border:0;border-radius:var(--radius)!important}
+/* fotos: fundas cuadradas con la marca del disco */
+.m__f,.ficha__photo{position:relative}
+.m .m__f img,.ficha__photo img{aspect-ratio:1!important;height:auto}
+:is(.m__f,.ficha__photo,.rel__f)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff3 0 1px,#0003 1px 5px,#0000 5px),radial-gradient(closest-side,#0000 84%,#ffffff24 87% 89%,#0000 93%)}
+/* cada lanzamiento asoma su disco */
+.rel::before{content:"";position:absolute;top:0;left:0;width:96%;aspect-ratio:1;scale:.94;border-radius:50%;background:var(--luz),var(--disco);translate:0 0;transition:translate .5s cubic-bezier(.16,1,.3,1)}
+.rel:hover::before{translate:22% 0}.rel__f{z-index:1;border:0}.v-lista .rel::before{content:none}
+.nums b{color:var(--ac-t)}.fondo .nums b{color:var(--fg)}
+.quotes p,.bio__text .lead{letter-spacing:-.015em}
+}
+:root[data-preset="surco"][data-hero="propia"]{
+--s:min(37vw,68svh,640px);
+.hero{grid-template:"f s" auto "f n" auto "f m" auto "f b" auto/calc(var(--s)*1.46) minmax(0,1fr);column-gap:max(36px,4vw);padding-left:max(24px,4vw)}
+.hero::before{content:"";position:absolute;left:0;bottom:0;width:min(66vw,112svh);aspect-ratio:1;background:var(--rayas);opacity:.95}
+.hero__photo{grid-area:f;align-self:center;z-index:2;width:var(--s);aspect-ratio:1;box-shadow:0 30px 60px #0009,0 4px 10px #0006}
+.hero__photo::after{content:"";inset:0;height:auto;background:linear-gradient(90deg,#fff4 0 1px,#0004 1px 7px,#0000 8px),radial-gradient(closest-side,#0000 85%,#ffffff1f 88% 90%,#0000 94%)}
+.deco{display:contents}
+.deco i{grid-area:f;align-self:center;z-index:1;width:calc(var(--s)*.96);aspect-ratio:1;margin-left:calc(var(--s)*.49);border-radius:50%!important;transition:translate 1.2s cubic-bezier(.16,1,.3,1)}
+.deco i:first-child{background:var(--disco);box-shadow:0 20px 50px #000a}.deco i:nth-child(2){background:var(--luz)}.deco i:last-child{display:none}
+.strip{grid-area:s}.hero__name{grid-area:n;line-height:.95;padding-top:.06em;font-size:calc(min(12.4vw*var(--ds),27svh*var(--tz))*var(--fit,1))}.hero__mid{grid-area:m}.hero__bar{grid-area:b;margin-top:8px}
+.qp{flex:1 1 300px;max-width:420px;background:color-mix(in srgb,var(--c-bg) 86%,var(--c-text))}
+}
+:root[data-preset="surco"] body.is-play .hero .deco i{translate:4% 0}
+:root[data-preset="surco"] body.is-play .hero .deco i:first-child{animation:surco calc(var(--beat)*8) linear infinite}
+@keyframes surco{to{rotate:360deg}}
+@media(max-width:760px){:root[data-preset="surco"][data-hero="propia"]{
+--s:min(68vw,40svh);
+.hero{grid-template:"s" auto "f" auto "n" auto "m" auto "b" auto/minmax(0,1fr);padding-left:16px}
+.hero::before{width:100vw;top:136px;bottom:auto;background:radial-gradient(circle at 100% 0,#0000 0 40%,var(--c-text) 40.15% 45%,var(--c-accent2) 45.15% 50%,var(--c-accent) 50.15% 55%,#0000 55.15%)}
+.hero__name{font-size:calc(min(27vw*var(--ds),17svh*var(--tz))*var(--fit,1))}
+.qp{max-width:none;flex:none}
+}:root[data-preset="surco"] .section{padding-top:calc(84px*var(--space))}}

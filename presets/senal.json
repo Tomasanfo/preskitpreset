@@ -75,5 +75,10 @@
     "texto": {
       "v": "grande"
     }
-  }
+  },
+  "colores": [
+    {"name": "Azul", "accent": "#0047ff", "accent2": "#101318", "bg": "#ffffff", "surface": "#f2f4f8", "text": "#101318"},
+    {"name": "Verde", "accent": "#00713a", "accent2": "#121512", "bg": "#f7f8f4", "surface": "#ebeee6", "text": "#121512"},
+    {"name": "Negro", "accent": "#ff5722", "accent2": "#ffffff", "bg": "#0c0d0e", "surface": "#17191b", "text": "#ffffff"}
+  ]
 }

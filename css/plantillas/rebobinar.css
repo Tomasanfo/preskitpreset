@@ -1,0 +1,53 @@
+/* ===== PRESET rebobinar ("Rebobinar"): Un televisor viejo que te muestra a pantalla completa, con el color corrido y rayas de videocasete. ===== */
+:root[data-preset="rebobinar"]{
+--r1:var(--c-accent);--r2:color-mix(in oklab,var(--c-accent) 66%,var(--c-accent2));--r3:color-mix(in oklab,var(--c-accent) 33%,var(--c-accent2));--r4:var(--c-accent2);--r5:color-mix(in oklab,var(--c-accent2) 60%,#5a0fb0);
+--rayas:linear-gradient(var(--r1) 0 20%,var(--r2) 0 40%,var(--r3) 0 60%,var(--r4) 0 80%,var(--r5) 0);
+--lineas:repeating-linear-gradient(#0000 0 2px,#00000038 2px 4px);
+--corrido:.028em 0 0 color-mix(in srgb,var(--c-accent2) 90%,transparent),-.028em 0 0 #25e6ffcc;
+--fu:700 14px/1.3 var(--m);--fe:400 14px/1.45 var(--m);
+.nav{border-bottom:0}
+.nav__mark{font:400 21px/1 var(--d)!important}.nav__mark::before{content:"◀◀";width:auto;height:auto;margin-right:10px;background:none;color:var(--ac);font:700 13px/1 var(--b);letter-spacing:-.2em;vertical-align:2px}
+.section,.fondo+.section{border-top:0}
+.section::before{content:"";position:absolute;inset:0 0 auto;height:30px;background:var(--rayas)}
+.section{padding-top:calc(118px*var(--space))}
+.sh h2{line-height:.96;text-shadow:var(--corrido)}.fondo .sh h2{text-shadow:none}
+.qp{border:0;background:#0b0b2e;color:#fff;--fg:#fff;--mut:#c9c9ee;--accent-dim:#ffffff3d;border-radius:12px!important}
+.trk__n{color:var(--ac-t)}.fondo .trk__n{color:inherit}
+.trk__p{border:2px solid var(--fg)}.trk__p:hover,.trk.is-on .trk__p{background:var(--ac);border-color:var(--ac);color:var(--on-accent)}
+.prof{border:0;background:#0b0b2e;color:#fff}.prof__x{color:inherit}.prof{position:relative;overflow:hidden}.prof>*{position:relative}.prof::after{content:"";position:absolute;top:-40%;right:4%;left:auto;bottom:auto;width:150px;height:200%;rotate:28deg;background:linear-gradient(90deg,var(--r1) 0 20%,var(--r2) 0 40%,var(--r3) 0 60%,var(--r4) 0 80%,var(--r5) 0)}
+/* fotos y videos: pantallitas de tubo */
+.m__f,.ficha__photo,.video__cover,.rel__f{position:relative;border-radius:26px/20px!important;border:6px solid #0b0b2e;overflow:hidden}
+:is(.m__f,.ficha__photo,.rel__f)::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 26% 8%,#ffffff2e,#0000 42%),var(--lineas);box-shadow:inset 0 0 34px #0008}
+.ficha__photo img{margin:0;border-radius:0!important}
+.fld input,.fld textarea{border:2px solid color-mix(in srgb,var(--fg) 60%,transparent);background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.lnk--x,.b,.dl,.seg button{border-width:2px;border-color:color-mix(in srgb,var(--fg) 60%,transparent)}
+.quotes p{font:400 calc(clamp(28px,3.8vw,54px)*var(--ts))/1.12 var(--d);letter-spacing:0}
+.nums b{text-shadow:var(--corrido)}.fondo .nums b{text-shadow:none}
+.soc a{font:400 calc(27px*var(--ts)) var(--d)}
+}
+:root[data-preset="rebobinar"][data-hero="propia"]{
+.hero{grid-template:"t t" minmax(56svh,1fr) "m b" auto/minmax(0,1fr) auto;gap:20px 40px;padding:62px max(24px,3.4vw) 26px;align-content:stretch;background:linear-gradient(118deg,#0000 calc(50% - 190px),var(--r1) 0 calc(50% - 114px),var(--r2) 0 calc(50% - 38px),var(--r3) 0 calc(50% + 38px),var(--r4) 0 calc(50% + 114px),var(--r5) 0 calc(50% + 190px),#0000 0)}
+.hero__photo,.strip,.hero__name,.deco{grid-area:t}
+.hero__photo{z-index:1;border:clamp(10px,1.3vw,20px) solid #0b0b2e;border-radius:min(7vw,84px)/min(6vw,70px)!important;overflow:hidden;box-shadow:0 24px 60px #0007,0 0 0 2px #ffffff30}
+.hero__photo img,.hero__photo video{position:absolute;inset:0;width:100%;height:100%;border-radius:0!important}
+.hero__photo::before{content:"";display:block;position:absolute;inset:0;z-index:1;background:linear-gradient(#0003,#0000 30% 46%,#0009)}
+.hero__photo::after{content:"";inset:0;height:auto;z-index:2;background:radial-gradient(70% 60% at 22% 4%,#ffffff33,#0000 60%),var(--lineas);box-shadow:inset 0 0 120px #000b}
+.strip{align-self:start;justify-self:start;margin:clamp(30px,4.6vw,70px) 0 0 clamp(34px,5vw,80px);color:#fff;font:700 calc(clamp(13px,1.35vw,20px)*var(--ts))/1.35 var(--m);text-shadow:2px 2px 0 #000}.strip .hud--loc{font:inherit;color:#fff;font-weight:400}
+.strip::before{content:"PLAY ▶";display:block;margin-bottom:4px;font-size:1.3em}
+.hero__name{align-self:end;margin:0 clamp(34px,5vw,80px) clamp(26px,3.8vw,58px);line-height:.88;color:#fff;font-size:calc(min(17vw*var(--ds),(100svh - 330px)*.34*var(--tz))*var(--fit,1));text-shadow:var(--corrido),0 .03em .12em #0009}
+.hero__name--logo .marca{--alto:26svh}
+/* la franja de ruido que sube */
+.deco{display:block;position:relative;z-index:2;overflow:hidden;margin:clamp(10px,1.3vw,20px);border-radius:min(6vw,66px)/min(5vw,54px)!important;pointer-events:none}
+.deco i{display:none}
+.deco i:first-child{display:block;position:absolute;inset:0 0 auto;height:15%;background:repeating-linear-gradient(90deg,#fff0 0 11px,#fff9 11px 14px,#fff0 14px 37px,#fff6 37px 38px),repeating-linear-gradient(#fff3 0 1px,#fff0 1px 4px);mix-blend-mode:overlay;-webkit-mask:linear-gradient(#0000,#000 40% 60%,#0000);mask:linear-gradient(#0000,#000 40% 60%,#0000);animation:rebobinar-ruido 7s linear infinite}
+.hero__mid{grid-area:m;align-self:center;max-width:54ch;padding:14px 20px;background:var(--c-bg);border-radius:12px!important;margin-left:-2px}.hero__bar{grid-area:b;flex-wrap:nowrap}.qp{flex:0 0 300px}
+}
+@keyframes rebobinar-ruido{from{transform:translateY(760%)}to{transform:translateY(-120%)}}
+:root[data-preset="rebobinar"] body.is-play .hero .hero__name{animation:rebobinar-corre var(--beat) steps(2,jump-none) infinite}
+@keyframes rebobinar-corre{50%{text-shadow:.05em .01em 0 color-mix(in srgb,var(--c-accent2) 90%,transparent),-.05em -.01em 0 #25e6ffcc}}
+@media(max-width:1080px){:root[data-preset="rebobinar"][data-hero="propia"] .hero{grid-template:"t" minmax(50svh,1fr) "m" auto "b" auto/minmax(0,1fr)}:root[data-preset="rebobinar"][data-hero="propia"] .hero__bar{flex-wrap:wrap}}
+@media(max-width:760px){:root[data-preset="rebobinar"][data-hero="propia"]{
+.hero{grid-template:"t" min(118vw,58svh) "m" auto "b" auto/minmax(0,1fr);padding:68px 12px 26px}
+.hero__photo{border-radius:44px/38px!important}.strip{margin:32px 0 0 30px;font-size:12px}.hero__name{margin:0 28px 26px;font-size:calc(min(27vw*var(--ds),16svh*var(--tz))*var(--fit,1))}
+.hero__mid{margin:0}.hero__bar{flex-wrap:wrap}.qp{flex:none}
+}:root[data-preset="rebobinar"] .section::before{height:20px}:root[data-preset="rebobinar"] .section{padding-top:calc(88px*var(--space))}}

@@ -1,0 +1,42 @@
+/* ===== PRESET plano: lámina de obra en cianotipo, con cotas, ejes y letras a línea ===== */
+:root[data-preset="plano"]{
+/* renglón de cota: línea con topes en las puntas (se arma en cada sección para tomar su color) */
+.hero,.section{--cota:linear-gradient(var(--fg),var(--fg));--medida:var(--cota) 0 50%/100% 1px no-repeat,var(--cota) 0 50%/1px 100% no-repeat,var(--cota) 100% 50%/1px 100% no-repeat;
+--grueso:color-mix(in srgb,var(--fg) 17%,transparent);--g5:calc(var(--gs)*5);
+background-image:linear-gradient(90deg,var(--grueso) 1px,transparent 1px),linear-gradient(var(--grueso) 1px,transparent 1px),var(--grid);background-size:var(--g5) var(--g5),var(--g5) var(--g5),var(--gs) var(--gs),var(--gs) var(--gs)}
+.section.fondo{background-color:var(--bg)}
+.nav__l a,.nav__cta,.b,.lnk,.dl,.seg button{letter-spacing:.04em}
+.nav__mark::before{border-radius:50%!important;background:none;border:1.5px solid var(--fg);width:12px;height:12px;vertical-align:-1px}
+.lnk--cta,.nav__cta{font-weight:600}
+.strip{border:1px solid var(--fg)}
+.qp{background:var(--bg)}
+.hero__tag{font-weight:500}
+.hero__photo,.ficha__photo,.m__f,.libre__f,.rel__f:has(img),.video__cover:has(img){background:var(--bg);isolation:isolate}
+:is(.hero__photo,.ficha__photo,.m__f,.libre__f,.rel__f,.video__cover) img,.hero__photo video{filter:grayscale(1) contrast(1.35) brightness(1.1);mix-blend-mode:screen}
+.fondo-invertido :is(.ficha__photo,.m__f,.libre__f,.rel__f,.video__cover) img{mix-blend-mode:screen}
+.fondo-invertido :is(.ficha__photo,.m__f,.libre__f,.rel__f,.video__cover){background:var(--c-bg)}
+.m:hover img{filter:none;mix-blend-mode:normal}
+.sh{position:relative}
+.sh::after{content:"";display:block;height:11px;margin-top:22px;background:var(--medida)}
+.sh h2{line-height:1}
+.section__sub{margin-top:14px;font-size:calc(14px*var(--ts));color:var(--fg)}
+.trk{border-bottom-style:dashed}.trk__p{border-radius:50%!important;border-color:var(--fg)}
+.trk__t{font-size:calc(18px*var(--ts))}
+.trk:hover{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.prof,.vid,.m,.ficha{background:var(--bg)}
+.bio__text .lead{font:400 calc(clamp(22px,2.7vw,36px)*var(--ts))/1.34 var(--b);letter-spacing:-.02em}
+.facts::before{color:var(--fg)}
+.facts>div{display:flex;align-items:baseline;gap:10px}.facts>div::before{content:"";order:1;flex:1;border-bottom:1px dotted var(--fg)}.facts dd{order:2;text-align:right}
+/* cada foto lleva su cota abajo */
+.m__f::after,.ficha__photo::after{content:"";position:absolute;left:10px;right:10px;bottom:10px;height:9px;background:var(--medida)}
+.m__f,.ficha__photo{position:relative}
+.dl{background:var(--bg)}.b--go{background:var(--fg);color:var(--bg)}
+}
+:root[data-preset="plano"][data-hero="dividida"]{
+/* ejes que cruzan toda la lámina por el centro de la foto */
+.hero__photo{overflow:visible;border:1px solid var(--fg)}
+.hero__photo::before{opacity:1;inset:-100vh -100vw;background:repeating-linear-gradient(90deg,var(--fg) 0 26px,#0000 26px 32px,var(--fg) 32px 35px,#0000 35px 41px) 0 50%/100% 1px no-repeat,repeating-linear-gradient(var(--fg) 0 26px,#0000 26px 32px,var(--fg) 32px 35px,#0000 35px 41px) 50% 0/1px 100% no-repeat;opacity:.6}
+.hero__photo::after{inset:auto 0 -21px;height:11px;background:var(--medida)}
+}
+@media(min-width:761px){:root[data-preset="plano"][data-hero="dividida"]{.hero__photo{top:84px;bottom:52px;width:min(44vw,72svh)}.hero__name{line-height:.95;margin-bottom:28px}.hero__mid{max-width:36%}}}
+@media(max-width:760px){:root[data-preset="plano"][data-hero="dividida"]{.hero__photo{height:44svh}.hero__photo::before{inset:-20px -100vw}}}

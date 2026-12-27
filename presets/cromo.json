@@ -89,5 +89,10 @@
       "v": "normal",
       "fondo": "invertido"
     }
-  }
+  },
+  "colores": [
+    {"name": "Oro", "accent": "#7a2e00", "accent2": "#7d6226", "bg": "#d9c48f", "surface": "#ecdcb2", "text": "#1a1203"},
+    {"name": "Rosa", "accent": "#a80048", "accent2": "#8a5560", "bg": "#e3c3c8", "surface": "#f1dcdf", "text": "#1c080d"},
+    {"name": "Verde", "accent": "#005a37", "accent2": "#4f6e5f", "bg": "#bfd1c6", "surface": "#dde8e1", "text": "#08130d"}
+  ]
 }

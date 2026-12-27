@@ -12,7 +12,9 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 │   ├── index.html        Panel de edición (login con token de GitHub)
 │   └── lienzo.html       La página que se edita adentro del panel
 ├── css/
-│   ├── styles.css        Todo el diseño + tokens de estilo + CSS propio de algunas plantillas
+│   ├── styles.css        El diseño base + tokens de estilo
+│   ├── variantes.css     Lo que se elige en el panel (portadas, menú, efectos…). Va último
+│   ├── plantillas/       El CSS propio de cada plantilla. Se carga solo el de la elegida
 │   ├── admin.css         Solo el panel (controles, barra, login)
 │   └── lienzo.css        Lo que se agrega sobre la página mientras se edita
 ├── js/
@@ -39,7 +41,9 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 | `index.html` | Página pública. Los `?v=…` de los `<link>`/`<script>` son para que el navegador no use versiones viejas. | Código |
 | `admin/index.html` | Página del panel: login, barra "Publicar/Descartar", mismo render que el sitio. | Código |
 | `config.json` | Le dice al panel de qué repo es el sitio cuando **no** está en `usuario.github.io`. Con GitHub Pages normal queda vacío. | Config |
-| `css/styles.css` | Diseño completo. Arriba: variables ("tokens") del look base. Al final: bloques `:root[data-preset="…"]` de presets con diseño propio. | Código |
+| `css/styles.css` | Diseño completo. Arriba: variables ("tokens") del look base. | Código |
+| `css/plantillas/*.css` | El dibujo de cada plantilla con diseño propio (`:root[data-preset="…"]`). `js/theme.js` carga solo la que está elegida. | Código |
+| `css/variantes.css` | Las opciones del panel que cambian la forma: portada, menú, efectos de título y de foto. Se carga último para que siempre ganen. | Código |
 | `css/admin.css` | Estilos extra del panel. No afecta al sitio público. | Código |
 | `js/theme.js` | Tipografías por grupo (`TITULOS`, `TEXTOS`), combinaciones (`FONTS`), paletas, tokens (`STYLE`) y la función que los aplica. | Código |
 | `js/renderer.js` | Contenido por defecto + el generador de HTML. Lee `data/content.json`. | Código |
@@ -49,7 +53,7 @@ Sitio público + panel `/admin` para editar sin tocar código. Todo es HTML/CSS/
 | `admin/lienzo.html`, `css/lienzo.css` | La página editable que se ve adentro del panel. | Código |
 | `data/content.json` | Textos, links, fotos y `theme` (colores, fuente, tamaños, estilo, diseños guardados). | **Dato del cliente** |
 | `presets/*.json` | Estilos completos. Solo los lee el panel; al elegir uno, se copia a `content.json → theme`. | Código |
-| `presets/index.json` | Solo define el orden. Si falta un id o hay ids sin archivo, no pasa nada. | Código |
+| `presets/index.json` | Los packs de plantillas y qué va en cada uno. Si falta un id o hay ids sin archivo, no pasa nada. | Código |
 | `presets/_plantilla.json` | Copia de `indie-tech.json` ("Cemento") para arrancar un estilo nuevo. Los archivos con `_` no aparecen en el panel. | Código |
 | `assets/` | Imágenes del cliente. | **Dato del cliente** |
 
@@ -99,15 +103,15 @@ Mandar:
 3. *(opcional)* `presets/progressive.json` como ejemplo de un look muy distinto al base
 4. Tu descripción y/o una captura/referencia del estilo que querés
 
-Claude te devuelve: `presets/<id>.json` y la línea nueva para `presets/index.json`.
+Claude te devuelve: `presets/<id>.json` y en qué pack de `presets/index.json` agregar su id.
 
 ### Caso B — el estilo necesita diseño propio (forma del menú, botones, layout…)
 Mandar todo lo del caso A **más**:
-5. `css/styles.css` (ahí van los bloques `:root[data-preset="<id>"]` y están los ejemplos `minimal-claro` y `progressive`)
+5. `css/styles.css` (el diseño base) y dos ejemplos de `css/plantillas/`, por ejemplo `surco.css` y `orbita.css`
 6. `js/theme.js` (para que sepa qué tipografías y tokens existen)
 7. *(solo si querés cambiar la estructura del HTML)* `js/renderer.js`
 
-Claude te devuelve: el `.json`, el `styles.css` completo con el bloque nuevo y el `index.json`. Después hay que recalcular los `?v=`.
+Claude te devuelve: el `.json`, un `css/plantillas/<id>.css`, el `theme.js` con el id anotado en `HOJAS` y el `index.json`. Después hay que recalcular los `?v=`.
 
 ### Caso C — una tipografía que no está en la lista
 Para usarla en un sitio no hace falta tocar código: en el panel, Estilo → Tipografía → Títulos, escribí su nombre en el buscador y tocá "Buscar en Google Fonts". Para que aparezca en la lista de todos: caso A **más** `js/theme.js`, y decile el nombre exacto de la fuente en Google Fonts. Devuelve `theme.js` con la letra sumada a su grupo (hay que recalcular `?v=`).
@@ -124,7 +128,7 @@ Caso A **más** `css/styles.css` y `js/theme.js`. Devuelve los dos archivos y la
 - `index.html`: solo carga los archivos.
 - `data/content.json` y `assets/`: son datos del cliente (textos, mails, WhatsApp); no los necesita para diseñar un estilo y conviene no compartirlos.
 - `config.json`: solo guarda usuario/repo.
-- `presets/index.json`: solo es el orden; Claude te dice qué línea agregar.
+- `presets/index.json`: solo son los packs; Claude te dice dónde agregar el id.
 - `presets/indie-tech.json`: tiene los mismos valores que `_plantilla.json`, alcanza con uno de los dos.
 - Presets que no vas a usar de referencia.
 

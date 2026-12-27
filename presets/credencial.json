@@ -1,0 +1,123 @@
+{
+  "name": "Credencial",
+  "desc": "Una credencial de escenario colgada de su cinta, que se balancea. Tu nombre va gigante al lado.",
+  "theme": {
+    "accent": "#5a1fff",
+    "accent2": "#ff4fc3",
+    "bg": "#c8f135",
+    "surface": "#b6df22",
+    "text": "#14110f",
+    "font": "original",
+    "fontTitle": "Special Gothic Condensed One",
+    "fontText": "Manrope",
+    "fontUi": "Manrope",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "14px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "contrast(1.08)",
+      "photoHover": "none",
+      "titleWeight": "400",
+      "titleCase": "uppercase",
+      "titleTrack": "0em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "derecha",
+      "fondo": "invertido"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "acento"
+    },
+    "fechas": {
+      "v": "lista",
+      "fondo": "panel"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "gigantes"
+    },
+    "citas": {
+      "v": "grandes"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "rapida",
+      "fondo": "invertido"
+    }
+  },
+  "colores": [
+    {
+      "name": "Naranja",
+      "accent": "#1430ff",
+      "accent2": "#ffe14a",
+      "bg": "#ff7a1f",
+      "surface": "#f56c0f",
+      "text": "#17100a"
+    },
+    {
+      "name": "Celeste",
+      "accent": "#ff3b2f",
+      "accent2": "#fff04a",
+      "bg": "#8fd6ff",
+      "surface": "#7ac6f2",
+      "text": "#0c1420"
+    },
+    {
+      "name": "Negra",
+      "accent": "#c8f135",
+      "accent2": "#ff4fc3",
+      "bg": "#121212",
+      "surface": "#212121",
+      "text": "#f4f2ea"
+    }
+  ]
+}

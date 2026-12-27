@@ -34,5 +34,10 @@
       "mutedOpacity": "55%",
       "space": "1"
     }
-  }
+  },
+  "colores": [
+    {"name": "Naranja", "accent": "#ff5a1f", "accent2": "", "bg": "#0b0a09", "surface": "#141210", "text": "#f4f1ec"},
+    {"name": "Celeste", "accent": "#6fd3ff", "accent2": "", "bg": "#070a0d", "surface": "#0e1318", "text": "#eef4f8"},
+    {"name": "Hormigón", "accent": "#a82800", "accent2": "", "bg": "#d8d7d2", "surface": "#c9c8c2", "text": "#121211"}
+  ]
 }

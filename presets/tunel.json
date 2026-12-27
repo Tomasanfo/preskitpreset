@@ -1,0 +1,122 @@
+{
+  "name": "Túnel",
+  "desc": "Un túnel de luz que no termina nunca, con tu foto al fondo y tu nombre viniéndose encima.",
+  "theme": {
+    "accent": "#8c6bff",
+    "accent2": "#ff3d81",
+    "bg": "#07060d",
+    "surface": "#14111f",
+    "text": "#f4f1ff",
+    "font": "original",
+    "fontTitle": "Syne",
+    "fontText": "Manrope",
+    "fontUi": "Manrope",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "0px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "contrast(1.12)",
+      "photoHover": "none",
+      "titleWeight": "800",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.045em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "columnas"
+    },
+    "bio": {
+      "v": "derecha"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "panel"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "gigantes"
+    },
+    "citas": {
+      "v": "grandes",
+      "fondo": "panel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "rapida",
+      "fondo": "acento"
+    }
+  },
+  "colores": [
+    {
+      "name": "Verde",
+      "accent": "#2dffa0",
+      "accent2": "#2f8bff",
+      "bg": "#040b0a",
+      "surface": "#0e1c1a",
+      "text": "#eafff5"
+    },
+    {
+      "name": "Roja",
+      "accent": "#ff3b2f",
+      "accent2": "#ff9d1f",
+      "bg": "#0c0505",
+      "surface": "#1e0e0c",
+      "text": "#fff1ea"
+    },
+    {
+      "name": "Blanca",
+      "accent": "#111111",
+      "accent2": "#e0245e",
+      "bg": "#f4f3f0",
+      "surface": "#e5e3de",
+      "text": "#0c0c0c"
+    }
+  ]
+}

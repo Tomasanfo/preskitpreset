@@ -43,8 +43,9 @@
       n.style.fontSize = '40px';
       return ls.forEach((l) => { const x = n.clientWidth / l.offsetWidth, y = (H - 3) / 29; l.style.transform = `scale(${x},${y})`; l.style.height = H + 'px'; });
     }
-    const w = Math.max(...ls.map((l) => l.offsetWidth)), gig = n.parentElement.classList.contains('mp--tipografica');
-    if (w) n.style.fontSize = Math.min(((n.clientWidth - 6) / w) * (gig ? 100 : 86), (gig ? 66 : 60) / (ls.length * .92)).toFixed(1) + 'px';
+    const w1 = ls.map((l) => l.offsetWidth), junto = ls.length > 1 && getComputedStyle(ls[0]).display === 'inline';   // todo en un renglón
+    const w = junto ? w1.reduce((x, y) => x + y + 26, 0) : Math.max(...w1), gig = n.parentElement.classList.contains('mp--tipografica');
+    if (w) n.style.fontSize = Math.min(((n.clientWidth - 6) / w) * (gig || junto ? 100 : 86), (gig ? 66 : 60) / ((junto ? 1 : ls.length) * .92)).toFixed(1) + 'px';
   });
   document.fonts.addEventListener('loadingdone', () => requestAnimationFrame(medirMinis));
   const nombre = () => `${S.data.hero.name1} ${S.data.hero.name2}`.trim() || 'Tu nombre';
@@ -54,7 +55,9 @@
   /* una plantilla también puede traer el diseño de cada sección: diseno: { fotos: { v, fondo } } */
   const aplicarDiseno = (dis) => { if (dis) S.data.secciones.forEach((s) => { const d = dis[s.tipo] || {}; if (d.v) s.v = d.v; else delete s.v; if (d.fondo) s.fondo = d.fondo; else delete s.fondo; }); };
   const disenoActual = () => Object.fromEntries(S.data.secciones.filter((s) => s.v || s.fondo).map((s) => [s.tipo, { v: s.v || '', fondo: s.fondo || '' }]));
-  const usar = (t, dis) => { aplicarDiseno(dis || {}); setT(t, true); };
+  /* espera la hoja de la plantilla antes de cambiar, así no se ve a medio vestir */
+  let turno = 0;
+  const usar = async (t, dis) => { const n = ++turno; if (t.preset) await App.W.Theme.hoja(t.preset); if (n !== turno) return; aplicarDiseno(dis || {}); setT(t, true); };
   const huella = (t) => { const p = T.pure(t); return JSON.stringify([T.KEYS.map((k) => p[k]), p.accent2, p.font, p.fontTitle, p.fontText, p.fontUi, p.sizeTitle, p.sizeText, p.preset, Object.keys(T.STYLE).map((k) => T.token(p, k))]); };
 
   const molde = (L, t = th()) => ({ '--t': t.text, '--a': t.accent, '--r': L.w ? L.w / L.h : 2, '--src': `url("${new URL(S.src(L.src), location.href).href}")` });
@@ -63,8 +66,8 @@
     const f = T.FONTS[t.font] || T.FONTS.original, tf = t.fontTitle || f[1], tk = (k) => T.token(t, k), hero = tk('hero'), foto = S.data.hero.photo.src, L = S.data.hero.logo;
     muestra(tf);
     const linea = { 'font-family': `"${tf}",Impact,sans-serif`, 'font-weight': tk('titleWeight'), 'text-transform': 'none', 'letter-spacing': tk('titleTrack') };
-    if (tk('photoFx') === 'trama') T.trama(document);
-    return h('span.mp.mp--' + hero + (tk('titleFx') !== 'solido' ? '.mp--' + tk('titleFx') : '') + (t.preset ? '.mp-' + t.preset : '') + (tk('photoFx') !== 'normal' ? '.mp--duo.mp--' + tk('photoFx') : ''), { style: { '--a': t.accent, '--a2': T.hex(t.accent2) ? t.accent2 : t.accent, '--b': t.bg, '--s': t.surface, '--t': t.text, '--duo': T.lum(t.bg) > .3 ? t.bg : t.accent, '--r': `min(14px,calc(${tk('radius')}/2))`, '--br': tk('btnRadius') === 'var(--radius)' ? tk('radius') : tk('btnRadius') } },
+    if (['trama', 'termica'].includes(tk('photoFx'))) T.trama(document);
+    return h('span.mp.mp--' + hero + (tk('titleFx') !== 'solido' ? '.mp--' + tk('titleFx') : '') + (t.preset && !(T.HOJAS[t.preset] && hero !== 'propia') ? '.mp-' + t.preset : '') + (tk('photoFx') !== 'normal' ? '.mp--duo.mp--' + tk('photoFx') : ''), { style: { '--a': t.accent, '--a2': T.hex(t.accent2) ? t.accent2 : t.accent, '--b': t.bg, '--s': t.surface, '--t': t.text, '--duo': T.lum(t.bg) > .3 ? t.bg : t.accent, '--r': `min(14px,calc(${tk('radius')}/2))`, '--br': tk('btnRadius') === 'var(--radius)' ? tk('radius') : tk('btnRadius') } },
       foto && hero !== 'tipografica' && h('i.mp__f', {}, h('img', { src: S.src(foto), alt: '', style: { filter: tk('photoFx') !== 'normal' ? '' : tk('photoFilter') } })),
       L.src ? h('span.mp__n.mp__n--logo', {}, h('i' + (L.w && L.color !== 'original' ? '.marca--' + L.color : ''), { style: molde(L, t) }))
         : h('span.mp__n', { style: linea }, h('span', {}, T.caja(S.data.hero.name1, tk('titleCase'))), ' ', h('span', {}, T.caja(S.data.hero.name2, tk('titleCase')))),
@@ -91,13 +94,35 @@
   function bajar(nombreArchivo, obj) { const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2) + '\n'], { type: 'application/json' })), download: nombreArchivo }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
   const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'diseno';
 
+  /* combinaciones de color de una plantilla: la original y las que trae en "colores" */
+  const COLORES = [...T.KEYS, 'accent2'];
+  const tinta = (o) => Object.fromEntries(COLORES.map((k) => [k, String(o[k] || '').toLowerCase()]));
+  const combos = (p) => [{ name: 'Original', ...tinta(p.theme) }, ...(Array.isArray(p.colores) ? p.colores : []).filter((c) => c && T.KEYS.every((k) => T.hex(c[k]))).map((c) => ({ name: c.name || '', ...tinta(c) }))];
+  const puntos = (p) => {
+    const cs = combos(p), hoy = JSON.stringify(tinta(th()));
+    return cs.length > 1 && h('div.combos', { role: 'group', ariaLabel: 'Colores de ' + p.name }, cs.map((c) => h('button.combo', { type: 'button', title: c.name, ariaLabel: c.name, ariaPressed: String(JSON.stringify(tinta(c)) === hoy), style: { '--c1': c.bg, '--c2': c.accent, '--c3': c.accent2 || c.text }, onclick: () => { setT(tinta(c)); App.repintar(); } })));
+  };
+
+  let pack = null;   // pack a la vista; null = el de la plantilla en uso
   function pPlantillas() {
     const act = huella(th()), g = h('div.plans'), mios = guardados();
+    let packs = false;
     if (!plantillas) { g.append(nota('Cargando plantillas…')); App.plantillas().then((r) => { plantillas = r; App.repintar(); }); }
     else {
-      plantillas.list.forEach((p) => { const t = T.presetTheme(p); g.append(tarjeta(t, p.name, p.desc, huella(t) === act, () => usar(t, p.diseno))); });
-      if (!plantillas.list.length) g.append(nota('No se encontraron plantillas. Revisá que la carpeta presets/ esté subida al repo.'));
-      if (plantillas.bad.length) g.append(nota('Archivos con errores: ' + plantillas.bad.join(', ')));
+      const { list, bad } = plantillas, nombres = [...new Set(list.map((p) => p.pack || ''))].sort((a, b) => !a - !b), T1 = 'Todas';
+      const ver = nombres.length < 2 ? T1 : pack === T1 || nombres.includes(pack) ? pack : (list.find((p) => p.id === th().preset) || list[0]).pack || '';
+      const carta = (p) => {
+        const t = T.presetTheme(p), mia = th().preset === p.id;
+        return tarjeta(mia ? { ...t, ...tinta(th()) } : t, p.name, p.desc, huella(t) === act || (mia && combos(p).some((c) => huella({ ...t, ...tinta(c) }) === act)), () => usar(t, p.diseno), mia && puntos(p));
+      };
+      if (nombres.length > 1) packs = h('div.packs', { role: 'group', ariaLabel: 'Packs de plantillas' }, [...nombres, T1].map((n) => h('button', { type: 'button', ariaPressed: String(n === ver), onclick: () => { pack = n; App.repintar(); } }, n || 'Otras')));
+      nombres.filter((n) => ver === T1 || n === ver).forEach((n) => {
+        const ps = list.filter((p) => (p.pack || '') === n);
+        if (nombres.length > 1) g.append(h('div.pack', {}, ver === T1 && h('h3', {}, n || 'Otras'), nota(ps[0].packDesc || 'Las que sumaste vos.')));
+        ps.forEach((p) => g.append(carta(p)));
+      });
+      if (!list.length) g.append(nota('No se encontraron plantillas. Revisá que la carpeta presets/ esté subida al repo.'));
+      if (bad.length) g.append(nota('Archivos con errores: ' + bad.join(', ')));
     }
     const guardar = async () => {
       if (mios.length >= MAX) return aviso(`Podés guardar hasta ${MAX} diseños. Eliminá uno para hacer lugar.`);
@@ -105,9 +130,9 @@
       if (r) { setT({ saved: [...mios, { ...T.pure(th()), nombre: r.n || 'Diseño', diseno: disenoActual() }] }); App.repintar(); aviso('Guardado. Queda en tu sitio cuando publiques.'); }
     };
     return [
-      nota('Una plantilla cambia todo el diseño de un toque. Tus textos, fotos y links no se tocan, y después podés ajustar lo que quieras.'),
+      nota('Una plantilla cambia todo el diseño de un toque. Tus textos, fotos y links no se tocan. Cuando elijas una, abajo aparecen sus colores.'),
       Logo.perdido() && h('div.alerta', {}, h('p', {}, 'Con esta plantilla tu logo casi no se ve.', h('button', { type: 'button', onclick: () => { S.data.hero.logo.color = 'titulos'; App.cambio(); } }, 'Arreglar'))),
-      g, btn('Probar una combinación al azar', alAzar, '.btn--ancho', 'dado'),
+      packs, g, btn('Probar una combinación al azar', alAzar, '.btn--ancho', 'dado'),
       h('h3', {}, 'Mis diseños'), nota('Guardá versiones para comparar o para cambiar según la época.'),
       h('div.plans', {}, mios.map((d, i) => tarjeta(d, d.nombre || 'Diseño ' + (i + 1), '', huella(d) === act, () => usar(T.pure(d), d.diseno), h('div.plan__t', {},
         h('button.mini', { type: 'button', title: 'Reemplazar con el diseño actual', onclick: () => { setT({ saved: mios.map((x, j) => (j === i ? { ...T.pure(th()), nombre: x.nombre, diseno: disenoActual() } : x)) }); App.repintar(); aviso('Reemplazado.', 'Deshacer', App.deshacer); } }, '↻'),
@@ -119,7 +144,7 @@
 
   /* ================= ESTILO ================= */
   const COL = { bg: 'Fondo', surface: 'Tarjetas', text: 'Texto', accent: 'Principal', accent2: 'Secundario' };
-  const FILTROS = [['none', 'Color'], ['grayscale(1) contrast(1.12)', 'Blanco y negro'], ['saturate(1.45) contrast(1.1)', 'Intenso'], ['saturate(.7) sepia(.16) contrast(.94) brightness(.94)', 'Apagado'], ['sepia(.65) contrast(1.05)', 'Sepia'], ['brightness(.72) contrast(1.2)', 'Oscuro'], ['duotono', 'Dos tintas'], ['trama', 'Fotocopia']], FX = ['duotono', 'trama'];
+  const FILTROS = [['none', 'Color'], ['grayscale(1) contrast(1.12)', 'Blanco y negro'], ['saturate(1.45) contrast(1.1)', 'Intenso'], ['saturate(.7) sepia(.16) contrast(.94) brightness(.94)', 'Apagado'], ['sepia(.65) contrast(1.05)', 'Sepia'], ['brightness(.72) contrast(1.2)', 'Oscuro'], ['duotono', 'Dos tintas'], ['trama', 'Fotocopia'], ['termica', 'Térmica']], FX = ['duotono', 'trama', 'termica'];
 
   function colores() {
     const aviso1 = h('div.alerta', { hidden: true });
@@ -138,7 +163,9 @@
       return h('div.color', {}, c, h('span', {}, COL[k]), x);
     };
     revisar();
+    const deLaPlantilla = plantillas && plantillas.list.find((p) => p.id === th().preset), pts = deLaPlantilla && puntos(deLaPlantilla);
     return [
+      pts && h('div.ctl', {}, h('span.lbl', {}, 'De la plantilla ' + deLaPlantilla.name), pts), pts && h('span.lbl', {}, 'Otras paletas'),
       h('div.pals', {}, Object.entries(T.PRESETS).map(([n, p]) => h('button.pal', { type: 'button', title: n, ariaLabel: 'Paleta ' + n, ariaPressed: String(T.KEYS.every((k, i) => th()[k].toLowerCase() === p[i])), onclick: () => { setT({ ...Object.fromEntries(T.KEYS.map((k, i) => [k, p[i]])), accent2: p[4] || '' }); App.repintar(); } }, [1, 2, 3, 0, 4].filter((i) => p[i]).map((i) => h('i', { style: { background: p[i] } }))))),
       ['bg', 'surface', 'text', 'accent', 'accent2'].map(fila), aviso1
     ];
@@ -301,7 +328,7 @@
     const subir = async (tipo, fn) => { try { const a = await archivo(tipo); if (a) { fn(a); App.cambio(); } } catch (e) { aviso(e.message); } };
     const lleno = ['completa', 'centrada', 'estirada'].includes(val('hero'));
     return [volver('Secciones'), h('h2', {}, 'Portada'),
-      opciones('Diseño', val('hero'), [['dividida', 'Foto al costado', h('i.wf.wf--d')], ['completa', 'Foto completa', h('i.wf.wf--c')], ['centrada', 'Todo al centro', h('i.wf.wf--m')], ['tipografica', 'Nombre gigante', h('i.wf.wf--t')], ['estirada', 'Nombre estirado', h('i.wf.wf--e')]], (x) => { setS({ hero: x }); App.repintar(); }, '.ops--2'),
+      opciones('Diseño', val('hero'), [...(T.HOJAS[th().preset] ? [['propia', 'La de la plantilla', h('i.wf.wf--p')]] : []), ['dividida', 'Foto al costado', h('i.wf.wf--d')], ['completa', 'Foto completa', h('i.wf.wf--c')], ['centrada', 'Todo al centro', h('i.wf.wf--m')], ['tipografica', 'Nombre gigante', h('i.wf.wf--t')], ['estirada', 'Nombre estirado', h('i.wf.wf--e')]], (x) => { setS({ hero: x }); App.repintar(); }, '.ops--2'),
       lleno && tok('Oscurecer la foto', 'heroVeil', { min: 0, max: 95, u: '%' }),
       grupo('Nombre y logo', true,
         dato('Nombre, primera línea', 'hero.name1'), dato('Segunda línea (opcional)', 'hero.name2'),

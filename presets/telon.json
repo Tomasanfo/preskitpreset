@@ -1,0 +1,122 @@
+{
+  "name": "Telón",
+  "desc": "Se abre el telón de terciopelo, se prenden las candilejas y en el centro del escenario estás vos.",
+  "theme": {
+    "accent": "#d3172c",
+    "accent2": "#ffc65c",
+    "bg": "#1c0508",
+    "surface": "#2e0a10",
+    "text": "#ffefdc",
+    "font": "original",
+    "fontTitle": "Bodoni Moda",
+    "fontText": "Figtree",
+    "fontUi": "Figtree",
+    "sizeTitle": 1,
+    "sizeText": 1,
+    "style": {
+      "radius": "0px",
+      "btnRadius": "99px",
+      "lineWidth": "1px",
+      "gridOpacity": "0%",
+      "gridSize": "96px",
+      "noise": "0",
+      "plus": "",
+      "corners": "0",
+      "bracketOpen": "",
+      "bracketClose": "",
+      "tagDisplay": "none",
+      "tagOpen": "0",
+      "tagMid": " · ",
+      "tagClose": "",
+      "labelsDisplay": "none",
+      "playerPad": "0px",
+      "photoFilter": "contrast(1.1)",
+      "photoHover": "none",
+      "titleWeight": "700",
+      "titleCase": "uppercase",
+      "titleTrack": "-0.03em",
+      "glow": "0%",
+      "lineOpacity": "22%",
+      "mutedOpacity": "76%",
+      "width": "1240px",
+      "hero": "propia",
+      "nav": "barra",
+      "pattern": "ninguno",
+      "ui": "llana",
+      "motion": "suave"
+    }
+  },
+  "diseno": {
+    "soundcloud": {
+      "v": "lista"
+    },
+    "bio": {
+      "v": "izquierda"
+    },
+    "videos": {
+      "v": "grilla"
+    },
+    "fotos": {
+      "v": "grilla"
+    },
+    "contacto": {
+      "v": "formulario",
+      "fondo": "acento"
+    },
+    "fechas": {
+      "v": "lista"
+    },
+    "lanzamientos": {
+      "v": "tapas"
+    },
+    "numeros": {
+      "v": "fila",
+      "fondo": "panel"
+    },
+    "citas": {
+      "v": "carrusel"
+    },
+    "rider": {
+      "v": "columnas"
+    },
+    "texto": {
+      "v": "derecha"
+    },
+    "marcas": {
+      "v": "grilla"
+    },
+    "botones": {
+      "v": "grilla"
+    },
+    "cinta": {
+      "v": "normal",
+      "fondo": "segundo"
+    }
+  },
+  "colores": [
+    {
+      "name": "Verde",
+      "accent": "#0f7a52",
+      "accent2": "#ffd27a",
+      "bg": "#04140e",
+      "surface": "#0a251b",
+      "text": "#f3f7e6"
+    },
+    {
+      "name": "Violeta",
+      "accent": "#6a2bd6",
+      "accent2": "#ffc4e1",
+      "bg": "#0e0620",
+      "surface": "#1c0e3a",
+      "text": "#f6efff"
+    },
+    {
+      "name": "Azul",
+      "accent": "#1846c9",
+      "accent2": "#ffd36b",
+      "bg": "#050b22",
+      "surface": "#0c1739",
+      "text": "#eef3ff"
+    }
+  ]
+}
